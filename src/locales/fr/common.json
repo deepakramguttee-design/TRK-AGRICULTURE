@@ -698,7 +698,7 @@
     "deleted": "Commande supprimée",
     "error": "Échec de la suppression",
     "notAllowed": "Suppression refusée",
-    "notAllowedDesc": "Réservé aux admins avec 2FA validée (AAL2). Reconnectez-vous avec votre code TOTP puis réessayez."
+    "notAllowedDesc": "Réservé aux admins. Reconnectez-vous avec un compte admin puis réessayez."
   },
   "payments": {
     "title": "Encaissements",
@@ -740,25 +740,13 @@
     }
   },
   "adminLogin": {
-    "title": "Espace équipe — 2FA activé",
+    "title": "Espace équipe",
     "signin": "Connexion",
     "password": "Mot de passe",
     "continue": "Continuer →",
     "customerLink": "Client ?",
     "customerAccount": "Accéder à votre compte",
-    "enrollRequired": "Configuration 2FA requise",
-    "enrollDesc": "Scannez ce QR code avec Google Authenticator ou Authy, puis entrez le code à 6 chiffres.",
-    "manualKey": "Clé manuelle :",
-    "sixDigit": "Code à 6 chiffres",
-    "activate2fa": "Activer le 2FA",
-    "verify2fa": "Vérification 2FA",
-    "verifyDesc": "Entrez le code à 6 chiffres de votre application authenticator.",
-    "confirmCode": "Confirmer",
-    "invalidCode": "Code invalide",
-    "invalidCodeDesc": "Vérifiez votre application authenticator.",
-    "totpError": "Erreur TOTP",
-    "connectionError": "Connexion impossible",
-    "noTotp": "Aucun facteur TOTP trouvé. Veuillez contacter votre administrateur."
+    "connectionError": "Connexion impossible"
   },
   "adminClients": {
     "common": {

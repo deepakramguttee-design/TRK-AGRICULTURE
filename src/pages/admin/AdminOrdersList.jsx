@@ -94,7 +94,7 @@ export default function AdminOrdersList() {
     if (!deleteOrder) return
     setDeleting(true)
     // .select() force le retour des lignes supprimées : si la RLS bloque
-    // (admin en AAL1), DELETE "réussit" avec 0 ligne — on doit le détecter.
+    // (compte non admin), DELETE "réussit" avec 0 ligne — on doit le détecter.
     const { data, error } = await supabase
       .from('orders')
       .delete()
