@@ -194,7 +194,13 @@
     "addToCart": "Azout {{name}} dan panier",
     "decrease": "Diminie",
     "increase": "Ogmante",
-    "remove": "Tire"
+    "remove": "Tire",
+    "repriced": "Pri finn sanze depi ou finn azoute: {{names}}. Total la a zour.",
+    "unavailable": "Nepli disponib, tire dan panie: {{names}}.",
+    "pickupOnly": "Vinn pran lor plas",
+    "decreaseOf": "Diminie kantite: {{name}}",
+    "increaseOf": "Ogmant kantite: {{name}}",
+    "removeOf": "Tire: {{name}}"
   },
   "checkout": {
     "title": "Finaliz Komand",
@@ -285,7 +291,10 @@
     "emailPlaceholder": "email@egzanp.mu",
     "required": "Sa bann detay la obligatwar.",
     "copyFailed": "Pa finn kapav kopie. Rekopie li alamin.",
-    "juiceRefNotSaved": "Pa finn kapav anrezistre referans la. Reseye ou kontakte nou."
+    "juiceRefNotSaved": "Pa finn kapav anrezistre referans la. Reseye ou kontakte nou.",
+    "offlineNotSent": "Pena rezo. Ou komand pa finn ale: reseye kan rezo retourne.",
+    "maybeSaved": "Rezo finn koupe pandan lanvoi. Ou komand kapav deza anrezistre: verifie ar nou avan rekoumanse.",
+    "juiceSkip": "Kontinie san referans"
   },
   "confirmation": {
     "title": "Komand Konfirme !",
@@ -299,7 +308,14 @@
     "trackOrders": "Suiv Ou Komand",
     "createAccountDesc": "Kree enn kont gratis pou retrouv tou ou bann komann ek swiv ou bann livrezon.",
     "createAccount": "Kree enn Kont →",
-    "viewOrders": "Swiv mo komann"
+    "viewOrders": "Swiv mo komann",
+    "received": "Komand anrezistre",
+    "juicePending": "Nou pou konfirm komand la kan nou finn verifie ou peyman Juice.",
+    "next": {
+      "pickup": "Nou pou kontakte ou dan 24h pou aranz kan ou vinn pran dan pepinyer.",
+      "delivery": "Nou pou kontakte ou dan 24h pou organiz livrezon.",
+      "neutral": "Nou pou kontakte ou dan 24h lor sa komand la."
+    }
   },
   "account": {
     "error": "Erer",
@@ -1387,5 +1403,9 @@
       "juicePaymentValidated": "Peyman Juice valide ✓",
       "juicePaymentValidatedDesc": "Komann la marke kouma peye."
     }
+  },
+  "common": {
+    "offline": "Pa kapav konekte. Verifie ou rezo.",
+    "retry": "Reseye"
   }
 }

@@ -14,7 +14,7 @@ function Row({ label, value, className = '' }) {
   )
 }
 
-export default function OrderSummary({ items, cartTotal, deliveryLabel, discountPct, discountMur, total, paymentMethod, submitting }) {
+export default function OrderSummary({ items, cartTotal, deliveryLabel, discountPct, discountMur, total, paymentMethod, submitting, error }) {
   const { t } = useTranslation()
   return (
     <aside className="rounded-2xl border border-forest-800/15 bg-card p-5 sm:p-6 lg:sticky lg:top-32 lg:self-start">
@@ -44,6 +44,14 @@ export default function OrderSummary({ items, cartTotal, deliveryLabel, discount
           <dd className="text-2xl font-bold tabular-nums text-forest-800">Rs {total.toFixed(2)}</dd>
         </div>
       </dl>
+      {error && (
+        <div role="alert" className="mt-5 rounded-xl border border-destructive/40 bg-destructive/5 p-4 text-destructive">
+          <p>{error.message}</p>
+          {error.mayBeSaved && (
+            <a href="https://wa.me/23057745306" target="_blank" rel="noopener noreferrer" className="mt-1 inline-flex min-h-11 items-center font-semibold underline underline-offset-4">WhatsApp : 5774 5306</a>
+          )}
+        </div>
+      )}
       <Button type="submit" className="mt-5 h-12 w-full text-base" disabled={submitting}>
         {submitting && <Loader2 className="mr-2 h-4 w-4 animate-spin" aria-hidden />}
         {t(submitting ? 'checkout.submitting' : SUBMIT_LABELS[paymentMethod])}

@@ -4,11 +4,16 @@ import { Trash2, Minus, Plus, Leaf, ShoppingBag } from 'lucide-react'
 import { useCart } from '@/contexts/CartContext'
 import { Button } from '@/components/ui/button'
 import ProductImage from '@/components/ProductImage'
+import CartChanges from '@/components/checkout/CartChanges'
+import { useCartSync } from '@/hooks/useCartSync'
+import { useDeliveryEnabled } from '@/hooks/useDeliveryEnabled'
 import { FREE_DELIVERY_THRESHOLD } from '@/lib/delivery'
 
 export default function Cart() {
   const { t } = useTranslation()
   const { items, cartTotal, removeFromCart, updateQuantity, clearCart } = useCart()
+  const changes = useCartSync()
+  const isPickupOnly = useDeliveryEnabled() === false
 
   const isFreeDelivery = cartTotal >= FREE_DELIVERY_THRESHOLD
   const amountUntilFree = (FREE_DELIVERY_THRESHOLD - cartTotal).toFixed(2)
@@ -32,6 +37,7 @@ export default function Cart() {
   return (
     <div className="container mx-auto max-w-6xl px-4 py-8 sm:py-10">
       <h1 className="mb-8 font-display text-3xl font-semibold tracking-tight text-forest-800 sm:text-4xl">{t('cart.title')}</h1>
+      <CartChanges changes={changes} />
 
       <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_24rem] lg:gap-8">
         {/* ── Colonne gauche : items ── */}
@@ -62,7 +68,7 @@ export default function Cart() {
                     <div className="flex items-center gap-2 mt-3">
                       <button
                         type="button"
-                        aria-label={t('cart.decrease')}
+                        aria-label={t('cart.decreaseOf', { name })}
                         onClick={() => updateQuantity(item.id, item.quantity - 1)}
                         disabled={item.quantity <= 1}
                         className="h-11 w-11 rounded-lg border border-forest-800/25 flex items-center justify-center hover:bg-muted transition-colors disabled:opacity-40"
@@ -74,7 +80,7 @@ export default function Cart() {
                       </span>
                       <button
                         type="button"
-                        aria-label={t('cart.increase')}
+                        aria-label={t('cart.increaseOf', { name })}
                         onClick={() => updateQuantity(item.id, item.quantity + 1)}
                         className="h-11 w-11 rounded-lg border border-forest-800/25 flex items-center justify-center hover:bg-muted transition-colors"
                       >
@@ -90,7 +96,7 @@ export default function Cart() {
                     </p>
                     <button
                       type="button"
-                      aria-label={t('cart.remove')}
+                      aria-label={t('cart.removeOf', { name })}
                       onClick={() => removeFromCart(item.id)}
                       className="-mr-3 flex h-11 w-11 items-center justify-center text-muted-foreground hover:text-destructive transition-colors"
                     >
@@ -124,12 +130,12 @@ export default function Cart() {
             <div className="flex justify-between">
               <span className="text-muted-foreground">{t('cart.delivery')}</span>
               <span className="font-medium">
-                {isFreeDelivery ? t('cart.free') : '—'}
+                {isPickupOnly ? t('cart.pickupOnly') : isFreeDelivery ? t('cart.free') : '—'}
               </span>
             </div>
 
             {/* Livraison gratuite banner */}
-            {isFreeDelivery ? (
+            {isPickupOnly ? null : isFreeDelivery ? (
               <div className="flex items-center gap-2 rounded-lg bg-forest-800/5 px-3 py-2 text-sm font-medium text-forest-700">
                 {t('cart.freeDeliveryReached')}
               </div>

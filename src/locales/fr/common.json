@@ -151,7 +151,13 @@
     "addToCart": "Ajouter {{name}} au panier",
     "decrease": "Diminuer",
     "increase": "Augmenter",
-    "remove": "Supprimer"
+    "remove": "Supprimer",
+    "repriced": "Le prix a changé depuis l'ajout au panier : {{names}}. Le total est à jour.",
+    "unavailable": "Plus disponible, retiré du panier : {{names}}.",
+    "pickupOnly": "Retrait sur place",
+    "decreaseOf": "Diminuer la quantité : {{name}}",
+    "increaseOf": "Augmenter la quantité : {{name}}",
+    "removeOf": "Supprimer : {{name}}"
   },
   "checkout": {
     "title": "Finaliser la commande",
@@ -242,7 +248,10 @@
     "emailPlaceholder": "email@exemple.mu",
     "required": "Ce champ est obligatoire.",
     "copyFailed": "La copie a échoué. Recopiez le texte à la main.",
-    "juiceRefNotSaved": "La référence n'a pas pu être enregistrée. Réessayez ou contactez-nous."
+    "juiceRefNotSaved": "La référence n'a pas pu être enregistrée. Réessayez ou contactez-nous.",
+    "offlineNotSent": "Pas de connexion. Votre commande n'a pas été envoyée : réessayez une fois le réseau revenu.",
+    "maybeSaved": "Connexion perdue pendant l'envoi. Votre commande est peut-être déjà enregistrée : vérifiez avec nous avant de recommencer.",
+    "juiceSkip": "Continuer sans la référence"
   },
   "confirmation": {
     "title": "Commande confirmée !",
@@ -256,7 +265,14 @@
     "trackOrders": "Suivez vos commandes",
     "createAccountDesc": "Créez un compte gratuit pour retrouver toutes vos commandes et suivre vos livraisons.",
     "createAccount": "Créer un compte →",
-    "viewOrders": "Suivre ma commande"
+    "viewOrders": "Suivre ma commande",
+    "received": "Commande enregistrée",
+    "juicePending": "Nous validons la commande dès que votre paiement Juice est vérifié.",
+    "next": {
+      "pickup": "Nous vous contactons sous 24h pour convenir du retrait à la pépinière.",
+      "delivery": "Nous vous contactons sous 24h pour organiser la livraison.",
+      "neutral": "Nous vous contactons sous 24h au sujet de cette commande."
+    }
   },
   "product": {
     "addToCart": "Ajouter au panier",
@@ -1387,5 +1403,9 @@
       "juicePaymentValidated": "Paiement Juice validé ✓",
       "juicePaymentValidatedDesc": "La commande est marquée comme payée."
     }
+  },
+  "common": {
+    "offline": "Connexion impossible. Vérifiez votre réseau.",
+    "retry": "Réessayer"
   }
 }

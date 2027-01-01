@@ -151,7 +151,13 @@
     "addToCart": "Add {{name}} to cart",
     "decrease": "Decrease",
     "increase": "Increase",
-    "remove": "Remove"
+    "remove": "Remove",
+    "repriced": "The price has changed since you added: {{names}}. The total is up to date.",
+    "unavailable": "No longer available, removed from your cart: {{names}}.",
+    "pickupOnly": "Pickup only",
+    "decreaseOf": "Decrease quantity: {{name}}",
+    "increaseOf": "Increase quantity: {{name}}",
+    "removeOf": "Remove: {{name}}"
   },
   "checkout": {
     "title": "Complete your order",
@@ -242,7 +248,10 @@
     "emailPlaceholder": "email@example.mu",
     "required": "This field is required.",
     "copyFailed": "Copy failed. Please copy the text by hand.",
-    "juiceRefNotSaved": "The reference could not be saved. Try again or contact us."
+    "juiceRefNotSaved": "The reference could not be saved. Try again or contact us.",
+    "offlineNotSent": "No connection. Your order was not sent: try again once you are back online.",
+    "maybeSaved": "Connection lost while sending. Your order may already be saved: please check with us before trying again.",
+    "juiceSkip": "Continue without the reference"
   },
   "confirmation": {
     "title": "Order confirmed!",
@@ -256,7 +265,14 @@
     "trackOrders": "Track your orders",
     "createAccountDesc": "Create a free account to find all your orders and track your deliveries.",
     "createAccount": "Create an account →",
-    "viewOrders": "Track my order"
+    "viewOrders": "Track my order",
+    "received": "Order received",
+    "juicePending": "We will confirm the order once your Juice payment has been verified.",
+    "next": {
+      "pickup": "We will contact you within 24h to arrange pickup at the nursery.",
+      "delivery": "We will contact you within 24h to arrange delivery.",
+      "neutral": "We will contact you within 24h about this order."
+    }
   },
   "product": {
     "addToCart": "Add to cart",
@@ -1387,5 +1403,9 @@
       "juicePaymentValidated": "Juice payment validated ✓",
       "juicePaymentValidatedDesc": "The order is marked as paid."
     }
+  },
+  "common": {
+    "offline": "Unable to connect. Please check your network.",
+    "retry": "Try again"
   }
 }

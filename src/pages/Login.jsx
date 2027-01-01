@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { useNavigate, Link } from 'react-router-dom'
+import { useNavigate, useSearchParams, Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { Loader2 } from 'lucide-react'
 import { useAuth } from '@/contexts/AuthContext'
@@ -26,7 +26,8 @@ export default function Login() {
   const { t } = useTranslation()
   const { signIn } = useAuth()
   const navigate = useNavigate()
-  const [sub, setSub] = useState('login')
+  const [params] = useSearchParams()
+  const [sub, setSub] = useState(params.get('mode') === 'register' ? 'register' : 'login')
 
   const [loginForm, setLoginForm] = useState({ email: '', password: '' })
   const [loginLoading, setLoginLoading] = useState(false)

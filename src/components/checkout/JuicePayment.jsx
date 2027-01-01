@@ -36,7 +36,7 @@ function CopyRow({ label, value, note }) {
 }
 
 /** Deuxième étape d'une commande Juice : payer dans l'app, puis donner la référence. */
-export default function JuicePayment({ orderNumber, total, provider, txnRef, setTxnRef, hasError, canSaveReference, onConfirm, saving }) {
+export default function JuicePayment({ orderNumber, total, provider, txnRef, setTxnRef, hasError, canSaveReference, onConfirm, onSkip, saving }) {
   const { t } = useTranslation()
   const amount = `Rs ${Number(total).toFixed(2)}`
   const steps = [
@@ -79,6 +79,12 @@ export default function JuicePayment({ orderNumber, total, provider, txnRef, set
           {saving && <Loader2 className="mr-2 h-4 w-4 animate-spin" aria-hidden />}
           {t(saving ? 'checkout.juiceStep.confirming' : 'checkout.juiceStep.confirm')}
         </Button>
+        {onSkip && (
+          <div role="alert" className="rounded-xl bg-mango/25 p-4 text-forest-900">
+            <p>{t('checkout.juiceRefNotSaved')}</p>
+            <button type="button" onClick={onSkip} className="mt-1 min-h-11 font-semibold underline underline-offset-4">{t('checkout.juiceSkip')}</button>
+          </div>
+        )}
         <p className="text-sm text-muted-foreground">{t('checkout.juiceStep.notice')}</p>
       </form>
     </div>

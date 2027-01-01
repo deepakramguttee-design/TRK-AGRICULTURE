@@ -33,7 +33,7 @@ const STATUS_COLORS = {
 
 export default function Account() {
   const { t, i18n } = useTranslation()
-  const { user, isAdmin, loading, signOut } = useAuth()
+  const { user, isAdmin, loading, signOut, isSessionUnreachable } = useAuth()
   const { getLabel } = useOrderStatusLabels()
 
   const isOtpUser = user?.app_metadata?.provider === 'phone'
@@ -139,6 +139,15 @@ export default function Account() {
       setEditing(false)
       toast({ title: t('account.profile.saved') })
     }
+  }
+
+  if (!user && isSessionUnreachable) {
+    return (
+      <div role="alert" className="container mx-auto max-w-lg px-4 py-20 text-center">
+        <p className="mb-5 text-lg text-forest-800">{t('common.offline')}</p>
+        <Button className="h-12 px-6" onClick={() => window.location.reload()}>{t('common.retry')}</Button>
+      </div>
+    )
   }
 
   if (loading) {

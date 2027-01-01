@@ -10,6 +10,9 @@ export default function OrderConfirmation() {
   const { t } = useTranslation()
   const { user } = useAuth()
 
+  const isJuice = state?.paymentMethod === 'juice'
+  const messageKey = !state?.mode ? 'neutral' : state.mode === 'pickup' ? 'pickup' : 'delivery'
+
   const rows = [
     [t('confirmation.name'), state?.name],
     [t('confirmation.district'), state?.district],
@@ -19,7 +22,7 @@ export default function OrderConfirmation() {
   return (
     <div className="container mx-auto max-w-2xl px-4 py-10 sm:py-16">
       <CheckCircle2 className="mb-5 h-14 w-14 text-forest-600" strokeWidth={1.5} aria-hidden />
-      <h1 className="font-display text-3xl font-semibold tracking-tight text-forest-800 sm:text-4xl">{t('confirmation.title')}</h1>
+      <h1 className="font-display text-3xl font-semibold tracking-tight text-forest-800 sm:text-4xl">{t(isJuice || !state ? 'confirmation.received' : 'confirmation.title')}</h1>
       <p className="mt-2 text-lg text-muted-foreground">{t('confirmation.subtitle')}</p>
 
       <div className="mt-8 overflow-hidden rounded-2xl border border-forest-800/15 bg-card">
@@ -38,7 +41,9 @@ export default function OrderConfirmation() {
           </dl>
         )}
       </div>
-      <p className="mt-5">{t('confirmation.message')}</p>
+      {isJuice && <p className="mt-5">{t('confirmation.juicePending')}</p>}
+      <p className="mt-5">{t(`confirmation.next.${messageKey}`)}</p>
+      {messageKey === 'pickup' && <p className="mt-1 font-medium text-forest-800">{t('checkout.pickupAddress')}, {t('checkout.pickupAddressDetail')}</p>}
 
       {!user && (
         <div className="mt-8 border-t border-forest-800/15 pt-6">
@@ -48,7 +53,7 @@ export default function OrderConfirmation() {
       )}
       <div className="mt-5 flex flex-col gap-3 sm:flex-row">
         <Button className="h-12 px-6 text-base" asChild>
-          <Link to={user ? '/compte' : '/login'}>{t(user ? 'confirmation.viewOrders' : 'confirmation.createAccount')}</Link>
+          <Link to={user ? '/compte' : '/login?mode=register'}>{t(user ? 'confirmation.viewOrders' : 'confirmation.createAccount')}</Link>
         </Button>
         <Button variant="outline" className="h-12 px-6 text-base" asChild><Link to="/">{t('confirmation.backHome')}</Link></Button>
       </div>
