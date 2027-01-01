@@ -29,6 +29,9 @@ export default function Header() {
   const navigate = useNavigate()
   const location = useLocation()
   const [mobileOpen, setMobileOpen] = useState(false)
+  // Dans l'espace staff, la navigation publique fait doublon avec le menu admin.
+  const isStaffArea = location.pathname.startsWith('/admin')
+  const navLinks = isStaffArea ? NAV_LINKS.filter(l => l.to === '/catalogue') : NAV_LINKS
 
   async function handleSignOut() {
     await signOut()
@@ -55,7 +58,7 @@ export default function Header() {
 
         {/* Desktop Nav */}
         <nav className="hidden lg:flex items-center gap-1">
-          {NAV_LINKS.map((link) => (
+          {navLinks.map((link) => (
             <Link
               key={link.to}
               to={link.to}
@@ -161,7 +164,7 @@ export default function Header() {
                   <span className="font-display text-lg font-semibold text-forest-800">Kailash <span className="text-leaf">Farming</span></span>
                 </Link>
 
-                {NAV_LINKS.map((link) => (
+                {navLinks.map((link) => (
                   <Link
                     key={link.to}
                     to={link.to}

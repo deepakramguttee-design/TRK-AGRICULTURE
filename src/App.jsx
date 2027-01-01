@@ -3,7 +3,7 @@ import ScrollToTop from './components/ScrollToTop'
 import { AuthProvider } from './contexts/AuthContext'
 import { CartProvider } from './contexts/CartContext'
 import Header from './components/layout/Header'
-import Footer from './components/layout/Footer'
+import PublicFooter from './components/layout/PublicFooter'
 import Home from './pages/Home'
 import Catalog from './pages/Catalog'
 import ProductDetail from './pages/ProductDetail'
@@ -105,7 +105,7 @@ function App() {
                 </Route>
               </Routes>
             </main>
-            <Footer />
+            <PublicFooter />
           </div>
           <Toaster />
         </CartProvider>

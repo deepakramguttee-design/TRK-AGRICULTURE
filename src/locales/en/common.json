@@ -972,7 +972,7 @@
       "revenueTitle": "Revenue",
       "revenueToday": "Today",
       "revenueMonth": "This month",
-      "revenueTotal": "Total (all time)",
+      "revenueTotal": "All-time total",
       "revenueTodaySub": "non-cancelled orders",
       "revenueTotalSub": "since launch",
       "recentOrders": "Latest orders",
@@ -986,7 +986,13 @@
       "seedlingsAction": "Seedlings",
       "usersAction": "Users",
       "pickupTitle": "Pickup",
-      "codTitle": "COD"
+      "codTitle": "COD",
+      "todoTitle": "To do",
+      "todoOrders": "Orders to confirm",
+      "todoJuice": "Juice payments to validate",
+      "todoB2B": "B2B quotes to handle",
+      "loadError": "The data could not be loaded. Check your connection, then try again.",
+      "retry": "Try again"
     },
     "b2bStatus": {
       "new": "New",

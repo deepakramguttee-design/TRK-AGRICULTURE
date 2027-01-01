@@ -4,10 +4,7 @@ import { useTranslation } from 'react-i18next'
 import { supabase } from '@/lib/supabase'
 import { Button } from '@/components/ui/button'
 import { useAuth } from '@/contexts/AuthContext'
-import {
-  Package, ShoppingCart, Clock, Users, TrendingUp,
-  Smartphone, AlertCircle, MapPin, Plus, Banknote,
-} from 'lucide-react'
+import { Smartphone, AlertCircle, MapPin, Plus, Banknote, ArrowRight } from 'lucide-react'
 
 import { useOrderStatusLabels } from '@/hooks/useOrderStatusLabels'
 
@@ -37,32 +34,41 @@ function formatPrice(n) {
   return 'Rs ' + parts[0] + '.' + parts[1]
 }
 
-function KpiCard({ label, value, icon: Icon, color, sub, to, alert }) {
-  const inner = (
-    <div className={`rounded-xl border p-5 flex flex-col gap-3 transition-colors ${
-      alert ? 'border-orange-300 bg-orange-50/60' : 'bg-background hover:bg-muted/30'
-    } ${to ? 'cursor-pointer' : ''}`}>
-      <div className="flex items-center justify-between">
-        <p className="text-xs font-medium text-muted-foreground leading-tight">{label}</p>
-        <div className={`w-8 h-8 rounded-lg flex items-center justify-center ${color.replace('text-', 'bg-').replace('600', '100').replace('500', '100')}`}>
-          <Icon className={`h-4 w-4 ${color}`} />
-        </div>
-      </div>
-      <p className={`text-3xl font-bold tracking-tight ${alert ? 'text-orange-700' : ''}`}>{value ?? '—'}</p>
-      {sub && <p className="text-xs text-muted-foreground">{sub}</p>}
-    </div>
+const PANEL = 'rounded-2xl border border-forest-800/15 bg-card overflow-hidden'
+
+/** Une file de travail : le nombre ressort seulement s'il y a quelque chose à faire. */
+function TodoItem({ label, count, to, loading }) {
+  const isActive = !loading && count > 0
+  return (
+    <Link to={to} className={`group flex items-center gap-4 p-5 transition-colors focus-visible:-outline-offset-4 ${isActive ? 'bg-mango/25 hover:bg-mango/40' : 'hover:bg-muted/60'}`}>
+      <span className={`min-w-10 text-4xl font-bold tabular-nums ${isActive ? 'text-forest-900' : 'text-muted-foreground'}`}>{loading ? '—' : count}</span>
+      <span className={`flex-1 leading-snug ${isActive ? 'font-semibold text-forest-900' : 'text-muted-foreground'}`}>{label}</span>
+      <ArrowRight className="h-4 w-4 shrink-0 text-forest-700 transition-transform group-hover:translate-x-0.5" aria-hidden />
+    </Link>
   )
-  return to ? <Link to={to}>{inner}</Link> : inner
 }
 
-function RevenueCard({ label, value, sub }) {
+function RevenueItem({ label, value, sub }) {
   return (
-    <div className="rounded-xl border bg-background p-5">
-      <p className="text-xs font-medium text-muted-foreground mb-2">{label}</p>
-      <p className="text-2xl font-bold text-primary">{value}</p>
-      {sub && <p className="text-xs text-muted-foreground mt-1">{sub}</p>}
+    <div className="p-5">
+      <p className="text-sm font-medium text-muted-foreground">{label}</p>
+      <p className="mt-1 text-2xl font-bold tabular-nums text-forest-800">{value}</p>
+      <p className="mt-1 text-sm text-muted-foreground">{sub}</p>
     </div>
   )
+}
+
+function CountLink({ label, value, to }) {
+  const content = <><strong className="font-semibold tabular-nums text-forest-800">{value}</strong> {label}</>
+  return to
+    ? <Link to={to} className="py-1 hover:underline underline-offset-4">{content}</Link>
+    : <span className="py-1">{content}</span>
+}
+
+/** Une requête en échec ne doit jamais s'afficher comme un zéro. */
+function assertNoError(results) {
+  const failed = results.find(r => r.error)
+  if (failed) throw failed.error
 }
 
 export default function AdminDashboard() {
@@ -71,6 +77,7 @@ export default function AdminDashboard() {
   const { getLabel } = useOrderStatusLabels()
   const [data, setData] = useState(null)
   const [loading, setLoading] = useState(true)
+  const [hasError, setHasError] = useState(false)
   const dateLocale = i18n.language === 'en' ? 'en-GB' : 'fr-FR'
 
   useEffect(() => {
@@ -79,17 +86,7 @@ export default function AdminDashboard() {
       const startOfDay   = new Date(now.getFullYear(), now.getMonth(), now.getDate()).toISOString()
       const startOfMonth = new Date(now.getFullYear(), now.getMonth(), 1).toISOString()
 
-      const [
-        { count: activeProducts },
-        { count: totalOrders },
-        { count: totalClients },
-        { count: newB2B },
-        { data: recentOrders },
-        { data: recentB2B },
-        { data: monthOrders },
-        { data: todayOrders },
-        { data: allOrdersRevenue },
-      ] = await Promise.all([
+      const results = await Promise.all([
         supabase.from('products').select('id', { count: 'exact', head: true }).eq('is_active', true),
         supabase.from('orders').select('id', { count: 'exact', head: true }),
         supabase.from('customers').select('id', { count: 'exact', head: true }),
@@ -111,18 +108,17 @@ export default function AdminDashboard() {
         supabase.from('orders')
           .select('total_mur')
           .neq('status', 'cancelled'),
+        supabase.from('orders').select('id', { count: 'exact', head: true }).eq('status', 'pending'),
+        supabase.from('orders').select('id', { count: 'exact', head: true })
+          .eq('payment_method', 'juice').eq('payment_status', 'pending').neq('status', 'cancelled'),
       ])
-
-      const orders = recentOrders ?? []
-      const pendingOrders   = orders.filter(o => o.status === 'pending').length
-      const juicePending    = orders.filter(o => o.payment_method === 'juice' && o.payment_status === 'pending').length
-      const pickupPending   = orders.filter(o => isPickup(o.customer_notes) && o.status === 'pending').length
-
-      // For accurate counts, query full dataset for juice/pending
-      const [{ data: allPending }, { data: allJuice }] = await Promise.all([
-        supabase.from('orders').select('id').eq('status', 'pending'),
-        supabase.from('orders').select('id').eq('payment_method', 'juice').eq('payment_status', 'pending'),
-      ])
+      assertNoError(results)
+      const [
+        { count: activeProducts }, { count: totalOrders }, { count: totalClients }, { count: newB2B },
+        { data: recentOrders }, { data: recentB2B },
+        { data: monthOrders }, { data: todayOrders }, { data: allOrdersRevenue },
+        { count: pendingOrders }, { count: juicePending },
+      ] = results
 
       const revenueTotal = (allOrdersRevenue ?? []).reduce((s, o) => s + Number(o.total_mur), 0)
       const revenueMonth = (monthOrders ?? []).reduce((s, o) => s + Number(o.total_mur), 0)
@@ -133,75 +129,83 @@ export default function AdminDashboard() {
         totalOrders: totalOrders ?? 0,
         totalClients: totalClients ?? 0,
         newB2B: newB2B ?? 0,
-        pendingOrders: allPending?.length ?? 0,
-        juicePending: allJuice?.length ?? 0,
+        pendingOrders: pendingOrders ?? 0,
+        juicePending: juicePending ?? 0,
         revenueTotal, revenueMonth, revenueToday,
-        recentOrders: orders,
+        recentOrders: recentOrders ?? [],
         recentB2B: recentB2B ?? [],
       })
-      setLoading(false)
     }
     load()
+      .catch(e => {
+        console.error('Tableau de bord :', e.message)
+        setHasError(true)
+      })
+      .finally(() => setLoading(false))
   }, [])
 
   const d = data ?? {}
 
   return (
-    <div className="space-y-6">
-      <div>
-        <h1 className="text-2xl font-bold">{t('adminCore.dashboard.title')}</h1>
-        <p className="text-sm text-muted-foreground mt-0.5">
-          {new Date().toLocaleDateString(dateLocale, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}
-        </p>
+    <div className="mx-auto max-w-6xl space-y-8">
+      <div className="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <h1 className="text-3xl font-bold tracking-tight text-forest-800">{t('adminCore.dashboard.title')}</h1>
+          <p className="mt-1 text-muted-foreground first-letter:uppercase">
+            {new Date().toLocaleDateString(dateLocale, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}
+          </p>
+        </div>
+        <div className="flex flex-wrap gap-2">
+          <Button variant="outline" asChild><Link to="/admin/semis">{t('adminCore.dashboard.seedlingsAction')}</Link></Button>
+          {isAdmin && (
+            <Button asChild className="gap-2">
+              <Link to="/admin/produits/nouveau"><Plus className="h-4 w-4" aria-hidden /> {t('adminCore.dashboard.newProduct')}</Link>
+            </Button>
+          )}
+        </div>
       </div>
 
-      {/* Alertes actives */}
-      {!loading && (d.pendingOrders > 0 || d.juicePending > 0) && (
-        <div className="flex flex-wrap gap-3">
-          {d.pendingOrders > 0 && (
-            <Link to="/admin/commandes?status=pending" className="flex items-center gap-2 rounded-lg border border-orange-300 bg-orange-50 px-4 py-2.5 text-sm font-medium text-orange-800 hover:bg-orange-100 transition-colors">
-              <AlertCircle className="h-4 w-4" />
-              {t('adminCore.dashboard.alertPendingOrders', { count: d.pendingOrders })}
-            </Link>
-          )}
-          {isAdmin && d.juicePending > 0 && (
-            <Link to="/admin/commandes" className="flex items-center gap-2 rounded-lg border border-amber-300 bg-amber-50 px-4 py-2.5 text-sm font-medium text-amber-800 hover:bg-amber-100 transition-colors">
-              <Smartphone className="h-4 w-4" />
-              {t('adminCore.dashboard.alertJuicePending', { count: d.juicePending })}
-            </Link>
-          )}
+      {hasError && (
+        <div role="alert" className="flex flex-wrap items-center gap-3 rounded-2xl border border-destructive/40 bg-destructive/5 p-4 text-destructive">
+          <AlertCircle className="h-5 w-5 shrink-0" aria-hidden />
+          <p className="flex-1">{t('adminCore.dashboard.loadError')}</p>
+          <Button variant="outline" size="sm" onClick={() => window.location.reload()}>{t('adminCore.dashboard.retry')}</Button>
         </div>
       )}
 
-      {/* KPIs */}
-      <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4">
-        {isAdmin && (
-          <KpiCard label={t('adminCore.dashboard.kpiActiveProducts')}     value={loading ? '—' : d.activeProducts} icon={Package}      color="text-green-600"  to="/admin/produits" />
-        )}
-        <KpiCard label={t('adminCore.dashboard.kpiTotalOrders')}   value={loading ? '—' : d.totalOrders}    icon={ShoppingCart}  color="text-blue-600"   to="/admin/commandes" />
-        <KpiCard label={t('adminCore.dashboard.kpiTotalClients')} value={loading ? '—' : d.totalClients}   icon={Users}         color="text-violet-600" to={isAdmin ? '/admin/utilisateurs' : undefined} />
-        <KpiCard label={t('adminCore.dashboard.kpiPendingB2B')} value={loading ? '—' : d.newB2B}        icon={TrendingUp}    color="text-orange-500" to="/admin/b2b" alert={!loading && d.newB2B > 0} />
-      </div>
-
-      {/* Revenue — admin uniquement */}
-      {isAdmin && (
-        <div>
-          <h2 className="text-sm font-semibold text-muted-foreground uppercase tracking-wide mb-3">{t('adminCore.dashboard.revenueTitle')}</h2>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <RevenueCard label={t('adminCore.dashboard.revenueToday')}  value={loading ? '—' : formatPrice(d.revenueToday)}  sub={t('adminCore.dashboard.revenueTodaySub')} />
-            <RevenueCard label={t('adminCore.dashboard.revenueMonth')}      value={loading ? '—' : formatPrice(d.revenueMonth)}  sub={new Date().toLocaleDateString(dateLocale, { month: 'long', year: 'numeric' })} />
-            <RevenueCard label={t('adminCore.dashboard.revenueTotal')} value={loading ? '—' : formatPrice(d.revenueTotal)} sub={t('adminCore.dashboard.revenueTotalSub')} />
-          </div>
+      {!hasError && <>
+      <section aria-labelledby="todo-title">
+        <h2 id="todo-title" className="mb-3 text-lg font-semibold text-forest-800">{t('adminCore.dashboard.todoTitle')}</h2>
+        <div className={`${PANEL} grid divide-y divide-forest-800/15 md:grid-flow-col md:auto-cols-fr md:divide-x md:divide-y-0`}>
+          <TodoItem loading={loading} count={d.pendingOrders} label={t('adminCore.dashboard.todoOrders')} to="/admin/commandes?status=pending" />
+          {isAdmin && <TodoItem loading={loading} count={d.juicePending} label={t('adminCore.dashboard.todoJuice')} to="/admin/commandes" />}
+          <TodoItem loading={loading} count={d.newB2B} label={t('adminCore.dashboard.todoB2B')} to="/admin/b2b" />
         </div>
+      </section>
+
+      {isAdmin && (
+        <section aria-labelledby="revenue-title">
+          <h2 id="revenue-title" className="mb-3 text-lg font-semibold text-forest-800">{t('adminCore.dashboard.revenueTitle')}</h2>
+          <div className={`${PANEL} grid divide-y divide-forest-800/15 md:grid-cols-3 md:divide-x md:divide-y-0`}>
+            <RevenueItem label={t('adminCore.dashboard.revenueToday')} value={loading ? '—' : formatPrice(d.revenueToday)} sub={t('adminCore.dashboard.revenueTodaySub')} />
+            <RevenueItem label={t('adminCore.dashboard.revenueMonth')} value={loading ? '—' : formatPrice(d.revenueMonth)} sub={new Date().toLocaleDateString(dateLocale, { month: 'long', year: 'numeric' })} />
+            <RevenueItem label={t('adminCore.dashboard.revenueTotal')} value={loading ? '—' : formatPrice(d.revenueTotal)} sub={t('adminCore.dashboard.revenueTotalSub')} />
+          </div>
+          <p className="mt-3 flex flex-wrap gap-x-6 text-sm text-muted-foreground">
+            <CountLink label={t('adminCore.dashboard.kpiTotalOrders').toLowerCase()} value={loading ? '—' : d.totalOrders} to="/admin/commandes" />
+            <CountLink label={t('adminCore.dashboard.kpiTotalClients').toLowerCase()} value={loading ? '—' : d.totalClients} to="/admin/clients" />
+            <CountLink label={t('adminCore.dashboard.kpiActiveProducts').toLowerCase()} value={loading ? '—' : d.activeProducts} to="/admin/produits" />
+          </p>
+        </section>
       )}
 
       {/* Tables */}
-      <div className="grid md:grid-cols-2 gap-6">
+      <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
         {/* Dernières commandes */}
-        <div className="rounded-xl border overflow-hidden">
+        <div className={PANEL}>
           <div className="flex items-center justify-between px-4 py-3 border-b bg-muted/20">
-            <h2 className="font-semibold text-sm">{t('adminCore.dashboard.recentOrders')}</h2>
-            <Button variant="ghost" size="sm" asChild className="h-7 text-xs">
+            <h2 className="font-semibold text-forest-800">{t('adminCore.dashboard.recentOrders')}</h2>
+            <Button variant="ghost" size="sm" asChild className="h-9">
               <Link to="/admin/commandes">{t('adminCore.dashboard.viewAll')}</Link>
             </Button>
           </div>
@@ -209,12 +213,12 @@ export default function AdminDashboard() {
           <table className="w-full text-sm">
             <tbody>
               {!loading && d.recentOrders?.length === 0 && (
-                <tr><td className="px-4 py-6 text-center text-muted-foreground text-xs">{t('adminCore.dashboard.noOrders')}</td></tr>
+                <tr><td className="px-4 py-10 text-center text-muted-foreground">{t('adminCore.dashboard.noOrders')}</td></tr>
               )}
               {(d.recentOrders ?? []).map(o => (
                 <tr key={o.id} className="border-b last:border-0 hover:bg-muted/20 transition-colors">
-                  <td className="px-4 py-2.5">
-                    <Link to={`/admin/commandes/${o.order_number}`} className="font-mono text-xs text-primary hover:underline block">
+                  <td className="px-4 py-3">
+                    <Link to={`/admin/commandes/${o.order_number}`} className="font-semibold text-sm tabular-nums text-primary hover:underline block">
                       {o.order_number}
                     </Link>
                     <div className="flex items-center gap-1 mt-0.5">
@@ -224,10 +228,10 @@ export default function AdminDashboard() {
                       {o.payment_method === 'cod' && <Banknote className="h-3 w-3 text-muted-foreground" title={t('adminCore.dashboard.codTitle')} />}
                     </div>
                   </td>
-                  <td className="px-4 py-2.5 text-xs text-muted-foreground whitespace-nowrap">{formatDate(o.created_at, dateLocale)}</td>
-                  <td className="px-4 py-2.5 text-right text-xs font-semibold whitespace-nowrap">{formatPrice(o.total_mur)}</td>
-                  <td className="px-4 py-2.5 text-right">
-                    <span className={`inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold border ${
+                  <td className="px-4 py-3 text-xs text-muted-foreground whitespace-nowrap">{formatDate(o.created_at, dateLocale)}</td>
+                  <td className="px-4 py-3 text-right text-sm font-semibold tabular-nums whitespace-nowrap">{formatPrice(o.total_mur)}</td>
+                  <td className="px-4 py-3 text-right">
+                    <span className={`inline-flex items-center px-2 py-0.5 rounded-full text-xs font-semibold border ${
                       STATUS_ORDER_COLORS[o.status] ?? 'bg-muted text-muted-foreground border-border'
                     }`}>
                       {getLabel(o.status, o.fulfillment_type, i18n.language)}
@@ -243,10 +247,10 @@ export default function AdminDashboard() {
         {/* Colonne droite */}
         <div className="space-y-4">
           {/* Devis B2B */}
-          <div className="rounded-xl border overflow-hidden">
+          <div className={PANEL}>
             <div className="flex items-center justify-between px-4 py-3 border-b bg-muted/20">
-              <h2 className="font-semibold text-sm">{t('adminCore.dashboard.recentB2B')}</h2>
-              <Button variant="ghost" size="sm" asChild className="h-7 text-xs">
+              <h2 className="font-semibold text-forest-800">{t('adminCore.dashboard.recentB2B')}</h2>
+              <Button variant="ghost" size="sm" asChild className="h-9">
                 <Link to="/admin/b2b">{t('adminCore.dashboard.viewAll')}</Link>
               </Button>
             </div>
@@ -254,19 +258,19 @@ export default function AdminDashboard() {
             <table className="w-full text-sm">
               <tbody>
                 {!loading && d.recentB2B?.length === 0 && (
-                  <tr><td className="px-4 py-6 text-center text-muted-foreground text-xs">{t('adminCore.dashboard.noB2B')}</td></tr>
+                  <tr><td className="px-4 py-10 text-center text-muted-foreground">{t('adminCore.dashboard.noB2B')}</td></tr>
                 )}
                 {(d.recentB2B ?? []).map(b => (
                   <tr key={b.id} className="border-b last:border-0 hover:bg-muted/20 transition-colors">
-                    <td className="px-4 py-2.5">
-                      <Link to={`/admin/b2b/${b.id}`} className="font-medium text-xs text-primary hover:underline block">
+                    <td className="px-4 py-3">
+                      <Link to={`/admin/b2b/${b.id}`} className="font-semibold text-sm text-primary hover:underline block">
                         {b.business_name}
                       </Link>
                       <p className="text-xs text-muted-foreground">{b.contact_name}</p>
                     </td>
-                    <td className="px-4 py-2.5 text-xs text-muted-foreground whitespace-nowrap">{formatDate(b.created_at, dateLocale)}</td>
-                    <td className="px-4 py-2.5 text-right">
-                      <span className={`inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold border ${
+                    <td className="px-4 py-3 text-xs text-muted-foreground whitespace-nowrap">{formatDate(b.created_at, dateLocale)}</td>
+                    <td className="px-4 py-3 text-right">
+                      <span className={`inline-flex items-center px-2 py-0.5 rounded-full text-xs font-semibold border ${
                         b.status === 'new' ? 'bg-orange-100 text-orange-700 border-orange-200'
                         : b.status === 'won' ? 'bg-green-100 text-green-700 border-green-200'
                         : 'bg-muted text-muted-foreground border-border'
@@ -281,31 +285,9 @@ export default function AdminDashboard() {
             </table>
             </div>
           </div>
-
-          {/* Actions rapides */}
-          <div className="rounded-xl border p-4">
-            <h2 className="font-semibold text-sm mb-3">{t('adminCore.dashboard.quickActions')}</h2>
-            <div className="grid grid-cols-2 gap-2">
-              {isAdmin && (
-                <Button variant="outline" size="sm" asChild className="justify-start gap-2 h-9 text-xs">
-                  <Link to="/admin/produits/nouveau"><Plus className="h-3.5 w-3.5" /> {t('adminCore.dashboard.newProduct')}</Link>
-                </Button>
-              )}
-              <Button variant="outline" size="sm" asChild className="justify-start gap-2 h-9 text-xs">
-                <Link to="/admin/commandes"><ShoppingCart className="h-3.5 w-3.5" /> {t('adminCore.dashboard.ordersAction')}</Link>
-              </Button>
-              <Button variant="outline" size="sm" asChild className="justify-start gap-2 h-9 text-xs">
-                <Link to="/admin/semis"><Package className="h-3.5 w-3.5" /> {t('adminCore.dashboard.seedlingsAction')}</Link>
-              </Button>
-              {isAdmin && (
-                <Button variant="outline" size="sm" asChild className="justify-start gap-2 h-9 text-xs">
-                  <Link to="/admin/utilisateurs"><Users className="h-3.5 w-3.5" /> {t('adminCore.dashboard.usersAction')}</Link>
-                </Button>
-              )}
-            </div>
-          </div>
         </div>
       </div>
+      </>}
     </div>
   )
 }

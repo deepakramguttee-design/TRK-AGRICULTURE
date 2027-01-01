@@ -960,7 +960,7 @@
       "users": "Utilisateurs"
     },
     "dashboard": {
-      "title": "Dashboard",
+      "title": "Tableau de bord",
       "alertPendingOrders_one": "{{count}} commande en attente de confirmation",
       "alertPendingOrders_other": "{{count}} commandes en attente de confirmation",
       "alertJuicePending_one": "{{count}} paiement Juice à valider",
@@ -972,7 +972,7 @@
       "revenueTitle": "Chiffre d'affaires",
       "revenueToday": "Aujourd'hui",
       "revenueMonth": "Ce mois",
-      "revenueTotal": "Total (all time)",
+      "revenueTotal": "Total depuis le début",
       "revenueTodaySub": "commandes non annulées",
       "revenueTotalSub": "depuis le lancement",
       "recentOrders": "Dernières commandes",
@@ -986,7 +986,13 @@
       "seedlingsAction": "Semis",
       "usersAction": "Utilisateurs",
       "pickupTitle": "Retrait",
-      "codTitle": "COD"
+      "codTitle": "COD",
+      "todoTitle": "À traiter",
+      "todoOrders": "Commandes à confirmer",
+      "todoJuice": "Paiements Juice à valider",
+      "todoB2B": "Devis B2B à traiter",
+      "loadError": "Les données n'ont pas pu être chargées. Vérifie ta connexion, puis réessaie.",
+      "retry": "Réessayer"
     },
     "b2bStatus": {
       "new": "Nouveau",

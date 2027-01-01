@@ -986,7 +986,13 @@
       "seedlingsAction": "Semi",
       "usersAction": "Itilizater",
       "pickupTitle": "Ranmase",
-      "codTitle": "COD"
+      "codTitle": "COD",
+      "todoTitle": "Pou fer",
+      "todoOrders": "Komann pou konfirme",
+      "todoJuice": "Peyman Juice pou valide",
+      "todoB2B": "Devi B2B pou trete",
+      "loadError": "Pa finn kapav sarz bann done. Verifie to koneksion, lerla reseye.",
+      "retry": "Reseye"
     },
     "b2bStatus": {
       "new": "Nouvo",
