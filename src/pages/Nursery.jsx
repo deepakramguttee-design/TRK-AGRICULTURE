@@ -6,18 +6,18 @@ import { supabase } from '@/lib/supabase'
 import { Loader2, Leaf, Sun, Droplets, Layers, MessageCircle, BookOpen } from 'lucide-react'
 
 const GALLERY = [
-  { src: '/products/brocoli.jpg',              label: 'Brocoli' },
-  { src: '/products/chou-rouge.jpg',           label: 'Chou rouge' },
-  { src: '/products/choufleur-cristalboy.jpg', label: 'Chou-fleur' },
-  { src: '/products/laitue-tourbillon.jpg',    label: 'Laitue' },
-  { src: '/products/pomme-d-amour.jpg',        label: 'Tomate' },
-  { src: '/products/petsai-pomme.jpg',         label: 'Petsai' },
-  { src: '/products/persil-plat.jpg',          label: 'Persil' },
-  { src: '/products/gros-piment.jpg',          label: 'Piment' },
-  { src: '/products/oignon.jpg',               label: 'Oignon' },
-  { src: '/products/patisson.jpg',             label: 'Pâtisson' },
-  { src: '/products/concombre.jpg',            label: 'Concombre' },
-  { src: '/products/poireaux.jpg',             label: 'Poireaux' },
+  { src: '/produits/LEG-011-400.webp', label: 'Brocoli' },
+  { src: '/produits/LEG-003-400.webp', label: 'Chou rouge' },
+  { src: '/produits/LEG-010-400.webp', label: 'Chou-fleur' },
+  { src: '/produits/SAL-001-400.webp', label: 'Laitue' },
+  { src: '/produits/LEG-005-400.webp', label: 'Tomate' },
+  { src: '/produits/BRE-003-400.webp', label: 'Petsai' },
+  { src: '/produits/EPI-002-400.webp', label: 'Persil' },
+  { src: '/produits/LEG-016-400.webp', label: 'Piment' },
+  { src: '/produits/LEG-019-400.webp', label: 'Oignon' },
+  { src: '/produits/LEG-022-400.webp', label: 'Pâtisson' },
+  { src: '/produits/LEG-002-400.webp', label: 'Concombre' },
+  { src: '/produits/LEG-027-400.webp', label: 'Poireaux' },
 ]
 
 const CANOPY = '#1E4D2B'
@@ -217,8 +217,8 @@ export default function Nursery() {
                   loading="lazy"
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-                <span className="absolute bottom-2 left-0 right-0 text-center text-xs font-semibold text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300 drop-shadow-sm">
+                <div className="absolute inset-0 bg-gradient-to-b from-black/50 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                <span className="absolute top-2 left-0 right-0 text-center text-xs font-semibold text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300 drop-shadow-sm">
                   {label}
                 </span>
               </div>

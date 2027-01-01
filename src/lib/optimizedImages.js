@@ -4,7 +4,8 @@
 export const OPTIMIZED_SKUS = new Set([
   'BRE-001', 'BRE-002', 'BRE-003', 'BRE-004',
   'EPI-001', 'EPI-002', 'EPI-003', 'EPI-004',
-  'LEG-001', 'LEG-003', 'LEG-004', 'LEG-005', 'LEG-007', 'LEG-010',
+  'LEG-001', 'LEG-002', 'LEG-003', 'LEG-004', 'LEG-005', 'LEG-006',
+  'LEG-007', 'LEG-008', 'LEG-009', 'LEG-010',
   'LEG-011', 'LEG-013', 'LEG-015', 'LEG-016', 'LEG-017', 'LEG-018', 'LEG-019',
   'LEG-020', 'LEG-022', 'LEG-023', 'LEG-026', 'LEG-027', 'LEG-028',
   'LEG-029', 'LEG-030',
