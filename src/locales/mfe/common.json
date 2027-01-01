@@ -96,39 +96,28 @@
       "title": "Nou Prodwi, Tou Long Sezon",
       "note": "* Indikatif. Katalog mis azour selon rekolt disponib.",
       "summer": {
-        "tag": "☀️ Ete",
-        "label": "Zan–Mar",
+        "tag": "Ete",
+        "label": "Novam ziska Avril",
         "items": [
           "Bred Mouroum",
           "Leti",
-          "Sitronnel"
-        ]
-      },
-      "cyclone": {
-        "tag": "🌧 Siklonn",
-        "label": "Avr–Zin",
-        "items": [
-          "Epis Fort",
-          "Zerb Aromatik",
-          "Kreso"
-        ]
-      },
-      "winter": {
-        "tag": "💨 Liver",
-        "label": "Ziy–Sep",
-        "items": [
-          "Bred Sousou",
-          "Leti Boston",
-          "Tim"
-        ]
-      },
-      "spring": {
-        "tag": "🌱 Prentan",
-        "label": "Okt–Des",
-        "items": [
+          "Sitronnel",
           "Salade Varye",
           "Tomat Serize",
           "Bazlik"
+        ],
+        "cyclone": "Period siklonn: fin Novam ziska koumansman Mars"
+      },
+      "winter": {
+        "tag": "Liver",
+        "label": "Me ziska Oktob",
+        "items": [
+          "Epis Fort",
+          "Zerb Aromatik",
+          "Kreso",
+          "Bred Sousou",
+          "Leti Boston",
+          "Tim"
         ]
       }
     },

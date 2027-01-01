@@ -588,39 +588,28 @@
       "title": "Our products, through the seasons",
       "note": "* Indicative. The catalogue is updated according to available harvests.",
       "summer": {
-        "tag": "☀️ Summer",
-        "label": "Jan–Mar",
+        "tag": "Summer",
+        "label": "November to April",
         "items": [
           "Moringa leaves",
           "Lettuce",
-          "Lemongrass"
-        ]
-      },
-      "cyclone": {
-        "tag": "🌧 Cyclone",
-        "label": "Apr–Jun",
-        "items": [
-          "Robust spices",
-          "Aromatic herbs",
-          "Watercress"
-        ]
-      },
-      "winter": {
-        "tag": "💨 Winter",
-        "label": "Jul–Sep",
-        "items": [
-          "Chouchou leaves",
-          "Boston lettuce",
-          "Thyme"
-        ]
-      },
-      "spring": {
-        "tag": "🌱 Spring",
-        "label": "Oct–Dec",
-        "items": [
+          "Lemongrass",
           "Assorted salads",
           "Cherry tomatoes",
           "Basil"
+        ],
+        "cyclone": "Cyclone period: late November to early March"
+      },
+      "winter": {
+        "tag": "Winter",
+        "label": "May to October",
+        "items": [
+          "Robust spices",
+          "Aromatic herbs",
+          "Watercress",
+          "Chouchou leaves",
+          "Boston lettuce",
+          "Thyme"
         ]
       }
     },

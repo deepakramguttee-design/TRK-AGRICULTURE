@@ -10,11 +10,13 @@ import { supabase } from '@/lib/supabase'
 const WHY_COUNT = 4
 const MS_PER_DAY = 86400000
 const MAX_READY_BATCHES = 3
-// Ordre calendaire : janvier-mars, avril-juin, juillet-septembre, octobre-décembre.
-const SEASON_KEYS = ['summer', 'cyclone', 'winter', 'spring']
+// Maurice a deux saisons : été (novembre-avril) et hiver (mai-octobre).
+const SEASON_KEYS = ['summer', 'winter']
+const WINTER_MONTHS = { first: 4, last: 9 } // index JS : mai = 4, octobre = 9
 
-/** Les libellés de saison sont stockés avec un emoji en tête (« ☀️ Été »). */
-const stripLeadingEmoji = text => text.replace(/^[^\p{L}]+/u, '')
+function currentSeason(month) {
+  return month >= WINTER_MONTHS.first && month <= WINTER_MONTHS.last ? 'winter' : 'summer'
+}
 
 const isReady = (batch, now) =>
   batch.estimated_days - Math.floor((now - new Date(batch.sown_date)) / MS_PER_DAY) <= 0
@@ -101,22 +103,27 @@ function ReadyNow({ t, batches }) {
 }
 
 function Seasons({ t }) {
-  const current = Math.floor(new Date().getMonth() / 3)
+  const current = currentSeason(new Date().getMonth())
   return (
     <section className="paper py-16 md:py-24">
       <div className="container mx-auto px-4">
         <h2 className="font-display text-3xl md:text-4xl font-semibold text-forest-800 text-balance">{t('home.seasons.title')}</h2>
-        <ol className="mt-10 grid sm:grid-cols-2 lg:grid-cols-4 overflow-hidden rounded-2xl border border-forest-800/20 divide-y sm:divide-y-0 lg:divide-x divide-forest-800/20">
-          {SEASON_KEYS.map((key, i) => {
-            const isCurrent = i === current
+        <ol className="mt-10 grid md:grid-cols-2 overflow-hidden rounded-2xl border border-forest-800/20 divide-y md:divide-y-0 md:divide-x divide-forest-800/20">
+          {SEASON_KEYS.map(key => {
+            const isCurrent = key === current
             const items = t(`home.seasons.${key}.items`, { returnObjects: true })
             return (
-              <li key={key} aria-current={isCurrent ? 'date' : undefined} className={`p-6 ${isCurrent ? 'bg-forest-800 text-cream-50' : 'bg-cream-50 text-forest-800'}`}>
-                <p className="font-display text-2xl font-semibold">{stripLeadingEmoji(t(`home.seasons.${key}.tag`))}</p>
+              <li key={key} aria-current={isCurrent ? 'date' : undefined} className={`p-6 md:p-8 ${isCurrent ? 'bg-forest-800 text-cream-50' : 'bg-cream-50 text-forest-800'}`}>
+                <p className="font-display text-2xl font-semibold">{t(`home.seasons.${key}.tag`)}</p>
                 <p className={`text-sm ${isCurrent ? 'text-cream-100/85' : 'text-forest-700'}`}>{t(`home.seasons.${key}.label`)}</p>
-                <ul className="mt-5 space-y-1.5">
+                <ul className="mt-5 grid grid-cols-2 gap-x-6 gap-y-1.5">
                   {items.map(item => <li key={item}>{item}</li>)}
                 </ul>
+                {key === 'summer' && (
+                  <p className={`mt-5 border-t pt-4 text-sm ${isCurrent ? 'border-cream-50/25 text-cream-100/85' : 'border-forest-800/15 text-forest-700'}`}>
+                    {t('home.seasons.summer.cyclone')}
+                  </p>
+                )}
               </li>
             )
           })}

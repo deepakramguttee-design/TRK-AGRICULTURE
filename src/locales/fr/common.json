@@ -588,39 +588,28 @@
       "title": "Nos produits, au fil des saisons",
       "note": "* Indicatif. Le catalogue est mis à jour selon les récoltes disponibles.",
       "summer": {
-        "tag": "☀️ Été",
-        "label": "Jan–Mar",
+        "tag": "Été",
+        "label": "Novembre à avril",
         "items": [
           "Brèdes mourongue",
           "Laitue",
-          "Citronnelle"
-        ]
-      },
-      "cyclone": {
-        "tag": "🌧 Cyclone",
-        "label": "Avr–Jun",
-        "items": [
-          "Épices robustes",
-          "Herbes aromatiques",
-          "Cresson"
-        ]
-      },
-      "winter": {
-        "tag": "💨 Hiver",
-        "label": "Jul–Sep",
-        "items": [
-          "Brèdes chouchou",
-          "Laitue boston",
-          "Thym"
-        ]
-      },
-      "spring": {
-        "tag": "🌱 Printemps",
-        "label": "Oct–Déc",
-        "items": [
+          "Citronnelle",
           "Salades variées",
           "Tomates cerise",
           "Basilic"
+        ],
+        "cyclone": "Période cyclonique : fin novembre à début mars"
+      },
+      "winter": {
+        "tag": "Hiver",
+        "label": "Mai à octobre",
+        "items": [
+          "Épices robustes",
+          "Herbes aromatiques",
+          "Cresson",
+          "Brèdes chouchou",
+          "Laitue boston",
+          "Thym"
         ]
       }
     },
