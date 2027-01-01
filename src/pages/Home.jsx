@@ -1,8 +1,7 @@
 import { useEffect, useState } from 'react'
-import { Link, Navigate } from 'react-router-dom'
+import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { ArrowRight } from 'lucide-react'
-import { useAuth } from '@/contexts/AuthContext'
 import { Button } from '@/components/ui/button'
 import FeaturedProducts from '@/components/FeaturedProducts'
 import { supabase } from '@/lib/supabase'
@@ -152,7 +151,6 @@ function FinalCta({ t }) {
 
 export default function Home() {
   const { t } = useTranslation()
-  const { isAdmin, isEmployee, loading: authLoading } = useAuth()
   const [readyBatches, setReadyBatches] = useState([])
 
   useEffect(() => {
@@ -163,13 +161,6 @@ export default function Home() {
       setReadyBatches(data.filter(b => isReady(b, now)).slice(0, MAX_READY_BATCHES))
     })
   }, [])
-
-  // Staff (admin/operator) déjà connecté qui ouvre l'accueil → espace staff.
-  // L'admin en session AAL1 sera renvoyé par ProtectedAdminRoute vers
-  // /admin/login pour finir son TOTP.
-  if (!authLoading && (isAdmin || isEmployee)) {
-    return <Navigate to="/admin" replace />
-  }
 
   return (
     <div className="flex flex-col">

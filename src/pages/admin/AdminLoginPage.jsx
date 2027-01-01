@@ -47,10 +47,12 @@ export default function AdminLoginPage() {
     <div className="min-h-screen bg-[#f4f1ea] flex items-center justify-center px-4">
       <div className="w-full max-w-sm">
         <div className="flex flex-col items-center mb-8">
-          <div className="w-14 h-14 rounded-2xl bg-primary flex items-center justify-center mb-4 shadow-lg shadow-green-200">
-            <Leaf className="h-7 w-7 text-white" />
-          </div>
-          <h1 className="font-display text-2xl font-bold text-zinc-900">Kailash Farming</h1>
+          <Link to="/" className="flex flex-col items-center rounded-2xl">
+            <div className="w-14 h-14 rounded-2xl bg-primary flex items-center justify-center mb-4 shadow-lg shadow-green-200">
+              <Leaf className="h-7 w-7 text-white" />
+            </div>
+            <h1 className="font-display text-2xl font-bold text-zinc-900">Kailash Farming</h1>
+          </Link>
           <div className="flex items-center gap-1.5 mt-1.5 text-xs text-zinc-500">
             <ShieldCheck className="h-3.5 w-3.5 text-primary" />
             {t('adminLogin.title')}

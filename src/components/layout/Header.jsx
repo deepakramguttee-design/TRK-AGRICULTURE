@@ -24,7 +24,8 @@ const NAV_LINKS = [
 export default function Header() {
   const { t } = useTranslation()
   const { cartCount } = useCart()
-  const { user, profile, isAdmin, signOut } = useAuth()
+  const { user, profile, isAdmin, isEmployee, signOut } = useAuth()
+  const isStaff = isAdmin || isEmployee
   const navigate = useNavigate()
   const location = useLocation()
   const [mobileOpen, setMobileOpen] = useState(false)
@@ -45,8 +46,8 @@ export default function Header() {
     <header className="sticky top-9 z-40 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
       <div className="container mx-auto flex h-16 items-center justify-between px-4">
 
-        {/* Logo */}
-        <Link to="/" className="flex items-center gap-2.5 group shrink-0" aria-label="Kailash Farming">
+        {/* Logo : remonte aussi en haut quand on est déjà sur l'accueil */}
+        <Link to="/" onClick={() => window.scrollTo(0, 0)} className="flex items-center gap-2.5 group shrink-0" aria-label="Kailash Farming">
           <div className="w-8 h-8 rounded-full bg-forest-800 flex items-center justify-center transition-all duration-300 group-hover:scale-110">
             <Leaf className="h-4 w-4 text-lime" />
           </div>
@@ -74,10 +75,10 @@ export default function Header() {
 
         {/* Right actions */}
         <div className="flex items-center gap-1">
-          {isAdmin && (
+          {isStaff && (
             <Link
               to="/admin"
-              className="hidden lg:block text-xs text-muted-foreground/60 hover:text-foreground transition-colors px-2"
+              className="hidden lg:block text-xs text-muted-foreground hover:text-foreground transition-colors px-2"
             >
               Admin
             </Link>
@@ -113,7 +114,7 @@ export default function Header() {
               <DropdownMenuContent align="end" className="w-48">
                 <div className="px-2 py-1.5 text-xs text-muted-foreground truncate">{user.email}</div>
                 <DropdownMenuSeparator />
-                {isAdmin && (
+                {isStaff && (
                   <DropdownMenuItem asChild>
                     <Link to="/admin" className="flex items-center gap-2">
                       <LayoutDashboard className="h-3.5 w-3.5" />
@@ -155,7 +156,7 @@ export default function Header() {
                 <Link
                   to="/"
                   className="flex items-center gap-2.5 mb-6"
-                  onClick={() => setMobileOpen(false)}
+                  onClick={() => { setMobileOpen(false); window.scrollTo(0, 0) }}
                 >
                   <div className="w-8 h-8 rounded-full bg-forest-800 flex items-center justify-center">
                     <Leaf className="h-4 w-4 text-lime" />
@@ -188,7 +189,7 @@ export default function Header() {
                       <User className="h-4 w-4" />
                       {t('nav.account')}
                     </Link>
-                    {isAdmin && (
+                    {isStaff && (
                       <Link
                         to="/admin"
                         className="text-sm font-medium py-2.5 px-3 rounded-lg flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors"

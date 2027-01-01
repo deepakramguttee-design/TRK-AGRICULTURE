@@ -67,7 +67,7 @@ export default function Footer() {
 
           {/* Brand column */}
           <div>
-            <Link to="/" className="flex items-center gap-2.5 mb-4 group w-fit" aria-label="Kailash Farming">
+            <Link to="/" onClick={() => window.scrollTo(0, 0)} className="flex items-center gap-2.5 mb-4 group w-fit" aria-label="Kailash Farming">
               <div className="w-8 h-8 rounded-full bg-forest-800 flex items-center justify-center transition-transform group-hover:scale-110">
                 <Leaf className="h-4 w-4 text-lime" />
               </div>
