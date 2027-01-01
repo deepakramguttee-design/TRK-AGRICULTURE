@@ -71,19 +71,24 @@ export default function Header() {
               {t(link.labelKey)}
             </Link>
           ))}
+          {isStaff && (
+            <Link
+              to="/admin"
+              aria-current={isStaffArea ? 'page' : undefined}
+              className={`ml-1 flex items-center gap-1.5 whitespace-nowrap text-sm font-semibold px-3 py-1.5 rounded-md border transition-colors ${
+                isStaffArea
+                  ? 'bg-forest-800 border-forest-800 text-cream-100'
+                  : 'border-forest-800/25 text-forest-800 hover:bg-forest-800 hover:text-cream-100'
+              }`}
+            >
+              <LayoutDashboard className="h-4 w-4" />
+              Admin
+            </Link>
+          )}
         </nav>
 
         {/* Right actions */}
         <div className="flex items-center gap-1">
-          {isStaff && (
-            <Link
-              to="/admin"
-              className="hidden lg:block text-xs text-muted-foreground hover:text-foreground transition-colors px-2"
-            >
-              Admin
-            </Link>
-          )}
-
           {/* Cart */}
           <Button variant="ghost" size="icon" asChild>
             <Link to="/panier" aria-label={t('nav.cart')}>
@@ -164,6 +169,17 @@ export default function Header() {
                   <span className="font-display text-lg font-semibold text-forest-800">Kailash <span className="text-leaf">Farming</span></span>
                 </Link>
 
+                {isStaff && (
+                  <Link
+                    to="/admin"
+                    className="flex items-center gap-2 text-sm font-semibold h-11 px-3 mb-2 rounded-lg bg-forest-800 text-cream-100"
+                    onClick={() => setMobileOpen(false)}
+                  >
+                    <LayoutDashboard className="h-4 w-4" />
+                    Admin
+                  </Link>
+                )}
+
                 {navLinks.map((link) => (
                   <Link
                     key={link.to}
@@ -189,16 +205,6 @@ export default function Header() {
                       <User className="h-4 w-4" />
                       {t('nav.account')}
                     </Link>
-                    {isStaff && (
-                      <Link
-                        to="/admin"
-                        className="text-sm font-medium py-2.5 px-3 rounded-lg flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors"
-                        onClick={() => setMobileOpen(false)}
-                      >
-                        <LayoutDashboard className="h-4 w-4" />
-                        Admin
-                      </Link>
-                    )}
                     <button
                       onClick={() => { handleSignOut(); setMobileOpen(false) }}
                       className="text-sm font-medium py-2.5 px-3 rounded-lg flex items-center gap-2 text-destructive w-full hover:bg-destructive/10 transition-colors"
