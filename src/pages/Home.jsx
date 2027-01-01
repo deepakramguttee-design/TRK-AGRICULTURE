@@ -4,11 +4,11 @@ import { useTranslation } from 'react-i18next'
 import { ArrowRight } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import FeaturedProducts from '@/components/FeaturedProducts'
+import { daysSince } from '@/lib/dates'
 import { supabase } from '@/lib/supabase'
 import { useDeliveryEnabled } from '@/hooks/useDeliveryEnabled'
 
 const WHY_COUNT = 4
-const MS_PER_DAY = 86400000
 const MAX_READY_BATCHES = 3
 // Maurice a deux saisons : été (novembre-avril) et hiver (mai-octobre).
 const SEASON_KEYS = ['summer', 'winter']
@@ -18,8 +18,7 @@ function currentSeason(month) {
   return month >= WINTER_MONTHS.first && month <= WINTER_MONTHS.last ? 'winter' : 'summer'
 }
 
-const isReady = (batch, now) =>
-  batch.estimated_days - Math.floor((now - new Date(batch.sown_date)) / MS_PER_DAY) <= 0
+const isReady = batch => batch.estimated_days - daysSince(batch.sown_date) <= 0
 
 function Hero({ t }) {
   const isDelivery = useDeliveryEnabled()
@@ -161,8 +160,7 @@ export default function Home() {
     supabase.from('sowing_batches').select('*').then(({ data, error }) => {
       if (error) console.error('Lots de pépinière indisponibles :', error.message)
       if (!data) return
-      const now = Date.now()
-      setReadyBatches(data.filter(b => isReady(b, now)).slice(0, MAX_READY_BATCHES))
+      setReadyBatches(data.filter(b => isReady(b)).slice(0, MAX_READY_BATCHES))
     })
   }, [])
 

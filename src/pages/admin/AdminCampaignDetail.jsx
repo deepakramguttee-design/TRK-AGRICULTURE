@@ -159,6 +159,12 @@ export default function AdminCampaignDetail() {
   const stCls = campaign ? (STATUS_STYLES[campaign.status] ?? 'bg-muted') : null
   const stLabel = campaign ? t(`adminCampaigns.status.${campaign.status}`, { defaultValue: campaign.status }) : null
   const recipientsCount = campaign?.recipients_count ?? 0
+  // L'envoi part de la version enregistrée : on bloque si l'écran en diffère.
+  const current = payload()
+  const hasUnsavedChanges = Boolean(campaign) && (
+    ['name', 'channel', 'subject', 'body_text', 'body_html'].some(k => (current[k] ?? '') !== (campaign[k] ?? '')) ||
+    ['account_type', 'district', 'min_orders', 'inactive_days'].some(k => String(current.audience_filter[k] ?? '') !== String(campaign.audience_filter?.[k] ?? ''))
+  )
 
   return (
     <div className="max-w-4xl">
@@ -286,8 +292,9 @@ export default function AdminCampaignDetail() {
                   {' '}{t('adminCampaigns.detail.costBreakdown', { count: smsCount, segments: segs, unit: SMS_COST_PER_SEGMENT_MUR })}
                 </p>
               )}
+              {editable && hasUnsavedChanges && <p role="status" className="rounded-md bg-amber-50 p-3 text-sm text-amber-900">{t('adminCampaigns.detail.unsaved')}</p>}
               {editable && recipientsCount > 0 && (
-                <Button size="sm" onClick={() => setConfirmSend(true)} disabled={busy} className="w-full gap-1.5">
+                <Button size="sm" onClick={() => setConfirmSend(true)} disabled={busy || hasUnsavedChanges} className="w-full gap-1.5">
                   {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}{t('adminCampaigns.detail.sendCampaign')}
                 </Button>
               )}

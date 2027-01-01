@@ -765,7 +765,9 @@
     "empty": "Aucune commande trouvée",
     "status": {
       "pending": "En attente",
-      "paid": "Payé"
+      "paid": "Payé",
+      "failed": "Échoué",
+      "cancelled": "Annulée"
     },
     "methods": {
       "cod": "Espèces (COD)",
@@ -954,7 +956,8 @@
         "passwordTooShortDesc": "Au moins 8 caractères.",
         "memberAdded": "Membre ajouté",
         "memberAddedDesc": "{{email}} — rôle : {{role}}."
-      }
+      },
+      "roleConfirm": "Donner le rôle {{role}} à {{label}} ?"
     }
   },
   "adminCore": {
@@ -1340,7 +1343,8 @@
       "audienceCalculated": "Audience calculée : {{count}} destinataire(s)",
       "sendError": "Erreur d'envoi",
       "sendDone": "Envoi terminé",
-      "sendDoneDesc": "{{sent}} envoyé(s), {{failed}} échec(s)"
+      "sendDoneDesc": "{{sent}} envoyé(s), {{failed}} échec(s)",
+      "unsaved": "Modifications non enregistrées : enregistrez avant d'envoyer."
     }
   },
   "adminOrders": {
@@ -1411,7 +1415,9 @@
       "statusUpdated": "Statut mis à jour ✓",
       "statusUpdatedTo": "Statut mis à jour : {{status}}",
       "juicePaymentValidated": "Paiement Juice validé ✓",
-      "juicePaymentValidatedDesc": "La commande est marquée comme payée."
+      "juicePaymentValidatedDesc": "La commande est marquée comme payée.",
+      "cancelConfirm": "Annuler la commande {{number}} ?",
+      "nextConfirm": "Passer la commande à « {{status}} » ?"
     }
   },
   "common": {
@@ -1421,5 +1427,35 @@
   "notFound": {
     "title": "Page introuvable",
     "desc": "Cette adresse n'existe pas ou plus. Nos plants sont dans le catalogue."
+  },
+  "accounting": {
+    "title": "Comptabilité",
+    "subtitle": "Ventes et paiements de la boutique en ligne, mois par mois, en roupies. Les dépenses ne sont pas suivies ici.",
+    "year": "Année",
+    "month": "Mois",
+    "total": "Total",
+    "exportMonths": "Tableau pour Excel",
+    "exportOrders": "Détail des commandes",
+    "cols": {
+      "orders": "Commandes",
+      "sales": "Ventes",
+      "cash": "Espèces",
+      "juice": "Juice",
+      "other": "Autres",
+      "collected": "Encaissé",
+      "due": "Reste à encaisser"
+    },
+    "note": "Ventes et reste à encaisser : mois de la commande. Encaissé : mois du paiement. Commandes annulées exclues.",
+    "cancelledPaid": "À vérifier : Rs {{amount}} de commandes annulées mais marquées payées, non comptées dans le tableau.",
+    "detail": {
+      "order": "N° commande",
+      "date": "Date",
+      "customer": "Client",
+      "amount": "Montant Rs",
+      "method": "Mode de paiement",
+      "payment": "Paiement",
+      "paidOn": "Payée le",
+      "status": "Statut"
+    }
   }
 }

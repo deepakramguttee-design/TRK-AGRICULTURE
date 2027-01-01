@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { supabase } from '@/lib/supabase'
+import { shopDay } from '@/lib/dates'
 import { toast } from '@/hooks/use-toast'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
@@ -57,7 +58,7 @@ export default function AdminPayments() {
   useEffect(() => {
     supabase
       .from('orders')
-      .select('id, order_number, created_at, customer_name, customer_phone, guest_phone, customer_notes, total_mur, payment_method, payment_status')
+      .select('id, order_number, created_at, customer_name, customer_phone, guest_phone, customer_notes, total_mur, payment_method, payment_status, status')
       .order('created_at', { ascending: false })
       .then(({ data, error }) => {
         if (error) toast({ title: t('payments.loadError'), description: error.message, variant: 'destructive' })
@@ -76,17 +77,17 @@ export default function AdminPayments() {
 
   const matchesMethodAndDate = o =>
     (filterMethod === 'all' || o.payment_method === filterMethod) &&
-    (!filterDate || (o.created_at || '').slice(0, 10) === filterDate)
+    (!filterDate || shopDay(o.created_at) === filterDate)
 
   const filtered = orders.filter(o =>
     matchesMethodAndDate(o) &&
-    (filterPayStatus === 'all' || o.payment_status === filterPayStatus)
+    (filterPayStatus === 'all' || (o.payment_status === filterPayStatus && !(filterPayStatus === 'pending' && o.status === 'cancelled')))
   )
 
   // Somme à encaisser : toutes les commandes pending des filtres méthode/date,
   // indépendamment du filtre de statut affiché.
   const pendingTotal = orders
-    .filter(o => o.payment_status === 'pending' && matchesMethodAndDate(o))
+    .filter(o => o.payment_status === 'pending' && o.status !== 'cancelled' && matchesMethodAndDate(o))
     .reduce((s, o) => s + Number(o.total_mur || 0), 0)
 
   async function markPaid() {
@@ -190,7 +191,9 @@ export default function AdminPayments() {
             {filtered.map(order => {
               const method = PAYMENT_METHODS[order.payment_method] ?? PAYMENT_METHODS.cod
               const MethodIcon = method.icon
-              const isPending = order.payment_status === 'pending'
+              const isCancelled = order.status === 'cancelled' && order.payment_status !== 'paid'
+              const isPending = order.payment_status === 'pending' && !isCancelled
+              const isPaid = order.payment_status === 'paid'
               return (
                 <tr key={order.id} className="border-b last:border-0 hover:bg-muted/30 transition-colors">
                   <td className="px-4 py-3">
@@ -216,6 +219,10 @@ export default function AdminPayments() {
                     {isPending ? (
                       <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold border bg-orange-100 text-orange-700 border-orange-200 whitespace-nowrap">
                         {t('payments.status.pending')}
+                      </span>
+                    ) : !isPaid ? (
+                      <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold border bg-red-50 text-red-700 border-red-200 whitespace-nowrap">
+                        {t(isCancelled ? 'payments.status.cancelled' : 'payments.status.failed')}
                       </span>
                     ) : (
                       <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold border bg-green-100 text-green-700 border-green-200 whitespace-nowrap">

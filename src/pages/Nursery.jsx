@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
+import { daysSince } from '@/lib/dates'
 import { supabase } from '@/lib/supabase'
 import { Loader2, Leaf, Sun, Droplets, Layers, MessageCircle, BookOpen } from 'lucide-react'
 
@@ -40,11 +41,6 @@ function inferCategory(name) {
   return 'legumes'
 }
 
-function daysElapsed(sownDate) {
-  const today = new Date(); today.setHours(0, 0, 0, 0)
-  return Math.floor((today - new Date(sownDate)) / 86400000)
-}
-
 function formatDate(sownDate, extraDays, locale) {
   const d = new Date(sownDate)
   d.setDate(d.getDate() + extraDays)
@@ -64,7 +60,7 @@ export default function Nursery() {
       if (error) { setError(error.message) }
       else {
         const enriched = (data ?? []).map(b => {
-          const elapsed   = daysElapsed(b.sown_date)
+          const elapsed   = daysSince(b.sown_date)
           const remaining = b.estimated_days - elapsed
           const progress  = Math.min(100, Math.round((elapsed / b.estimated_days) * 100))
           return { ...b, elapsed, remaining, progress }

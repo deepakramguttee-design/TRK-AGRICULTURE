@@ -28,6 +28,7 @@ import AdminCampaignsList from './pages/admin/AdminCampaignsList'
 import AdminCampaignDetail from './pages/admin/AdminCampaignDetail'
 import Unsubscribe from './pages/Unsubscribe'
 import AdminOrdersList from './pages/admin/AdminOrdersList'
+import AdminAccounting from './pages/admin/AdminAccounting'
 import AdminPayments from './pages/admin/AdminPayments'
 import AdminOrderDetail from './pages/admin/AdminOrderDetail'
 import AdminB2BList from './pages/admin/AdminB2BList'
@@ -97,6 +98,7 @@ function App() {
                   <Route path="clients/:id" element={<AdminClientProfile />} />
                   <Route path="campagnes" element={<RequireAdmin><AdminCampaignsList /></RequireAdmin>} />
                   <Route path="campagnes/:id" element={<RequireAdmin><AdminCampaignDetail /></RequireAdmin>} />
+                  <Route path="comptabilite" element={<RequireAdmin><AdminAccounting /></RequireAdmin>} />
                   <Route path="encaissements" element={<AdminPayments />} />
                   <Route path="b2b" element={<AdminB2BList />} />
                   <Route path="b2b/:id" element={<AdminB2BDetail />} />

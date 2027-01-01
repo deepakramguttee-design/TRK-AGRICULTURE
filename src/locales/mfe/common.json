@@ -765,7 +765,9 @@
     "empty": "Pena komann",
     "status": {
       "pending": "An atant",
-      "paid": "Peye"
+      "paid": "Peye",
+      "failed": "Pa finn marse",
+      "cancelled": "Anile"
     },
     "methods": {
       "cod": "Kas (COD)",
@@ -954,7 +956,8 @@
         "passwordTooShortDesc": "Omwin 8 karakter.",
         "memberAdded": "Manb azoute",
         "memberAddedDesc": "{{email}} — rol : {{role}}."
-      }
+      },
+      "roleConfirm": "Donn {{label}} rol {{role}} ?"
     }
   },
   "adminCore": {
@@ -1340,7 +1343,8 @@
       "audienceCalculated": "Lodyans kalkile : {{count}} destinater",
       "sendError": "Erer lavoy",
       "sendDone": "Lavoy termine",
-      "sendDoneDesc": "{{sent}} avoye, {{failed}} esek"
+      "sendDoneDesc": "{{sent}} avoye, {{failed}} esek",
+      "unsaved": "Sanzman pa anrezistre: anrezistre avan avoye."
     }
   },
   "adminOrders": {
@@ -1411,7 +1415,9 @@
       "statusUpdated": "Stati azour ✓",
       "statusUpdatedTo": "Stati azour : {{status}}",
       "juicePaymentValidated": "Peyman Juice valide ✓",
-      "juicePaymentValidatedDesc": "Komann la marke kouma peye."
+      "juicePaymentValidatedDesc": "Komann la marke kouma peye.",
+      "cancelConfirm": "Anil komand {{number}} ?",
+      "nextConfirm": "Met komand la lor « {{status}} » ?"
     }
   },
   "common": {
@@ -1421,5 +1427,35 @@
   "notFound": {
     "title": "Paz pa trouve",
     "desc": "Sa ladres la pa existe. Nou bann plant dan katalog."
+  },
+  "accounting": {
+    "title": "Kontabilite",
+    "subtitle": "Lavant ek peyman laboutik, mwa par mwa, an roupi. Depans pa swiv isi.",
+    "year": "Lane",
+    "month": "Mwa",
+    "total": "Total",
+    "exportMonths": "Tablo pou Excel",
+    "exportOrders": "Detay komand",
+    "cols": {
+      "orders": "Komand",
+      "sales": "Lavant",
+      "cash": "Kas",
+      "juice": "Juice",
+      "other": "Lezot",
+      "collected": "Kolekte",
+      "due": "Res pou kolekte"
+    },
+    "note": "Lavant ek res: mwa komand. Kolekte: mwa peyman. Komand anile pa konte.",
+    "cancelledPaid": "Pou verifie: Rs {{amount}} komand anile me make peye, pa konte dan tablo.",
+    "detail": {
+      "order": "No komand",
+      "date": "Dat",
+      "customer": "Kliyan",
+      "amount": "Montan Rs",
+      "method": "Mod peyman",
+      "payment": "Peyman",
+      "paidOn": "Peye le",
+      "status": "Stati"
+    }
   }
 }

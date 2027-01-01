@@ -765,7 +765,9 @@
     "empty": "No orders found",
     "status": {
       "pending": "Pending",
-      "paid": "Paid"
+      "paid": "Paid",
+      "failed": "Failed",
+      "cancelled": "Cancelled"
     },
     "methods": {
       "cod": "Cash (COD)",
@@ -954,7 +956,8 @@
         "passwordTooShortDesc": "At least 8 characters.",
         "memberAdded": "Member added",
         "memberAddedDesc": "{{email}} — role: {{role}}."
-      }
+      },
+      "roleConfirm": "Give {{label}} the {{role}} role?"
     }
   },
   "adminCore": {
@@ -1340,7 +1343,8 @@
       "audienceCalculated": "Audience calculated: {{count}} recipient(s)",
       "sendError": "Send error",
       "sendDone": "Send complete",
-      "sendDoneDesc": "{{sent}} sent, {{failed}} failure(s)"
+      "sendDoneDesc": "{{sent}} sent, {{failed}} failure(s)",
+      "unsaved": "Unsaved changes: save before sending."
     }
   },
   "adminOrders": {
@@ -1411,7 +1415,9 @@
       "statusUpdated": "Status updated ✓",
       "statusUpdatedTo": "Status updated: {{status}}",
       "juicePaymentValidated": "Juice payment validated ✓",
-      "juicePaymentValidatedDesc": "The order is marked as paid."
+      "juicePaymentValidatedDesc": "The order is marked as paid.",
+      "cancelConfirm": "Cancel order {{number}}?",
+      "nextConfirm": "Move the order to “{{status}}”?"
     }
   },
   "common": {
@@ -1421,5 +1427,35 @@
   "notFound": {
     "title": "Page not found",
     "desc": "This address does not exist, or no longer does. Our plants are in the catalogue."
+  },
+  "accounting": {
+    "title": "Accounting",
+    "subtitle": "Online shop sales and payments, month by month, in rupees. Expenses are not tracked here.",
+    "year": "Year",
+    "month": "Month",
+    "total": "Total",
+    "exportMonths": "Table for Excel",
+    "exportOrders": "Order details",
+    "cols": {
+      "orders": "Orders",
+      "sales": "Sales",
+      "cash": "Cash",
+      "juice": "Juice",
+      "other": "Other",
+      "collected": "Collected",
+      "due": "Outstanding"
+    },
+    "note": "Sales and outstanding: month of the order. Collected: month of payment. Cancelled orders are excluded.",
+    "cancelledPaid": "To check: Rs {{amount}} of cancelled orders marked as paid, not counted in the table.",
+    "detail": {
+      "order": "Order no.",
+      "date": "Date",
+      "customer": "Customer",
+      "amount": "Amount Rs",
+      "method": "Payment method",
+      "payment": "Payment",
+      "paidOn": "Paid on",
+      "status": "Status"
+    }
   }
 }

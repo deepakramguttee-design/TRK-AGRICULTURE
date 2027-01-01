@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { daysSince } from '@/lib/dates'
 import { supabase } from '@/lib/supabase'
 import { toast } from '@/hooks/use-toast'
 import { Button } from '@/components/ui/button'
@@ -15,11 +16,6 @@ const TODAY = new Date().toISOString().slice(0, 10)
 const EMPTY = {
   product_id: '', variety_name: '', sown_date: TODAY,
   estimated_days: 21, quantity_plateaux: 1, notes: '',
-}
-
-function daysElapsed(sownDate) {
-  const today = new Date(); today.setHours(0, 0, 0, 0)
-  return Math.floor((today - new Date(sownDate)) / 86400000)
 }
 
 function fmt(d, lang) {
@@ -169,7 +165,7 @@ export default function AdminSowingList() {
               <tr><td colSpan={7} className="px-4 py-8 text-center text-muted-foreground text-sm">{t('adminSowing.empty')}</td></tr>
             )}
             {batches.map(b => {
-              const elapsed = daysElapsed(b.sown_date)
+              const elapsed = daysSince(b.sown_date)
               const remaining = b.estimated_days - elapsed
               const progress = Math.min(100, Math.round((elapsed / b.estimated_days) * 100))
               const isReady = remaining <= 0

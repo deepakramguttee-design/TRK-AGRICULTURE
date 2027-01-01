@@ -10,7 +10,7 @@ const INITIAL = {
   name_en: '',
   category: '',
   price_mur: '',
-  unit: 'plant',
+  unit: 'plateau',
   description: '',
   is_active: true,
 }
@@ -26,7 +26,7 @@ export default function AdminProductCreate() {
       name_en: values.name_en || values.name_fr,
       category: values.category,
       price_mur: parseFloat(values.price_mur),
-      unit: values.unit || 'plant',
+      unit: values.unit || 'plateau',
       description_fr: values.description,
       description_en: values.description,
       is_active: values.is_active,

@@ -123,19 +123,21 @@ export default function AdminUsersList() {
   const [updatingId, setUpdatingId] = useState(null)
 
   async function loadCustomers() {
-    const { data } = await supabase
+    const { data, error } = await supabase
       .from('customers')
-      .select('id, full_name, phone, account_type, company_name, preferred_lang, discount_pct, created_at')
+      .select('id, user_id, full_name, phone, account_type, company_name, preferred_lang, discount_pct, created_at')
       .order('created_at', { ascending: false })
+    if (error) { toast({ title: t('adminClients.common.error'), description: t('common.offline'), variant: 'destructive' }); return }
     setCustomers(data ?? [])
   }
 
   async function loadTeam() {
-    const { data } = await supabase
+    const { data, error } = await supabase
       .from('profiles')
       .select('id, role, email, full_name, created_at')
       .in('role', ['admin', 'operator'])
       .order('created_at', { ascending: false })
+    if (error) { toast({ title: t('adminClients.common.error'), description: t('common.offline'), variant: 'destructive' }); return }
     setTeam(data ?? [])
   }
 
@@ -143,7 +145,8 @@ export default function AdminUsersList() {
     Promise.all([loadCustomers(), loadTeam()]).finally(() => setLoading(false))
   }, [])
 
-  async function changeRole(id, newRole) {
+  async function changeRole(id, newRole, label) {
+    if (!window.confirm(t('adminClients.users.roleConfirm', { label, role: t(`adminClients.users.roles.${newRole}`) }))) return
     setUpdatingId(id)
     const { error } = await supabase.from('profiles').update({ role: newRole }).eq('id', id)
     if (error) {
@@ -252,7 +255,7 @@ export default function AdminUsersList() {
             {search ? t('adminClients.users.noResults') : t('adminClients.users.noClients')}
           </div>
         ) : (
-          <div className="rounded-lg border overflow-hidden">
+          <div className="rounded-lg border overflow-x-auto">
             <table className="w-full text-sm">
               <thead>
                 <tr className="bg-muted/40 border-b">
@@ -319,12 +322,12 @@ export default function AdminUsersList() {
                         <td className="px-4 py-3">
                           <button
                             type="button"
-                            disabled={updatingId === c.id}
-                            onClick={() => deleteUser(c.id, c.full_name || c.phone || t('adminClients.common.noName'))}
+                            disabled={!c.user_id || updatingId === c.user_id}
+                            onClick={() => deleteUser(c.user_id, c.full_name || c.phone || t('adminClients.common.noName'))}
                             title={t('adminClients.users.deleteAccount')}
                             className="rounded-md p-1.5 text-muted-foreground hover:text-red-600 hover:bg-red-50 transition-colors disabled:opacity-40"
                           >
-                            {updatingId === c.id ? <Loader2 className="h-4 w-4 animate-spin" /> : <Trash2 className="h-4 w-4" />}
+                            {c.user_id && updatingId === c.user_id ? <Loader2 className="h-4 w-4 animate-spin" /> : <Trash2 className="h-4 w-4" />}
                           </button>
                         </td>
                       )}
@@ -342,7 +345,7 @@ export default function AdminUsersList() {
             {search ? t('adminClients.users.noResults') : t('adminClients.users.noTeam')}
           </div>
         ) : (
-          <div className="rounded-lg border overflow-hidden">
+          <div className="rounded-lg border overflow-x-auto">
             <table className="w-full text-sm">
               <thead>
                 <tr className="bg-muted/40 border-b">
@@ -383,8 +386,8 @@ export default function AdminUsersList() {
                             <div className="relative">
                               <select
                                 value={m.role}
-                                disabled={updatingId === m.id}
-                                onChange={e => changeRole(m.id, e.target.value)}
+                                disabled={updatingId === m.id || m.id === user?.id}
+                                onChange={e => changeRole(m.id, e.target.value, m.full_name || m.email)}
                                 className="text-xs border rounded-md px-2 py-1 bg-white focus:outline-none focus:ring-1 focus:ring-ring pr-6 appearance-none disabled:opacity-50"
                               >
                                 <option value="operator">{t('adminClients.users.roles.operator')}</option>

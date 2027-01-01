@@ -70,6 +70,7 @@ export default function AdminOrderDetail() {
   const { getLabel } = useOrderStatusLabels()
   const [order, setOrder] = useState(null)
   const [items, setItems] = useState([])
+  const [hasItemsError, setHasItemsError] = useState(false)
   const [loading, setLoading] = useState(true)
   const [saving, setSaving] = useState(false)
 
@@ -86,10 +87,11 @@ export default function AdminOrderDetail() {
         return
       }
       setOrder(o)
-      const { data: its } = await supabase
+      const { data: its, error: itemsError } = await supabase
         .from('order_items')
         .select('*')
         .eq('order_id', o.id)
+      setHasItemsError(Boolean(itemsError))
       setItems(its ?? [])
       setLoading(false)
     }
@@ -98,6 +100,7 @@ export default function AdminOrderDetail() {
   }, [order_number])
 
   async function handleStatusChange(newStatus) {
+    if (newStatus === 'cancelled' && !window.confirm(t('adminOrders.detail.cancelConfirm', { number: order.order_number }))) return
     setSaving(true)
     const { error } = await supabase
       .from('orders')
@@ -115,6 +118,7 @@ export default function AdminOrderDetail() {
   async function handleNextStatus() {
     const next = nextStatus(order.status)
     if (!next) return
+    if (!window.confirm(t('adminOrders.detail.nextConfirm', { status: getLabel(next, order.fulfillment_type, i18n.language) }))) return
     setSaving(true)
     const { error } = await supabase.from('orders').update({ status: next }).eq('id', order.id)
     if (error) {
@@ -237,7 +241,7 @@ export default function AdminOrderDetail() {
                 {items.length === 0 && (
                   <tr>
                     <td colSpan={4} className="py-4 text-muted-foreground text-center text-xs">
-                      {t('adminOrders.detail.noItems')}
+                      {t(hasItemsError ? 'common.offline' : 'adminOrders.detail.noItems')}
                     </td>
                   </tr>
                 )}

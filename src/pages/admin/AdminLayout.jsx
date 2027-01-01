@@ -1,5 +1,5 @@
 import { NavLink, Outlet, useNavigate } from 'react-router-dom'
-import { LayoutDashboard, Package, ShoppingCart, Users, LogOut, Leaf, UserCheck, HandCoins, Contact, Megaphone } from 'lucide-react'
+import { LayoutDashboard, Package, ShoppingCart, Users, LogOut, Leaf, UserCheck, HandCoins, Contact, Megaphone, Calculator } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { useAuth } from '@/contexts/AuthContext'
 import ProtectedAdminRoute from '@/components/ProtectedAdminRoute'
@@ -10,6 +10,7 @@ const NAV_ADMIN = [
   { to: '/admin/produits', labelKey: 'adminCore.nav.products', icon: Package },
   { to: '/admin/commandes', labelKey: 'adminCore.nav.orders', icon: ShoppingCart },
   { to: '/admin/encaissements', labelKey: 'adminCore.nav.payments', icon: HandCoins },
+  { to: '/admin/comptabilite', labelKey: 'accounting.title', icon: Calculator },
   { to: '/admin/clients', labelKey: 'adminCore.nav.clients', icon: Contact },
   { to: '/admin/campagnes', labelKey: 'adminCore.nav.campaigns', icon: Megaphone },
   { to: '/admin/b2b', labelKey: 'adminCore.nav.b2b', icon: Users },
