@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { Upload, Image as ImageIcon, Loader2, ShieldAlert, Trash2, Pencil } from 'lucide-react'
 import { supabase } from '@/lib/supabase'
-import { resizeToMax, uploadName } from '@/lib/resizeImage'
+import { preparePhoto, uploadName } from '@/lib/preparePhoto'
 import { useAuth } from '@/contexts/AuthContext'
 import { toast } from '@/hooks/use-toast'
 import { Button } from '@/components/ui/button'
@@ -62,13 +62,13 @@ export default function AdminProducts() {
     }
     setUploading(product.sku)
     try {
-      const resized = await resizeToMax(file)
+      const photo = await preparePhoto(file)
       const ext = file.name.split('.').pop().toLowerCase().replace('jpg', 'jpeg') === 'jpeg' ? 'jpg' : file.name.split('.').pop().toLowerCase()
       const path = uploadName(product.sku, ext)
 
       const { error: upErr } = await supabase.storage
         .from('product-images')
-        .upload(path, resized, { contentType: file.type })
+        .upload(path, photo, { contentType: file.type })
       if (upErr) throw upErr
 
       const { data: { publicUrl } } = supabase.storage

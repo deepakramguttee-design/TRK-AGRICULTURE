@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { useParams, useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { supabase } from '@/lib/supabase'
-import { resizeToMax, uploadName } from '@/lib/resizeImage'
+import { preparePhoto, uploadName } from '@/lib/preparePhoto'
 import { toast } from '@/hooks/use-toast'
 import { Loader2 } from 'lucide-react'
 import AdminProductForm from './AdminProductForm'
@@ -51,13 +51,13 @@ export default function AdminProductEdit() {
     }
     setUploading(true)
     try {
-      const resized = await resizeToMax(file)
+      const photo = await preparePhoto(file)
       const ext = file.name.split('.').pop().toLowerCase()
       const filename = uploadName(sku, ext)
 
       const { error: upErr } = await supabase.storage
         .from(BUCKET)
-        .upload(filename, resized, { contentType: file.type })
+        .upload(filename, photo, { contentType: file.type })
       if (upErr) throw upErr
 
       const { data: { publicUrl } } = supabase.storage.from(BUCKET).getPublicUrl(filename)
