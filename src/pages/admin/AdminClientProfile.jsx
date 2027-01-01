@@ -7,9 +7,11 @@ import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import {
   ChevronLeft, Loader2, User, Building2, ShoppingCart, MapPin,
-  Save, MessageSquare, Mail, Percent,
+  Save, MessageSquare, Mail, Percent, Trash2,
 } from 'lucide-react'
 import { DISTRICTS } from '@/lib/delivery'
+import { useAuth } from '@/contexts/AuthContext'
+import { useDeleteClient } from '@/hooks/useDeleteClient'
 import { useOrderStatusLabels } from '@/hooks/useOrderStatusLabels'
 
 const STATUS_COLORS = {
@@ -48,6 +50,8 @@ export default function AdminClientProfile() {
   const { t, i18n } = useTranslation()
   const { id } = useParams()
   const navigate = useNavigate()
+  const { isAdmin } = useAuth()
+  const { remove, deletingId } = useDeleteClient()
   const { getLabel } = useOrderStatusLabels()
   const [client, setClient] = useState(null)
   const [orders, setOrders] = useState([])
@@ -107,6 +111,10 @@ export default function AdminClientProfile() {
     if (ok) load()
   }
 
+  async function removeClient() {
+    if (await remove(id, client.full_name || client.phone || client.customer_code)) navigate('/admin/clients', { replace: true })
+  }
+
   if (loading || !form) {
     return <div className="flex justify-center py-16"><Loader2 className="h-5 w-5 animate-spin text-muted-foreground" /></div>
   }
@@ -131,6 +139,11 @@ export default function AdminClientProfile() {
           disabled={saving}>
           {client.is_active ? t('adminClients.profile.deactivate') : t('adminClients.profile.reactivate')}
         </Button>
+        {isAdmin && (
+          <Button size="sm" variant="destructive" onClick={removeClient} disabled={saving || deletingId === id} className="gap-1.5">
+            {deletingId === id ? <Loader2 className="h-4 w-4 animate-spin" /> : <Trash2 className="h-4 w-4" />}{t('adminClients.remove.button')}
+          </Button>
+        )}
       </div>
 
       <div className="grid md:grid-cols-3 gap-6">

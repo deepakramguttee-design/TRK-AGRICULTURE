@@ -788,6 +788,12 @@
     "connectionError": "Connexion impossible"
   },
   "adminClients": {
+    "remove": {
+      "button": "Supprimer le client",
+      "confirm": "Supprimer définitivement le client « {{label}} » ?\n\nSa fiche et son compte de connexion seront effacés. Ses commandes seront conservées. Cette action est irréversible.",
+      "done": "Client supprimé",
+      "isStaff": "Cette personne fait partie de l'équipe. Retire-la d'abord dans Utilisateurs, onglet Équipe."
+    },
     "common": {
       "error": "Erreur",
       "loading": "Chargement…",

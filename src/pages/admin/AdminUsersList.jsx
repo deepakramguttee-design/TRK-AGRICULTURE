@@ -3,6 +3,8 @@ import { useTranslation } from 'react-i18next'
 import { supabase } from '@/lib/supabase'
 import { useAuth } from '@/contexts/AuthContext'
 import { toast } from '@/hooks/use-toast'
+import { useDeleteClient } from '@/hooks/useDeleteClient'
+import NewClientModal from './NewClientModal'
 import {
   UserCheck, Search, Building2, User, Users, ShieldCheck,
   BriefcaseBusiness, Plus, X, Loader2, ChevronDown, Trash2,
@@ -114,12 +116,14 @@ function InviteModal({ onClose, onCreated }) {
 export default function AdminUsersList() {
   const { t, i18n } = useTranslation()
   const { user, isAdmin } = useAuth()
+  const { remove, deletingId } = useDeleteClient()
   const [tab, setTab]           = useState('clients')
   const [customers, setCustomers] = useState([])
   const [team, setTeam]           = useState([])
   const [loading, setLoading]     = useState(true)
   const [search, setSearch]       = useState('')
   const [showInvite, setShowInvite] = useState(false)
+  const [showNewClient, setShowNewClient] = useState(false)
   const [updatingId, setUpdatingId] = useState(null)
 
   async function loadCustomers() {
@@ -172,6 +176,10 @@ export default function AdminUsersList() {
     setUpdatingId(null)
   }
 
+  async function removeClient(c) {
+    if (await remove(c.id, c.full_name || c.phone || t('adminClients.common.noName'))) await loadCustomers()
+  }
+
   async function changeDiscount(id, pct) {
     setUpdatingId(id)
     const { error } = await supabase.from('customers').update({ discount_pct: pct }).eq('id', id)
@@ -205,6 +213,11 @@ export default function AdminUsersList() {
     <div>
       <div className="flex items-center justify-between mb-6">
         <h1 className="text-2xl font-bold">{t('adminClients.users.title')}</h1>
+        {isAdmin && tab === 'clients' && (
+          <Button size="sm" onClick={() => setShowNewClient(true)} className="gap-1.5">
+            <Plus className="h-4 w-4" /> {t('adminClients.list.newClient')}
+          </Button>
+        )}
         {isAdmin && tab === 'equipe' && (
           <Button size="sm" onClick={() => setShowInvite(true)} className="gap-1.5">
             <Plus className="h-4 w-4" /> {t('adminClients.users.addMember')}
@@ -322,12 +335,13 @@ export default function AdminUsersList() {
                         <td className="px-4 py-3">
                           <button
                             type="button"
-                            disabled={!c.user_id || updatingId === c.user_id}
-                            onClick={() => deleteUser(c.user_id, c.full_name || c.phone || t('adminClients.common.noName'))}
-                            title={t('adminClients.users.deleteAccount')}
+                            disabled={deletingId === c.id}
+                            onClick={() => removeClient(c)}
+                            title={t('adminClients.remove.button')}
+                            aria-label={t('adminClients.remove.button')}
                             className="rounded-md p-1.5 text-muted-foreground hover:text-red-600 hover:bg-red-50 transition-colors disabled:opacity-40"
                           >
-                            {c.user_id && updatingId === c.user_id ? <Loader2 className="h-4 w-4 animate-spin" /> : <Trash2 className="h-4 w-4" />}
+                            {deletingId === c.id ? <Loader2 className="h-4 w-4 animate-spin" /> : <Trash2 className="h-4 w-4" />}
                           </button>
                         </td>
                       )}
@@ -417,6 +431,8 @@ export default function AdminUsersList() {
           </div>
         )
       )}
+
+      {showNewClient && <NewClientModal onClose={() => setShowNewClient(false)} onCreated={() => loadCustomers()} />}
 
       {showInvite && (
         <InviteModal

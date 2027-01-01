@@ -788,6 +788,12 @@
     "connectionError": "Koneksion rat"
   },
   "adminClients": {
+    "remove": {
+      "button": "Siprim kliyan",
+      "confirm": "Siprim definitivman kliyan « {{label}} » ?\n\nSo fis ek so kont pou efase. So bann komann pou reste. Sa aksion la irreversib.",
+      "done": "Kliyan siprime",
+      "isStaff": "Sa dimounn la dan lekip. Tir li avan dan Itilizater, seksion Lekip."
+    },
     "common": {
       "error": "Erer",
       "loading": "Pe sarze…",

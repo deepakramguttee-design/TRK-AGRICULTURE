@@ -788,6 +788,12 @@
     "connectionError": "Connection failed"
   },
   "adminClients": {
+    "remove": {
+      "button": "Delete client",
+      "confirm": "Permanently delete the client “{{label}}”?\n\nTheir record and login account will be erased. Their orders will be kept. This cannot be undone.",
+      "done": "Client deleted",
+      "isStaff": "This person is on the team. Remove them first in Users, Team tab."
+    },
     "common": {
       "error": "Error",
       "loading": "Loading…",
