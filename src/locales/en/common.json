@@ -1234,6 +1234,20 @@
     }
   },
   "adminSowing": {
+    "announce": {
+      "copied": "Message copied. Paste it in Messenger.",
+      "copyFailed": "Could not copy. Select the text and copy it.",
+      "messengerHelp": "Copies the message and opens Messenger: choose the person and paste.",
+      "button": "Announce",
+      "title": "Announce: {{name}}",
+      "help": "The button opens WhatsApp with the message ready; you send it yourself. Only reachable clients who agreed are listed.",
+      "messageLabel": "Message ({prenom} is replaced by the first name)",
+      "interested": "follows this product",
+      "opened": "Opened",
+      "nobody": "No client to notify: a phone number and consent to messages are needed.",
+      "failed": "Could not load clients. Close and try again.",
+      "message": "Bonjour {prenom}, bonne nouvelle : nos plants de {{variety}} sont prêts à la pépinière Kailash Farming, Henrietta.\n\nPour commander : {{url}}\nou répondez à ce message.\n\nRépondez STOP pour ne plus recevoir nos annonces."
+    },
     "title": "Sowing",
     "totalCount": "{{count}} batch(es) recorded",
     "addBatch": "Add a batch",

@@ -1234,6 +1234,20 @@
     }
   },
   "adminSowing": {
+    "announce": {
+      "copied": "Mesaz kopie. Kol li dan Messenger.",
+      "copyFailed": "Pa kapav kopie. Swazir text la ek kopie li.",
+      "messengerHelp": "Kopie mesaz la ek ouver Messenger : swazir dimounn la ek kol li.",
+      "button": "Anonse",
+      "title": "Anonse : {{name}}",
+      "help": "Bouton la ouver WhatsApp avek mesaz pare ; ou mem ou avoy li. Zis bann kliyan ki finn dakor ek ki ena telefonn paret.",
+      "messageLabel": "Mesaz ({prenom} vinn premie non kliyan)",
+      "interested": "swiv sa prodwi la",
+      "opened": "Ouver",
+      "nobody": "Pena kliyan pou previni : bizin enn telefonn ek so lakor.",
+      "failed": "Pa kapav sarz bann kliyan. Ferme ek reseye.",
+      "message": "Bonjour {prenom}, bonne nouvelle : nos plants de {{variety}} sont prêts à la pépinière Kailash Farming, Henrietta.\n\nPour commander : {{url}}\nou répondez à ce message.\n\nRépondez STOP pour ne plus recevoir nos annonces."
+    },
     "title": "Semi",
     "totalCount": "{{count}} lo anrezistre",
     "addBatch": "Azout enn lo",

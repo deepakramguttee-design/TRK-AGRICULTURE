@@ -10,7 +10,8 @@ import {
   Dialog, DialogContent, DialogHeader, DialogTitle,
   DialogFooter, DialogClose,
 } from '@/components/ui/dialog'
-import { Pencil, Trash2, Plus, Loader2 } from 'lucide-react'
+import { Pencil, Trash2, Plus, Loader2, MessageCircle } from 'lucide-react'
+import AnnounceBatchDialog from '@/components/admin/AnnounceBatchDialog'
 
 const TODAY = new Date().toISOString().slice(0, 10)
 const EMPTY = {
@@ -32,6 +33,7 @@ export default function AdminSowingList() {
   const [editTarget, setEditTarget] = useState(null)
   const [deleteTarget, setDeleteTarget] = useState(null)
   const [deleting, setDeleting] = useState(false)
+  const [announceTarget, setAnnounceTarget] = useState(null)
 
   async function loadAll() {
     const [{ data: b }, { data: p }] = await Promise.all([
@@ -193,6 +195,11 @@ export default function AdminSowingList() {
                   </td>
                   <td className="px-4 py-3 text-right">
                     <div className="flex items-center justify-end gap-1">
+                      {isReady && (
+                        <Button size="sm" onClick={() => setAnnounceTarget(b)}>
+                          <MessageCircle className="h-3.5 w-3.5 mr-1" /> {t('adminSowing.announce.button')}
+                        </Button>
+                      )}
                       <Button size="sm" variant="ghost" onClick={() => setEditTarget({ ...b })}>
                         <Pencil className="h-3.5 w-3.5 mr-1" /> {t('adminSowing.edit')}
                       </Button>
@@ -207,6 +214,8 @@ export default function AdminSowingList() {
           </tbody>
         </table>
       </div>
+
+      {announceTarget && <AnnounceBatchDialog batch={announceTarget} onClose={() => setAnnounceTarget(null)} />}
 
       {/* Dialog édition */}
       <Dialog open={!!editTarget} onOpenChange={open => !open && setEditTarget(null)}>
