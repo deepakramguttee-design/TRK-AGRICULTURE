@@ -74,6 +74,10 @@ export default function ProductDetail() {
     return () => { cancelled = true }
   }, [sku, attempt])
 
+  useEffect(() => {
+    if (product?.name_fr) document.title = `${product.name_fr} | Kailash Farming`
+  }, [product?.name_fr])
+
   function handleAddToCart() {
     // Nom de variété toujours en français, quelle que soit la langue d'interface.
     const name = product.name_fr

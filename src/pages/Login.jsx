@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { useNavigate, useSearchParams, Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { Loader2 } from 'lucide-react'
+import { authErrorKey } from '@/lib/authErrors'
 import { useAuth } from '@/contexts/AuthContext'
 import { supabase } from '@/lib/supabase'
 import { toast } from '@/hooks/use-toast'
@@ -43,7 +44,7 @@ export default function Login() {
     setLoginLoading(true)
     const { data, error } = await signIn(loginForm.email, loginForm.password)
     if (error) {
-      toast({ title: t('login.signInError'), description: error.code === 'invalid_credentials' ? t('login.badCredentials') : error.message, variant: 'destructive' })
+      toast({ title: t('login.signInError'), description: t(authErrorKey(error)), variant: 'destructive' })
       setLoginLoading(false)
       return
     }
@@ -67,7 +68,7 @@ export default function Login() {
     })
     setForgotLoading(false)
     if (error) {
-      toast({ title: t('login.errorTitle'), description: error.message, variant: 'destructive' })
+      toast({ title: t('login.errorTitle'), description: t(authErrorKey(error)), variant: 'destructive' })
     } else {
       toast({ title: t('login.emailSent'), description: t('login.checkEmail') })
       setShowForgot(false)
@@ -111,7 +112,7 @@ export default function Login() {
       },
     })
     if (error) {
-      toast({ title: t('login.errorTitle'), description: error.message, variant: 'destructive' })
+      toast({ title: t('login.errorTitle'), description: t(authErrorKey(error)), variant: 'destructive' })
       setRegLoading(false)
       return
     }

@@ -1,0 +1,7 @@
+User-agent: *
+Disallow: /admin
+Disallow: /compte
+Disallow: /commande
+Disallow: /panier
+
+Sitemap: https://trk-agriculture.netlify.app/sitemap.xml

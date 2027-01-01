@@ -1457,5 +1457,14 @@
       "paidOn": "Peye le",
       "status": "Stati"
     }
+  },
+  "authErrors": {
+    "notConfirmed": "Ladres pa konfirme: ouver lien ki ou finn gagne par email.",
+    "exists": "Enn kont deza existe ar sa ladres la. Konekte ou.",
+    "weakPassword": "Mo de pas tro fasil: swazir enn pli long.",
+    "samePassword": "Swazir enn mo de pas diferan.",
+    "badEmail": "Verifie ladres email ek mo de pas.",
+    "tooMany": "Tro boukou lese. Atann enn de minit, apre reseye.",
+    "generic": "Pa finn marse. Reseye enn ti moman apre."
   }
 }

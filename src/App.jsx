@@ -1,5 +1,7 @@
+import { lazy, Suspense } from 'react'
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
 import ScrollToTop from './components/ScrollToTop'
+import RouteEffects from './components/RouteEffects'
 import { AuthProvider } from './contexts/AuthContext'
 import { CartProvider } from './contexts/CartContext'
 import Header from './components/layout/Header'
@@ -13,29 +15,8 @@ import Account from './pages/Account'
 import Login from './pages/Login'
 import ResetPassword from './pages/ResetPassword'
 import Logout from './pages/Logout'
-import AdminProducts from './pages/AdminProducts'
 import OrderConfirmation from './pages/OrderConfirmation'
-import AdminLayout from './pages/admin/AdminLayout'
-import AdminDashboard from './pages/admin/AdminDashboard'
-import AdminProductsList from './pages/admin/AdminProductsList'
-import AdminProductCreate from './pages/admin/AdminProductCreate'
-import AdminProductEdit from './pages/admin/AdminProductEdit'
-import AdminProductDetail from './pages/admin/AdminProductDetail'
-import AdminClientDetail from './pages/admin/AdminClientDetail'
-import AdminClientsList from './pages/admin/AdminClientsList'
-import AdminClientProfile from './pages/admin/AdminClientProfile'
-import AdminCampaignsList from './pages/admin/AdminCampaignsList'
-import AdminCampaignDetail from './pages/admin/AdminCampaignDetail'
 import Unsubscribe from './pages/Unsubscribe'
-import AdminOrdersList from './pages/admin/AdminOrdersList'
-import AdminAccounting from './pages/admin/AdminAccounting'
-import AdminPayments from './pages/admin/AdminPayments'
-import AdminOrderDetail from './pages/admin/AdminOrderDetail'
-import AdminB2BList from './pages/admin/AdminB2BList'
-import AdminB2BDetail from './pages/admin/AdminB2BDetail'
-import AdminSowingList from './pages/admin/AdminSowingList'
-import AdminUsersList from './pages/admin/AdminUsersList'
-import AdminLoginPage from './pages/admin/AdminLoginPage'
 import RequireAdmin from './components/RequireAdmin'
 import ProtectedAdminRoute from './components/ProtectedAdminRoute'
 import Confidentialite from './pages/Confidentialite'
@@ -51,6 +32,29 @@ import { Toaster } from './components/ui/toaster'
 import LanguageBar from './components/layout/LanguageBar'
 import PromoBanner from './components/PromoBanner'
 
+// L'administration n'est téléchargée que par l'équipe.
+const AdminProducts = lazy(() => import('./pages/AdminProducts'))
+const AdminLayout = lazy(() => import('./pages/admin/AdminLayout'))
+const AdminDashboard = lazy(() => import('./pages/admin/AdminDashboard'))
+const AdminProductsList = lazy(() => import('./pages/admin/AdminProductsList'))
+const AdminProductCreate = lazy(() => import('./pages/admin/AdminProductCreate'))
+const AdminProductEdit = lazy(() => import('./pages/admin/AdminProductEdit'))
+const AdminProductDetail = lazy(() => import('./pages/admin/AdminProductDetail'))
+const AdminClientDetail = lazy(() => import('./pages/admin/AdminClientDetail'))
+const AdminClientsList = lazy(() => import('./pages/admin/AdminClientsList'))
+const AdminClientProfile = lazy(() => import('./pages/admin/AdminClientProfile'))
+const AdminCampaignsList = lazy(() => import('./pages/admin/AdminCampaignsList'))
+const AdminCampaignDetail = lazy(() => import('./pages/admin/AdminCampaignDetail'))
+const AdminOrdersList = lazy(() => import('./pages/admin/AdminOrdersList'))
+const AdminAccounting = lazy(() => import('./pages/admin/AdminAccounting'))
+const AdminPayments = lazy(() => import('./pages/admin/AdminPayments'))
+const AdminOrderDetail = lazy(() => import('./pages/admin/AdminOrderDetail'))
+const AdminB2BList = lazy(() => import('./pages/admin/AdminB2BList'))
+const AdminB2BDetail = lazy(() => import('./pages/admin/AdminB2BDetail'))
+const AdminSowingList = lazy(() => import('./pages/admin/AdminSowingList'))
+const AdminUsersList = lazy(() => import('./pages/admin/AdminUsersList'))
+const AdminLoginPage = lazy(() => import('./pages/admin/AdminLoginPage'))
+
 function App() {
   return (
     <BrowserRouter>
@@ -58,10 +62,12 @@ function App() {
         <CartProvider>
           <div className="min-h-screen flex flex-col">
             <ScrollToTop />
+            <RouteEffects />
             <LanguageBar />
             <Header />
             <PromoBanner />
             <main className="flex-1">
+              <Suspense fallback={<div className="min-h-[60vh]" aria-busy="true" />}>
               <Routes>
                 <Route path="/" element={<Home />} />
                 <Route path="/catalogue" element={<Catalog />} />
@@ -108,6 +114,7 @@ function App() {
                 </Route>
                 <Route path="*" element={<NotFound />} />
               </Routes>
+              </Suspense>
             </main>
             <PublicFooter />
           </div>

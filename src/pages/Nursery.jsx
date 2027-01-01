@@ -131,7 +131,7 @@ export default function Nursery() {
 
       {/* Filter tabs */}
       {!loading && !error && batches.length > 0 && (
-        <div className="sticky top-0 z-20 border-b border-stone-200 bg-white/95 backdrop-blur-sm">
+        <div className="sticky top-[101px] z-20 border-b border-stone-200 bg-white/95 backdrop-blur-sm">
           <div className="container mx-auto px-4">
             <div className="flex gap-2 overflow-x-auto py-3 scrollbar-none">
               {FILTERS.map(({ key, label, count }) => (

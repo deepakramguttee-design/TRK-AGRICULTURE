@@ -35,7 +35,7 @@ const NegBox = ({ children }) => (
 
 export default function Confidentialite() {
   return (
-    <div className="min-h-screen bg-white">
+    <div className="[overflow-wrap:anywhere] min-h-screen bg-white">
       {/* Hero */}
       <div className="bg-[#f4f1ea] border-b border-stone-200">
         <div className="max-w-3xl mx-auto px-4 py-16">

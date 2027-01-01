@@ -1457,5 +1457,14 @@
       "paidOn": "Payée le",
       "status": "Statut"
     }
+  },
+  "authErrors": {
+    "notConfirmed": "Adresse non confirmée : ouvrez le lien reçu par e-mail.",
+    "exists": "Un compte existe déjà avec cette adresse. Connectez-vous.",
+    "weakPassword": "Mot de passe trop simple : choisissez-en un plus long.",
+    "samePassword": "Choisissez un mot de passe différent de l'ancien.",
+    "badEmail": "Vérifiez l'adresse e-mail et le mot de passe saisis.",
+    "tooMany": "Trop d'essais. Attendez quelques minutes puis réessayez.",
+    "generic": "L'opération n'a pas abouti. Réessayez dans un instant."
   }
 }

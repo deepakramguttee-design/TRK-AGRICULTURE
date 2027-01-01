@@ -17,18 +17,20 @@ export default defineConfig({
     VitePWA({
       registerType: 'autoUpdate',
       includeAssets: ['favicon.svg', 'icons/*.png'],
+      // Les écrans d'administration ne sont pas mis en cache chez les clients.
+      workbox: { globIgnores: ['**/node_modules/**/*', '**/assets/Admin*'] },
       manifest: {
         id: '/',
         name: 'Kailash Farming',
         short_name: 'Kailash',
-        description: 'Fresh fruit, vegetables and herbs grown in Mauritius, delivered to you.',
+        description: 'Plants maraîchers cultivés à Henrietta, île Maurice.',
         theme_color: '#163a24',
         background_color: '#f6efe0',
         display: 'standalone',
         orientation: 'portrait',
         scope: '/',
         start_url: '/',
-        lang: 'en',
+        lang: 'fr',
         dir: 'ltr',
         categories: ['shopping', 'food', 'business'],
         icons: [

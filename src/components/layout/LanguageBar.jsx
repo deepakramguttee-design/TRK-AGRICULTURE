@@ -39,7 +39,7 @@ export default function LanguageBar() {
         {LANGS.map((lng, idx) => (
           <div key={lng.code} className="flex items-center">
             {idx > 0 && (
-              <span className="h-3.5 w-px bg-cream-50/20 mx-2" aria-hidden />
+              <span className="h-3.5 w-px bg-cream-50/20" aria-hidden />
             )}
             <button
               type="button"
@@ -48,10 +48,10 @@ export default function LanguageBar() {
               aria-current={active === lng.code ? 'true' : undefined}
               onClick={() => switchLang(lng.code)}
               className={`
-                relative h-9 px-1 text-xs font-medium transition-colors duration-150
+                relative h-9 min-w-11 px-2 text-sm font-medium transition-colors duration-150
                 ${active === lng.code
                   ? 'font-semibold text-mango after:absolute after:bottom-0 after:left-0 after:right-0 after:h-0.5 after:bg-mango'
-                  : 'text-cream-100/60 hover:text-cream-50 cursor-pointer'
+                  : 'text-cream-100/85 hover:text-cream-50 cursor-pointer'
                 }
               `}
             >

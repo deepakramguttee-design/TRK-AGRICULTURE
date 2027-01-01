@@ -1,3 +1,4 @@
+import { authErrorKey } from '@/lib/authErrors'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Loader2 } from 'lucide-react'
@@ -30,7 +31,7 @@ export default function PasswordForm({ onSuccess }) {
     const { error } = await supabase.auth.updateUser({ password: form.password })
     setSaving(false)
     if (error) {
-      toast({ title: t('account.error'), description: error.message, variant: 'destructive' })
+      toast({ title: t('account.error'), description: t(authErrorKey(error)), variant: 'destructive' })
       return
     }
     setForm(EMPTY)
