@@ -61,7 +61,8 @@
       "title": "Plant Fre Kiltive dan Moris",
       "subtitle": "Komand direkteman depi produkter. Livrezon dan 24h dan tou distrikt.",
       "cta": "Get Katalog",
-      "badge": "Agrikilti Lokal · Moris"
+      "badge": "Agrikilti Lokal · Moris",
+      "photoAlt": "Laser Kailash Farming: bann ranze ti zonyon lor de kote enn sime later rouz"
     },
     "stats": {
       "local": "Prodwi Lokal",
@@ -171,7 +172,8 @@
       "default": "Triye",
       "priceAsc": "Pri : ba → o",
       "priceDesc": "Pri : o → ba"
-    }
+    },
+    "quantity": "Kantite {{name}}"
   },
   "product": {
     "addToCart": "Met dan Panye",

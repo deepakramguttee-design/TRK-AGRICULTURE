@@ -7,7 +7,8 @@ import { useCart } from '@/contexts/CartContext'
 import { toast } from '@/hooks/use-toast'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
-import ProductCard, { CATEGORY_EMOJI } from '@/components/ProductCard'
+import ProductCard from '@/components/ProductCard'
+import ProductImage from '@/components/ProductImage'
 
 export default function ProductDetail() {
   const { sku } = useParams()
@@ -112,26 +113,14 @@ export default function ProductDetail() {
       {/* Layout 2 colonnes */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 mb-16">
         {/* Colonne gauche — image */}
-        <div className="relative aspect-square bg-zinc-100 rounded-2xl overflow-hidden">
-          {product.image_url ? (
-            <img
-              src={product.image_url}
-              alt={name}
-              className="w-full h-full object-cover"
-            />
-          ) : (
-            <div className="w-full h-full flex items-center justify-center">
-              <span className="text-8xl select-none" aria-hidden>
-                {CATEGORY_EMOJI[product.category] || '🌱'}
-              </span>
-            </div>
-          )}
+        <div className="relative aspect-square bg-cream-200 rounded-2xl overflow-hidden">
+          <ProductImage product={product} alt={name} sizes="(max-width:768px) 100vw, 600px" eager />
         </div>
 
         {/* Colonne droite — infos */}
         <div className="flex flex-col">
           <Badge variant="secondary" className="w-fit mb-3 text-sm">
-            {CATEGORY_EMOJI[product.category]} {catLabel}
+            {catLabel}
           </Badge>
 
           <h1 className="text-[2rem] font-bold leading-tight mb-3">{name}</h1>
@@ -215,20 +204,20 @@ export default function ProductDetail() {
 function ProductDetailSkeleton() {
   return (
     <div className="container mx-auto px-4 py-8 animate-pulse">
-      <div className="h-4 bg-zinc-100 rounded w-40 mb-6" />
+      <div className="h-4 bg-cream-200 rounded w-40 mb-6" />
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12">
-        <div className="aspect-square bg-zinc-100 rounded-2xl" />
+        <div className="aspect-square bg-cream-200 rounded-2xl" />
         <div className="space-y-4">
-          <div className="h-6 bg-zinc-100 rounded w-24" />
-          <div className="h-9 bg-zinc-100 rounded w-3/4" />
-          <div className="h-8 bg-zinc-100 rounded w-32" />
+          <div className="h-6 bg-cream-200 rounded w-24" />
+          <div className="h-9 bg-cream-200 rounded w-3/4" />
+          <div className="h-8 bg-cream-200 rounded w-32" />
           <div className="space-y-2 mt-4">
-            <div className="h-4 bg-zinc-100 rounded" />
-            <div className="h-4 bg-zinc-100 rounded w-5/6" />
-            <div className="h-4 bg-zinc-100 rounded w-4/6" />
+            <div className="h-4 bg-cream-200 rounded" />
+            <div className="h-4 bg-cream-200 rounded w-5/6" />
+            <div className="h-4 bg-cream-200 rounded w-4/6" />
           </div>
-          <div className="h-12 bg-zinc-100 rounded mt-6" />
-          <div className="h-12 bg-zinc-100 rounded" />
+          <div className="h-12 bg-cream-200 rounded mt-6" />
+          <div className="h-12 bg-cream-200 rounded" />
         </div>
       </div>
     </div>

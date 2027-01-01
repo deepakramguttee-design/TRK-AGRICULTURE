@@ -54,7 +54,7 @@ export default function Header() {
         </Link>
 
         {/* Desktop Nav */}
-        <nav className="hidden md:flex items-center gap-1">
+        <nav className="hidden lg:flex items-center gap-1">
           {NAV_LINKS.map((link) => (
             <Link
               key={link.to}
@@ -75,7 +75,7 @@ export default function Header() {
           {isAdmin && (
             <Link
               to="/admin"
-              className="hidden md:block text-xs text-muted-foreground/60 hover:text-foreground transition-colors px-2"
+              className="hidden lg:block text-xs text-muted-foreground/60 hover:text-foreground transition-colors px-2"
             >
               Admin
             </Link>
@@ -99,7 +99,7 @@ export default function Header() {
           {user ? (
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
-                <button className="hidden md:flex items-center gap-2 rounded-full pl-1 pr-3 py-1 hover:bg-accent transition-colors">
+                <button className="hidden lg:flex items-center gap-2 rounded-full pl-1 pr-3 py-1 hover:bg-accent transition-colors">
                   <div className="w-7 h-7 rounded-full bg-primary flex items-center justify-center text-[11px] font-bold text-primary-foreground shrink-0">
                     {(profile?.full_name || user.email).slice(0, 2).toUpperCase()}
                   </div>
@@ -133,7 +133,7 @@ export default function Header() {
               </DropdownMenuContent>
             </DropdownMenu>
           ) : (
-            <Button size="sm" variant="outline" asChild className="hidden md:inline-flex gap-1.5">
+            <Button size="sm" variant="outline" asChild className="hidden lg:inline-flex gap-1.5">
               <Link to="/login">
                 <User className="h-3.5 w-3.5" />
                 {t('nav.signin')}
@@ -144,7 +144,7 @@ export default function Header() {
           {/* Mobile burger */}
           <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
             <SheetTrigger asChild>
-              <Button variant="ghost" size="icon" className="md:hidden">
+              <Button variant="ghost" size="icon" className="lg:hidden">
                 <Menu className="h-5 w-5" />
               </Button>
             </SheetTrigger>

@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { Trash2, Minus, Plus, Leaf, ShoppingBag } from 'lucide-react'
 import { useCart } from '@/contexts/CartContext'
 import { Button } from '@/components/ui/button'
-import { CATEGORY_EMOJI } from '@/components/ProductCard'
+import ProductImage from '@/components/ProductImage'
 import { FREE_DELIVERY_THRESHOLD } from '@/lib/delivery'
 
 export default function Cart() {
@@ -47,18 +47,8 @@ export default function Cart() {
                   className="flex gap-4 p-4 border rounded-xl bg-background items-start"
                 >
                   {/* Miniature */}
-                  <div className="w-16 h-16 flex-shrink-0 rounded-lg overflow-hidden bg-zinc-100 flex items-center justify-center">
-                    {item.image_url ? (
-                      <img
-                        src={item.image_url}
-                        alt={name}
-                        className="w-full h-full object-cover"
-                      />
-                    ) : (
-                      <span className="text-2xl select-none" aria-hidden>
-                        {CATEGORY_EMOJI[item.category] || '🌱'}
-                      </span>
-                    )}
+                  <div className="w-16 h-16 flex-shrink-0 rounded-lg overflow-hidden bg-cream-200 flex items-center justify-center">
+                    <ProductImage product={item} alt="" sizes="64px" />
                   </div>
 
                   {/* Info */}

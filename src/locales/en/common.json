@@ -285,7 +285,8 @@
       "default": "Sort",
       "priceAsc": "Price: Low → High",
       "priceDesc": "Price: High → Low"
-    }
+    },
+    "quantity": "Quantity of {{name}}"
   },
   "account": {
     "error": "Error",
@@ -552,7 +553,8 @@
       "title": "Fresh plants grown in Mauritius",
       "subtitle": "Order directly from the producer. Delivery within 24h across all districts.",
       "cta": "View catalogue",
-      "badge": "Local Agriculture · Mauritius"
+      "badge": "Local Agriculture · Mauritius",
+      "photoAlt": "Kailash Farming greenhouse: rows of young onions either side of a red-earth path"
     },
     "stats": {
       "local": "Local Products",

@@ -285,7 +285,8 @@
       "default": "Trier",
       "priceAsc": "Prix croissant",
       "priceDesc": "Prix décroissant"
-    }
+    },
+    "quantity": "Quantité de {{name}}"
   },
   "account": {
     "error": "Erreur",
@@ -552,7 +553,8 @@
       "title": "Plants frais cultivés à Maurice",
       "subtitle": "Commandez directement auprès du producteur. Livraison en 24h dans tous les districts.",
       "cta": "Voir le catalogue",
-      "badge": "Agriculture locale · Île Maurice"
+      "badge": "Agriculture locale · Île Maurice",
+      "photoAlt": "Serre de Kailash Farming : rangées de jeunes oignons de part et d'autre d'une allée de terre rouge"
     },
     "stats": {
       "local": "Produits locaux",
