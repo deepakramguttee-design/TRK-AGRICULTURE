@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
-import { Sprout, FlaskConical, Sun, Leaf, TreePine, ShoppingBag, Lightbulb, BookOpen, Users, Video } from 'lucide-react'
+import { Sprout, FlaskConical, Sun, Leaf, TreePine, ShoppingBag } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 
 const CANOPEE = '#1E4D2B'
@@ -19,8 +19,6 @@ const STEPS = [
 const CATEGORY_KEYS = ['epices', 'salades', 'bredes', 'legumes', 'melons']
 const CATEGORY_EMOJI = { epices: '🌿', salades: '🥬', bredes: '🍃', legumes: '🥕', melons: '🍈' }
 
-const IDEAS_ICONS = [BookOpen, BookOpen, Users, Video]
-const VARIETY_ICONS = ['🌱', '🌸', '🥬', '🌶️', '🌿']
 
 export default function NosProcess() {
   const { t } = useTranslation()
@@ -202,72 +200,6 @@ export default function NosProcess() {
           </Button>
         </div>
       </div>
-
-      {/* Idées pour la suite */}
-      <section className="py-14 md:py-20" style={{ backgroundColor: CREME }}>
-        <div className="container mx-auto px-4 max-w-4xl">
-          <div className="flex items-center gap-3 mb-8 justify-center">
-            <Lightbulb className="h-6 w-6" style={{ color: MANGUE }} />
-            <h2
-              className="font-bricolage text-2xl md:text-3xl font-bold"
-              style={{ color: CANOPEE }}
-            >
-              {t('process.ideasTitle')}
-            </h2>
-          </div>
-
-          <div className="grid md:grid-cols-2 gap-8">
-            {/* Contenus */}
-            <div
-              className="rounded-2xl p-6 border shadow-sm"
-              style={{ backgroundColor: 'white', borderColor: 'rgba(30,77,43,0.12)' }}
-            >
-              <h3
-                className="font-bricolage font-semibold text-lg mb-4 flex items-center gap-2"
-                style={{ color: CANOPEE }}
-              >
-                <BookOpen className="h-5 w-5" />
-                {t('process.ideasContentTitle')}
-              </h3>
-              <ul className="space-y-3">
-                {(t('process.ideasContent', { returnObjects: true }) || []).map((item, i) => (
-                  <li key={i} className="flex gap-3 text-sm text-stone-600 leading-relaxed">
-                    <span
-                      className="flex-shrink-0 w-5 h-5 rounded-full flex items-center justify-center text-white text-[10px] font-bold mt-0.5"
-                      style={{ backgroundColor: MANGUE }}
-                    >
-                      {i + 1}
-                    </span>
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            {/* Nouvelles variétés */}
-            <div
-              className="rounded-2xl p-6 border shadow-sm"
-              style={{ backgroundColor: 'white', borderColor: 'rgba(30,77,43,0.12)' }}
-            >
-              <h3
-                className="font-bricolage font-semibold text-lg mb-4 flex items-center gap-2"
-                style={{ color: CANOPEE }}
-              >
-                <Sprout className="h-5 w-5" />
-                {t('process.ideasVarietiesTitle')}
-              </h3>
-              <ul className="space-y-3">
-                {(t('process.ideasVarieties', { returnObjects: true }) || []).map((item, i) => (
-                  <li key={i} className="flex gap-3 text-sm text-stone-600 leading-relaxed">
-                    <span className="flex-shrink-0 mt-0.5 text-base leading-none">{VARIETY_ICONS[i] || '🌱'}</span>
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-        </div>
-      </section>
 
     </div>
   )

@@ -35,7 +35,8 @@
     "cart": "Cart",
     "account": "My Account",
     "signin": "Sign in",
-    "nursery": "Nursery"
+    "nursery": "Nursery",
+    "menu": "Open menu"
   },
   "footer": {
     "tagline": "Grown in Mauritius 🇲🇺",
@@ -54,7 +55,8 @@
       "desc": "New products, promotions and farm news.",
       "success": "Thank you! We'll keep you posted.",
       "placeholder": "your@email.com"
-    }
+    },
+    "pickup": "Pickup at the nursery"
   },
   "b2b": {
     "hero": {
@@ -573,10 +575,12 @@
   "home": {
     "hero": {
       "title": "Fresh plants grown in Mauritius",
-      "subtitle": "Order directly from the producer. Delivery within 24h across all districts.",
+      "subtitle": "Order directly from the producer.",
       "cta": "View catalogue",
       "badge": "Local Agriculture · Mauritius",
-      "photoAlt": "Kailash Farming greenhouse: rows of young onions either side of a red-earth path"
+      "photoAlt": "Kailash Farming greenhouse: rows of young onions either side of a red-earth path",
+      "delivery": "Delivery in all 9 districts.",
+      "pickup": "Pickup at the nursery in Henrietta."
     },
     "stats": {
       "local": "Local Products",
@@ -589,7 +593,7 @@
       "items": [
         {
           "title": "Grown here",
-          "desc": "Our plants grow on the island of Mauritius, harvested the very morning of your delivery."
+          "desc": "Our plants are grown in Henrietta, Mauritius, and leave ready to plant out."
         },
         {
           "title": "Fast delivery",
@@ -603,7 +607,11 @@
           "title": "Always in season",
           "desc": "Our catalogue evolves with the seasons to offer you what is at its very best."
         }
-      ]
+      ],
+      "pickup": {
+        "title": "Pickup at the nursery",
+        "desc": "Order online, then collect your plants at our nursery in Henrietta."
+      }
     },
     "seasons": {
       "tag": "Harvest Calendar",
@@ -636,8 +644,8 @@
       }
     },
     "cta": {
-      "title": "Freshness delivered to your door",
-      "desc": "Order online, receive your fresh plants directly from our fields. Everywhere in Mauritius."
+      "title": "Your plants, ready to plant out",
+      "desc": "Order plants grown in our nursery in Henrietta online."
     },
     "features": {
       "b2c": {
@@ -708,7 +716,9 @@
     "freeDelivery": "Free delivery",
     "freeDeliveryDesc": " on all your orders",
     "orderNow": "Order now",
-    "close": "Close banner"
+    "close": "Close banner",
+    "pickup": "Pickup at the nursery",
+    "pickupDesc": " in Henrietta, delivery temporarily suspended"
   },
   "featured": {
     "subtitle": "Freshly harvested",
@@ -1407,5 +1417,9 @@
   "common": {
     "offline": "Unable to connect. Please check your network.",
     "retry": "Try again"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "desc": "This address does not exist, or no longer does. Our plants are in the catalogue."
   }
 }

@@ -35,7 +35,8 @@
     "cart": "Panier",
     "account": "Mon compte",
     "signin": "Se connecter",
-    "nursery": "Pépinière"
+    "nursery": "Pépinière",
+    "menu": "Ouvrir le menu"
   },
   "footer": {
     "tagline": "Cultivé à Maurice 🇲🇺",
@@ -54,7 +55,8 @@
       "desc": "Nouveaux produits, promotions et actualités de la ferme.",
       "success": "Merci ! On vous tient au courant.",
       "placeholder": "votre@email.mu"
-    }
+    },
+    "pickup": "Retrait à la pépinière"
   },
   "b2b": {
     "hero": {
@@ -178,7 +180,7 @@
     "slotAfternoon": "Après-midi (12h – 18h)",
     "slotAny": "Sans préférence",
     "payment": "Paiement",
-    "cod": "Cash on Delivery",
+    "cod": "Paiement en espèces à la remise",
     "mips": "Carte bancaire",
     "mipsSoon": "Bientôt disponible",
     "notes": "Notes (optionnel)",
@@ -573,10 +575,12 @@
   "home": {
     "hero": {
       "title": "Plants frais cultivés à Maurice",
-      "subtitle": "Commandez directement auprès du producteur. Livraison en 24h dans tous les districts.",
+      "subtitle": "Commandez directement auprès du producteur.",
       "cta": "Voir le catalogue",
       "badge": "Agriculture locale · Île Maurice",
-      "photoAlt": "Serre de Kailash Farming : rangées de jeunes oignons de part et d'autre d'une allée de terre rouge"
+      "photoAlt": "Serre de Kailash Farming : rangées de jeunes oignons de part et d'autre d'une allée de terre rouge",
+      "delivery": "Livraison dans les 9 districts.",
+      "pickup": "Retrait à la pépinière, à Henrietta."
     },
     "stats": {
       "local": "Produits locaux",
@@ -589,7 +593,7 @@
       "items": [
         {
           "title": "Cultivé ici",
-          "desc": "Nos plantes poussent sur l'île Maurice, récoltées le matin même de votre livraison."
+          "desc": "Nos plants poussent à Henrietta, sur l'île Maurice, et partent prêts à repiquer."
         },
         {
           "title": "Livraison rapide",
@@ -603,7 +607,11 @@
           "title": "Toujours de saison",
           "desc": "Notre catalogue évolue avec les saisons pour vous offrir ce qui est à son meilleur."
         }
-      ]
+      ],
+      "pickup": {
+        "title": "Retrait sur place",
+        "desc": "Commandez en ligne, puis retirez vos plants à la pépinière, à Henrietta."
+      }
     },
     "seasons": {
       "tag": "Calendrier des récoltes",
@@ -636,8 +644,8 @@
       }
     },
     "cta": {
-      "title": "Fraîcheur livrée chez vous",
-      "desc": "Commandez en ligne, recevez vos plantes fraîches directement de nos champs. Partout à l'île Maurice."
+      "title": "Vos plants, prêts à repiquer",
+      "desc": "Commandez en ligne des plants cultivés dans notre pépinière, à Henrietta."
     },
     "features": {
       "b2c": {
@@ -708,7 +716,9 @@
     "freeDelivery": "Livraison gratuite",
     "freeDeliveryDesc": " sur toutes vos commandes",
     "orderNow": "Commander maintenant",
-    "close": "Fermer la bannière"
+    "close": "Fermer la bannière",
+    "pickup": "Retrait à la pépinière",
+    "pickupDesc": " à Henrietta, livraison momentanément suspendue"
   },
   "featured": {
     "subtitle": "Cueillis ce matin",
@@ -1407,5 +1417,9 @@
   "common": {
     "offline": "Connexion impossible. Vérifiez votre réseau.",
     "retry": "Réessayer"
+  },
+  "notFound": {
+    "title": "Page introuvable",
+    "desc": "Cette adresse n'existe pas ou plus. Nos plants sont dans le catalogue."
   }
 }

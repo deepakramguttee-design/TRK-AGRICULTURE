@@ -41,6 +41,7 @@ import Confidentialite from './pages/Confidentialite'
 import Privacy from './pages/Privacy'
 import MentionsLegales from './pages/MentionsLegales'
 import APropos from './pages/APropos'
+import NotFound from './pages/NotFound'
 import Contact from './pages/Contact'
 import NosProcess from './pages/NosProcess'
 import Calendrier from './pages/Calendrier'
@@ -103,6 +104,7 @@ function App() {
                   <Route path="utilisateurs" element={<RequireAdmin><AdminUsersList /></RequireAdmin>} />
                   <Route path="utilisateurs/clients/:id" element={<RequireAdmin><AdminClientDetail /></RequireAdmin>} />
                 </Route>
+                <Route path="*" element={<NotFound />} />
               </Routes>
             </main>
             <PublicFooter />

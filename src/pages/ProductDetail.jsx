@@ -7,6 +7,7 @@ import { useCart } from '@/contexts/CartContext'
 import { toast } from '@/hooks/use-toast'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
+import LoadError from '@/components/LoadError'
 import ProductCard from '@/components/ProductCard'
 import ProductImage from '@/components/ProductImage'
 
@@ -20,6 +21,8 @@ export default function ProductDetail() {
   const [categories, setCategories] = useState([])
   const [loading, setLoading] = useState(true)
   const [notFound, setNotFound] = useState(false)
+  const [hasError, setHasError] = useState(false)
+  const [attempt, setAttempt] = useState(0)
   const [qty, setQty] = useState(1)
 
   const lang = i18n.language.startsWith('en') ? 'en' : 'fr'
@@ -28,6 +31,7 @@ export default function ProductDetail() {
     let cancelled = false
     setLoading(true)
     setNotFound(false)
+    setHasError(false)
     setProduct(null)
     setSimilar([])
     setQty(1)
@@ -41,7 +45,8 @@ export default function ProductDetail() {
         .maybeSingle()
 
       if (cancelled) return
-      if (error || !prod) { setNotFound(true); setLoading(false); return }
+      if (error) { setHasError(true); setLoading(false); return }
+      if (!prod) { setNotFound(true); setLoading(false); return }
 
       setProduct(prod)
 
@@ -67,7 +72,7 @@ export default function ProductDetail() {
 
     fetchAll()
     return () => { cancelled = true }
-  }, [sku])
+  }, [sku, attempt])
 
   function handleAddToCart() {
     // Nom de variété toujours en français, quelle que soit la langue d'interface.
@@ -77,6 +82,8 @@ export default function ProductDetail() {
   }
 
   if (loading) return <ProductDetailSkeleton />
+
+  if (hasError) return <LoadError onRetry={() => setAttempt(n => n + 1)} />
 
   if (notFound) {
     return (
@@ -144,9 +151,9 @@ export default function ProductDetail() {
             <div className="flex items-center gap-3 mb-4">
               <button
                 type="button"
-                aria-label="Diminuer"
+                aria-label={t('cart.decreaseOf', { name })}
                 onClick={() => setQty(q => Math.max(1, q - 1))}
-                className="h-10 w-10 rounded-lg border border-border flex items-center justify-center hover:bg-muted transition-colors disabled:opacity-40"
+                className="h-11 w-11 rounded-lg border border-border flex items-center justify-center hover:bg-muted transition-colors disabled:opacity-40"
                 disabled={qty <= 1}
               >
                 <Minus className="h-4 w-4" />
@@ -156,9 +163,9 @@ export default function ProductDetail() {
               </span>
               <button
                 type="button"
-                aria-label="Augmenter"
+                aria-label={t('cart.increaseOf', { name })}
                 onClick={() => setQty(q => Math.min(99, q + 1))}
-                className="h-10 w-10 rounded-lg border border-border flex items-center justify-center hover:bg-muted transition-colors disabled:opacity-40"
+                className="h-11 w-11 rounded-lg border border-border flex items-center justify-center hover:bg-muted transition-colors disabled:opacity-40"
                 disabled={qty >= 99}
               >
                 <Plus className="h-4 w-4" />
@@ -168,7 +175,7 @@ export default function ProductDetail() {
             {/* Bouton principal */}
             <Button
               size="lg"
-              className="w-full h-13 text-base gap-2 mb-3"
+              className="w-full h-12 text-base gap-2 mb-3"
               onClick={handleAddToCart}
             >
               <ShoppingCart className="h-5 w-5" />
@@ -176,7 +183,7 @@ export default function ProductDetail() {
             </Button>
 
             {/* Bouton secondaire */}
-            <Button variant="outline" size="lg" className="w-full h-13 text-base" asChild>
+            <Button variant="outline" size="lg" className="w-full h-12 text-base" asChild>
               <Link to="/catalogue">
                 <ChevronLeft className="h-4 w-4 mr-1" />
                 {t('product.backToCatalog')}

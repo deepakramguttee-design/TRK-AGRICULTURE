@@ -152,7 +152,7 @@ export default function Header() {
           {/* Mobile burger */}
           <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
             <SheetTrigger asChild>
-              <Button variant="ghost" size="icon" className="lg:hidden">
+              <Button variant="ghost" size="icon" className="h-11 w-11 lg:hidden" aria-label={t('nav.menu')}>
                 <Menu className="h-5 w-5" />
               </Button>
             </SheetTrigger>

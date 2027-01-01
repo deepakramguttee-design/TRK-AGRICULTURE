@@ -35,7 +35,8 @@
     "cart": "Panye",
     "account": "Mo Kont",
     "signin": "Konekte",
-    "nursery": "Pepinyer"
+    "nursery": "Pepinyer",
+    "menu": "Ouver meni"
   },
   "footer": {
     "tagline": "Plante Mote dan Moris 🇲🇺",
@@ -54,15 +55,18 @@
       "desc": "Nouvo prodwi, promosyon ek nuvel depi nou ferm.",
       "success": "Mersi ! Nou pou tini ou okouran.",
       "placeholder": "ou@email.mu"
-    }
+    },
+    "pickup": "Vinn pran dan pepinyer"
   },
   "home": {
     "hero": {
       "title": "Plant Fre Kiltive dan Moris",
-      "subtitle": "Komand direkteman depi produkter. Livrezon dan 24h dan tou distrikt.",
+      "subtitle": "Komand direkteman depi produkter.",
       "cta": "Get Katalog",
       "badge": "Agrikilti Lokal · Moris",
-      "photoAlt": "Laser Kailash Farming: bann ranze ti zonyon lor de kote enn sime later rouz"
+      "photoAlt": "Laser Kailash Farming: bann ranze ti zonyon lor de kote enn sime later rouz",
+      "delivery": "Livrezon dan 9 distrikt.",
+      "pickup": "Vinn pran dan pepinyer, Henrietta."
     },
     "stats": {
       "local": "Prodwi Lokal",
@@ -75,7 +79,7 @@
       "items": [
         {
           "title": "Kiltive Isi",
-          "desc": "Nou plant pouse dan Lil Moris, rekolt le matin mem ou livrezon."
+          "desc": "Nou bann plant pouse Henrietta, dan Moris, ek zot pare pou plante."
         },
         {
           "title": "Livrezon Rapid",
@@ -89,7 +93,11 @@
           "title": "Touzour Saison",
           "desc": "Nou katalog evolu avek sezon pou donn ou sa ki pi bon."
         }
-      ]
+      ],
+      "pickup": {
+        "title": "Vinn pran lor plas",
+        "desc": "Komand lor internet, apre vinn pran ou bann plant dan pepinyer, Henrietta."
+      }
     },
     "seasons": {
       "tag": "Kalanndriye Rekolt",
@@ -122,8 +130,8 @@
       }
     },
     "cta": {
-      "title": "Fresher Livre Lakaz",
-      "desc": "Komand online, resevwar ou plant fre direkteman depi nou sams. Partou dan Lil Moris."
+      "title": "Ou bann plant, pare pou plante",
+      "desc": "Komand lor internet bann plant ki nou kiltive dan nou pepinyer, Henrietta."
     },
     "features": {
       "b2c": {
@@ -456,7 +464,7 @@
   "about": {
     "title": "Lor Kailash Farming",
     "subtitle": "Plant kiltive dan Moris, par enn fami pasyone",
-    "intro": "Kailash Farming se enn pepinyer familyal Morisyen. Nou kiltive lor plas, a Henrietta (Vacoas), enn large gam plant maraisher : epis ek aromatik, salade, bred, legim varye, melon ek pasteк.",
+    "intro": "Kailash Farming se enn pepinyer familyal Morisyen. Nou kiltive lor plas, a Henrietta (Vacoas), enn large gam plant maraisher : epis ek aromatik, salade, bred, legim varye, melon ek pastek.",
     "body": "Nou konviksyon sinp : enn bon potaze komanse par enn bon plant. Se pou sa rezon la nou kiltive lokalement plant vigorye, pre pou repike, san pase par importasyon.",
     "approach": {
       "title": "Nou Apros",
@@ -500,7 +508,7 @@
       },
       "vente": {
         "title": "Pre pou Vann",
-        "desc": "Plant vigorye, bien anrasine, pre pou repiкe dan ou zardin."
+        "desc": "Plant vigorye, bien anrasine, pre pou repike dan ou zardin."
       }
     },
     "durationsTitle": "Dire Produksyon par Kategori",
@@ -708,7 +716,9 @@
     "freeDelivery": "Livrezon gratuit",
     "freeDeliveryDesc": " lor tou ou komand",
     "orderNow": "Komand asterla",
-    "close": "Ferm"
+    "close": "Ferm",
+    "pickup": "Vinn pran dan pepinyer",
+    "pickupDesc": " dan Henrietta, livrezon aret pou lemoman"
   },
   "featured": {
     "subtitle": "Rekolte zordi matin",
@@ -1407,5 +1417,9 @@
   "common": {
     "offline": "Pa kapav konekte. Verifie ou rezo.",
     "retry": "Reseye"
+  },
+  "notFound": {
+    "title": "Paz pa trouve",
+    "desc": "Sa ladres la pa existe. Nou bann plant dan katalog."
   }
 }

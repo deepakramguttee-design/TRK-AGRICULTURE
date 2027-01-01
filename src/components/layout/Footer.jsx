@@ -1,9 +1,7 @@
-import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { Separator } from '@/components/ui/separator'
-import { Input } from '@/components/ui/input'
-import { Button } from '@/components/ui/button'
+import { useDeliveryEnabled } from '@/hooks/useDeliveryEnabled'
 import { Leaf, Mail, MapPin } from 'lucide-react'
 
 const SOCIAL = [
@@ -32,7 +30,7 @@ const SOCIAL = [
     hover: 'hover:bg-stone-200 hover:text-stone-800',
   },
   {
-    href: 'mailto:contact@trkagriculturelimited.mu',
+    href: 'mailto:kailashramguttee@gmail.com',
     label: 'Email Kailash Farming',
     icon: ({ className }) => <Mail className={className} />,
     hover: 'hover:bg-green-100 hover:text-green-700',
@@ -47,23 +45,13 @@ const DISTRICTS = [
 
 export default function Footer() {
   const { t, i18n } = useTranslation()
-  const [email, setEmail] = useState('')
-  const [subscribed, setSubscribed] = useState(false)
-
-  function handleSubscribe(e) {
-    e.preventDefault()
-    if (email.trim()) {
-      setSubscribed(true)
-      setEmail('')
-    }
-  }
-
+  const isPickupOnly = useDeliveryEnabled() === false
   return (
     <footer className="border-t border-forest-800/10 bg-cream-100 mt-auto">
       <div className="container mx-auto px-4 pt-12 pb-6">
 
         {/* Main grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 mb-10">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10 mb-10">
 
           {/* Brand column */}
           <div>
@@ -110,10 +98,11 @@ export default function Footer() {
           {/* Delivery districts */}
           <div>
             <h4 className="font-semibold mb-4 text-xs uppercase tracking-widest text-stone-500">
-              {t('footer.delivery')}
+              {t(isPickupOnly ? 'footer.pickup' : 'footer.delivery')}
             </h4>
             <ul className="grid grid-cols-2 gap-x-3 gap-y-2">
-              {DISTRICTS.map((district) => (
+              {isPickupOnly && <li className="col-span-2 text-sm text-muted-foreground">{t('checkout.pickupAddress')}, {t('checkout.pickupAddressDetail')}</li>}
+              {!isPickupOnly && DISTRICTS.map((district) => (
                 <li key={district} className="flex items-center gap-1.5 text-xs text-muted-foreground">
                   <div className="w-1 h-1 rounded-full bg-green-400 shrink-0" />
                   {district}
@@ -148,34 +137,6 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Newsletter */}
-          <div>
-            <h4 className="font-semibold mb-1 text-xs uppercase tracking-widest text-stone-500">
-              {t('footer.newsletter.title')}
-            </h4>
-            <p className="text-xs text-muted-foreground mb-4 leading-relaxed">
-              {t('footer.newsletter.desc')}
-            </p>
-            {subscribed ? (
-              <div className="flex items-center gap-2 text-sm text-green-700 bg-green-50 border border-green-200 rounded-lg px-3 py-2">
-                <Leaf className="h-4 w-4 shrink-0" />
-                {t('footer.newsletter.success')}
-              </div>
-            ) : (
-              <form onSubmit={handleSubscribe} className="flex gap-2">
-                <Input
-                  type="email"
-                  placeholder={t('footer.newsletter.placeholder')}
-                  value={email}
-                  onChange={e => setEmail(e.target.value)}
-                  className="text-sm rounded-lg h-9 flex-1 min-w-0"
-                />
-                <Button type="submit" size="sm" className="h-9 px-3 rounded-lg shrink-0">
-                  OK
-                </Button>
-              </form>
-            )}
-          </div>
         </div>
 
         <Separator className="mb-5" />
@@ -191,9 +152,6 @@ export default function Footer() {
             </Link>
             <Link to={i18n.language === 'en' ? '/privacy' : '/confidentialite'} className="text-xs text-muted-foreground hover:text-foreground transition-colors">
               {t('footer.privacy')}
-            </Link>
-            <Link to="/cgv" className="text-xs text-muted-foreground hover:text-foreground transition-colors">
-              {t('footer.terms')}
             </Link>
           </div>
           <Link

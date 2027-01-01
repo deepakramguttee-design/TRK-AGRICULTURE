@@ -5,6 +5,7 @@ import { ArrowRight } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import FeaturedProducts from '@/components/FeaturedProducts'
 import { supabase } from '@/lib/supabase'
+import { useDeliveryEnabled } from '@/hooks/useDeliveryEnabled'
 
 const WHY_COUNT = 4
 const MS_PER_DAY = 86400000
@@ -21,6 +22,7 @@ const isReady = (batch, now) =>
   batch.estimated_days - Math.floor((now - new Date(batch.sown_date)) / MS_PER_DAY) <= 0
 
 function Hero({ t }) {
+  const isDelivery = useDeliveryEnabled()
   return (
     <section className="grid lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] bg-forest-800 text-cream-50">
       <div className="flex flex-col justify-center px-4 py-12 lg:py-20 lg:pr-12 lg:pl-4 xl:pl-[calc((100vw-1280px)/2+1rem)] 2xl:pl-[calc((100vw-1536px)/2+1rem)]">
@@ -28,7 +30,7 @@ function Hero({ t }) {
           {t('home.hero.title')}
         </h1>
         <p className="mt-6 max-w-md text-lg leading-relaxed text-cream-100/85">
-          {t('home.hero.subtitle')}
+          {t('home.hero.subtitle')} {isDelivery !== null && t(isDelivery ? 'home.hero.delivery' : 'home.hero.pickup')}
         </p>
         <div className="mt-9 flex flex-wrap gap-3">
           <Button size="lg" asChild className="rounded-full px-7 h-12 text-base bg-mango text-forest-900 hover:bg-cream-50 gap-2">
@@ -54,6 +56,8 @@ function Hero({ t }) {
 }
 
 function Why({ t }) {
+  const isPickupOnly = useDeliveryEnabled() === false
+  const textKey = (i, part) => i === 1 && isPickupOnly ? `home.why.pickup.${part}` : `home.why.items.${i}.${part}`
   return (
     <section className="bg-cream-50 py-16 md:py-24">
       <div className="container mx-auto px-4 grid gap-10 lg:grid-cols-[minmax(0,4fr)_minmax(0,7fr)] lg:gap-16">
@@ -63,8 +67,8 @@ function Why({ t }) {
         <dl className="grid gap-x-12 sm:grid-cols-2">
           {Array.from({ length: WHY_COUNT }, (_, i) => (
             <div key={i} className="border-t border-forest-800/20 py-6">
-              <dt className="text-lg font-semibold text-forest-800">{t(`home.why.items.${i}.title`)}</dt>
-              <dd className="mt-2 leading-relaxed text-forest-700">{t(`home.why.items.${i}.desc`)}</dd>
+              <dt className="text-lg font-semibold text-forest-800">{t(textKey(i, 'title'))}</dt>
+              <dd className="mt-2 leading-relaxed text-forest-700">{t(textKey(i, 'desc'))}</dd>
             </div>
           ))}
         </dl>

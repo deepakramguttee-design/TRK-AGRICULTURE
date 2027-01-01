@@ -1,8 +1,11 @@
 import { useEffect, useState, useMemo } from 'react'
+import { useSearchParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { Search, Leaf, ArrowUpDown } from 'lucide-react'
 import { supabase } from '@/lib/supabase'
 import { Input } from '@/components/ui/input'
+import LoadError from '@/components/LoadError'
+import { matchesSearch } from '@/lib/search'
 import ProductCard from '@/components/ProductCard'
 
 export default function Catalog() {
@@ -12,9 +15,22 @@ export default function Catalog() {
   const [categories, setCategories] = useState([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState(null)
-  const [search, setSearch] = useState('')
-  const [activeCategory, setActiveCategory] = useState('all')
-  const [sort, setSort] = useState('default')
+  const [attempt, setAttempt] = useState(0)
+  // Dans l'adresse : le retour depuis une fiche garde recherche, filtre et tri.
+  const [params, setParams] = useSearchParams()
+  const search = params.get('q') ?? ''
+  const activeCategory = params.get('cat') ?? 'all'
+  const sort = params.get('tri') ?? 'default'
+  function setParam(key, value, neutral = '') {
+    setParams(prev => {
+      const next = new URLSearchParams(prev)
+      if (value === neutral) next.delete(key); else next.set(key, value)
+      return next
+    }, { replace: true })
+  }
+  const setSearch = value => setParam('q', value)
+  const setActiveCategory = value => setParam('cat', value, 'all')
+  const setSort = value => setParam('tri', value, 'default')
 
   const lang = i18n.language.startsWith('en') ? 'en' : 'fr'
 
@@ -36,21 +52,19 @@ export default function Catalog() {
       }
     }
     fetchData()
-  }, [])
+  }, [attempt])
 
   const filtered = useMemo(() => {
-    const q = search.toLowerCase().trim()
+    const catName = p => { const c = categories.find(x => x.slug === p.category || x.id === p.category); return c ? `${c.slug} ${c.name_fr} ${c.name_en}` : '' }
     let result = products.filter(p => {
       const matchCat = activeCategory === 'all' || p.category === activeCategory
-      // Les noms de variétés sont toujours affichés en français, quelle que soit la langue.
-      const name = p.name_fr
-      return matchCat && (!q || name.toLowerCase().includes(q))
+      return matchCat && matchesSearch(search, p.name_fr, p.name_en, catName(p))
     })
     if (sort === 'price_asc')  result = [...result].sort((a, b) => a.price_mur - b.price_mur)
     if (sort === 'price_desc') result = [...result].sort((a, b) => b.price_mur - a.price_mur)
     if (sort === 'alpha') result = [...result].sort((a, b) => a.name_fr.localeCompare(b.name_fr, 'fr'))
     return result
-  }, [products, activeCategory, search, lang, sort])
+  }, [products, categories, activeCategory, search, sort])
 
   if (loading) {
     return (
@@ -83,9 +97,7 @@ export default function Catalog() {
 
   if (error) {
     return (
-      <div className="container mx-auto px-4 py-24 text-center text-destructive">
-        {t('catalog.error')}
-      </div>
+      <LoadError onRetry={() => { setError(null); setLoading(true); setAttempt(n => n + 1) }} />
     )
   }
 
@@ -119,7 +131,7 @@ export default function Catalog() {
               aria-label={t('catalog.sort.default')}
               value={sort}
               onChange={e => setSort(e.target.value)}
-              className="h-10 pl-8 pr-8 rounded-full border border-forest-800/20 bg-background text-sm font-medium text-foreground focus:outline-none focus:ring-1 focus:ring-primary appearance-none cursor-pointer"
+              className="h-10 pl-8 pr-8 rounded-full border border-forest-800/20 bg-background text-base font-medium text-foreground focus:outline-none focus:ring-1 focus:ring-primary appearance-none cursor-pointer"
             >
               <option value="default">{t('catalog.sort.default')}</option>
               <option value="price_asc">{t('catalog.sort.priceAsc')}</option>
@@ -151,7 +163,7 @@ export default function Catalog() {
           <Leaf className="h-14 w-14 mx-auto mb-4 opacity-20" />
           <p>{t('catalog.noResults')}</p>
         </div>
-      ) : activeCategory === 'all' ? (
+      ) : activeCategory === 'all' && sort === 'default' ? (
         /* Grouped by category */
         <div className="space-y-14">
           {categories.map(cat => {
