@@ -16,6 +16,7 @@ import CartChanges from '@/components/checkout/CartChanges'
 import { useCartSync } from '@/hooks/useCartSync'
 import { useDeliveryEnabled } from '@/hooks/useDeliveryEnabled'
 import { getDeliveryFee, isValidMauritiusPhone } from '@/lib/delivery'
+import { orderRequestId, clearOrderRequestId } from '@/lib/orderRequestId'
 import { getProvider, MipsProvider } from '@/lib/payments'
 
 const SUBMIT_TIMEOUT_MS = 30_000
@@ -138,6 +139,12 @@ export default function Checkout() {
     setSubmitting(true)
     const abort = new AbortController()
     const timer = setTimeout(() => abort.abort(), SUBMIT_TIMEOUT_MS)
+    const payload = {
+      items: items.map(i => ({ id: i.id, quantity: i.quantity })),
+      form,
+      deliveryMode,
+      paymentMethod,
+    }
     try {
       const { data: { session } } = await supabase.auth.getSession()
       const headers = {
@@ -154,16 +161,12 @@ export default function Checkout() {
           method: 'POST',
           signal: abort.signal,
           headers,
-          body: JSON.stringify({
-            items: items.map(i => ({ id: i.id, quantity: i.quantity })),
-            form,
-            deliveryMode,
-            paymentMethod,
-          }),
+          body: JSON.stringify({ ...payload, requestId: orderRequestId(payload) }),
         },
       )
 
       const data = await res.json()
+      if (res.status === 429) { setSubmitError({ message: t('checkout.tooMany') }); return }
       if (!res.ok) {
         // Les messages du serveur sont en français ; on écarte les détails techniques.
         const isReadable = data.error && i18n.language === 'fr' && !TECHNICAL_DETAIL.test(data.error)
@@ -171,6 +174,7 @@ export default function Checkout() {
         return
       }
 
+      clearOrderRequestId()
       clearCart()
 
       if (paymentMethod === 'juice') {

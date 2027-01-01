@@ -59,21 +59,28 @@ export default function AdminClientProfile() {
   const [loading, setLoading] = useState(true)
   const [saving, setSaving] = useState(false)
   const [form, setForm] = useState(null)
+  const [notesLoaded, setNotesLoaded] = useState(false)
 
   async function load() {
-    const { data: c, error } = await supabase.from('customers').select('*').eq('id', id).single()
+    const [{ data: c, error }, { data: note, error: noteError }] = await Promise.all([
+      supabase.from('customers').select('*').eq('id', id).single(),
+      // Table à part, réservée à l'équipe : le client peut lire sa propre fiche.
+      supabase.from('customer_internal_notes').select('notes').eq('customer_id', id).maybeSingle(),
+    ])
     if (error || !c) {
       toast({ title: t('adminClients.common.clientNotFound'), variant: 'destructive' })
       navigate('/admin/clients', { replace: true })
       return
     }
+    if (noteError) toast({ title: t('adminClients.common.error'), description: noteError.message, variant: 'destructive' })
+    setNotesLoaded(!noteError)
     setClient(c)
     setForm({
       first_name: c.first_name ?? '', last_name: c.last_name ?? '',
       phone: c.phone ?? '', email: c.email ?? '',
       company_name: c.company_name ?? '', district: c.district ?? '',
       account_type: c.account_type ?? 'b2c',
-      internal_notes: c.internal_notes ?? '',
+      internal_notes: note?.notes ?? '',
     })
     const [{ data: ords }, { data: addrs }] = await Promise.all([
       supabase.from('orders')
@@ -97,7 +104,19 @@ export default function AdminClientProfile() {
     return true
   }
 
+  async function saveNotes() {
+    if (!notesLoaded) return true // jamais écraser une note qu'on n'a pas pu lire
+    const notes = form.internal_notes.trim()
+    const table = supabase.from('customer_internal_notes')
+    const { error } = notes
+      ? await table.upsert({ customer_id: id, notes, updated_at: new Date().toISOString() })
+      : await table.delete().eq('customer_id', id)
+    if (error) toast({ title: t('adminClients.common.error'), description: error.message, variant: 'destructive' })
+    return !error
+  }
+
   async function saveInfos() {
+    if (!await saveNotes()) return
     const ok = await patch({
       first_name: form.first_name.trim() || null,
       last_name: form.last_name.trim() || null,
@@ -106,7 +125,6 @@ export default function AdminClientProfile() {
       company_name: form.company_name.trim() || null,
       district: form.district || null,
       account_type: form.account_type,
-      internal_notes: form.internal_notes.trim() || null,
     }, t('adminClients.profile.profileUpdated'))
     if (ok) load()
   }

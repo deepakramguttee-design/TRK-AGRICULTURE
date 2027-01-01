@@ -19,12 +19,24 @@ function corsHeaders(req: Request) {
 
 const MAX_ITEM_QUANTITY = 500
 
-function json(body: unknown, status = 200, req?: Request) {
-  const headers = req ? corsHeaders(req) : { 'Access-Control-Allow-Origin': ALLOWED_ORIGINS[0] }
-  return new Response(JSON.stringify(body), {
-    status,
-    headers: { ...headers, 'Content-Type': 'application/json' },
-  })
+const MAX_LINES = 100
+const MAX_TEXT = { name: 120, phone: 30, email: 200, district: 60, address: 300, notes: 1000 }
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
+const UNIQUE_VIOLATION = '23505'
+
+let json = (body: unknown, status = 200, _req?: Request) => new Response(JSON.stringify(body), {
+  status,
+  headers: { 'Access-Control-Allow-Origin': ALLOWED_ORIGINS[0], 'Content-Type': 'application/json' },
+})
+
+/** Empreinte de l'adresse IP : suffit pour compter, sans conserver l'adresse. */
+async function hashIp(req: Request): Promise<string> {
+  const ip = req.headers.get('cf-connecting-ip')
+    ?? req.headers.get('x-forwarded-for')?.split(',')[0].trim()
+    ?? 'inconnue'
+  const data = new TextEncoder().encode(`${ip}|${Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')}`)
+  const digest = await crypto.subtle.digest('SHA-256', data)
+  return Array.from(new Uint8Array(digest), (b) => b.toString(16).padStart(2, '0')).join('')
 }
 
 // Mirror of src/lib/delivery.js — kept in sync manually
@@ -105,15 +117,41 @@ Deno.serve(async (req) => {
     }
     deliveryMode?: 'delivery' | 'pickup'
     paymentMethod?: 'cod' | 'juice' | 'mips'
+    requestId?: string
   }
   try { body = await req.json() }
   catch { return json({ error: 'Body JSON invalide' }, 400) }
 
-  const { items, form, deliveryMode = 'delivery', paymentMethod = 'cod' } = body
+  const { items, form, deliveryMode = 'delivery', paymentMethod = 'cod', requestId } = body
 
-  if (!items?.length) return json({ error: 'Panier vide' }, 400)
+  if (requestId !== undefined && !UUID.test(String(requestId))) return json({ error: 'Demande invalide' }, 400)
+  if (!Array.isArray(items) || !items.length) return json({ error: 'Panier vide' }, 400)
   if (!form?.name?.trim()) return json({ error: 'Nom requis' }, 400)
   if (!form?.phone?.trim()) return json({ error: 'Téléphone requis' }, 400)
+  if (items.length > MAX_LINES) return json({ error: 'Trop de produits dans le panier' }, 400)
+  if (!['delivery', 'pickup'].includes(deliveryMode) || !['cod', 'juice', 'mips'].includes(paymentMethod)) {
+    return json({ error: 'Demande invalide' }, 400)
+  }
+  for (const [field, max] of Object.entries(MAX_TEXT)) {
+    const value = form[field as keyof typeof form]
+    if (value != null && (typeof value !== 'string' || value.length > max)) return json({ error: 'Texte trop long' }, 400)
+  }
+  const phoneKey = form.phone.replace(/\D/g, '').slice(-8)
+  if (phoneKey.length < 7) return json({ error: 'Téléphone invalide' }, 400)
+
+  // Même demande déjà enregistrée (réponse perdue, double clic) : on la renvoie.
+  const findExisting = async () => {
+    if (!requestId) return null
+    const { data } = await supabaseAdmin
+      .from('orders').select('id, order_number, total_mur, delivery_fee_mur')
+      .eq('client_request_id', requestId).maybeSingle()
+    return data && {
+      order_id: data.id, order_number: data.order_number,
+      total_mur: Number(data.total_mur), delivery_fee_mur: Number(data.delivery_fee_mur),
+    }
+  }
+  const existing = await findExisting()
+  if (existing) return json(existing)
 
   // Livraison suspendue globalement (flag app_settings) → rejet serveur, non contournable côté client
   if (deliveryMode === 'delivery') {
@@ -141,7 +179,7 @@ Deno.serve(async (req) => {
     const product = products?.find((p) => p.id === item.id)
     if (!product) return json({ error: `Produit introuvable: ${item.id}` }, 400)
     if (!product.is_active) return json({ error: `Produit indisponible: ${product.name_fr}` }, 400)
-    if (item.quantity < 1 || item.quantity > MAX_ITEM_QUANTITY) return json({ error: `Quantité invalide pour ${product.name_fr} (max ${MAX_ITEM_QUANTITY})` }, 400, req)
+    if (!Number.isInteger(item.quantity) || item.quantity < 1 || item.quantity > MAX_ITEM_QUANTITY) return json({ error: `Quantité invalide pour ${product.name_fr} (max ${MAX_ITEM_QUANTITY})` }, 400, req)
   }
 
   // Compute totals from trusted DB prices — client-submitted prices are ignored
@@ -180,6 +218,14 @@ Deno.serve(async (req) => {
       ? { payment_method: 'mips', payment_provider: 'mips', payment_status: 'pending' }
       : { payment_method: 'cod', payment_status: 'pending' }
 
+  const { data: allowed, error: limitErr } = await supabaseAdmin
+    .rpc('register_order_attempt', { p_ip_hash: await hashIp(req), p_phone_key: phoneKey })
+  if (limitErr) {
+    console.error('register_order_attempt', limitErr.message)
+    return json({ error: 'Erreur lors de la commande' }, 500)
+  }
+  if (!allowed) return json({ error: 'Trop de commandes envoyées. Réessayez dans une heure.' }, 429)
+
   // Insert order
   const { data: order, error: orderErr } = await supabaseAdmin
     .from('orders')
@@ -200,11 +246,16 @@ Deno.serve(async (req) => {
       discount_mur: discountMur,
       total_mur: totalMur,
       customer_notes: notes,
+      client_request_id: requestId ?? null,
     })
     .select('id, order_number')
     .single()
 
-  if (orderErr) return json({ error: orderErr.message }, 500)
+  if (orderErr) {
+    // Deux envois simultanés de la même demande : le second récupère la première commande.
+    const duplicate = orderErr.code === UNIQUE_VIOLATION ? await findExisting() : null
+    return duplicate ? json(duplicate) : json({ error: orderErr.message }, 500)
+  }
 
   // Insert order_items
   const { error: itemsErr } = await supabaseAdmin
@@ -221,11 +272,11 @@ Deno.serve(async (req) => {
   // La fiche existe déjà (créée au signup par handle_new_customer) ; on met à
   // jour par user_id. Aucun insert manuel : id ≠ auth uid depuis la migration.
   if (userId) {
+    // En retrait, aucune adresse n'est saisie : on garde celle déjà enregistrée.
     const coords = {
-      full_name: form!.name.trim() || null,
-      phone: form!.phone.trim() || null,
-      address: deliveryMode === 'delivery' ? (form?.address?.trim() || null) : null,
-      district: deliveryMode === 'delivery' ? (form?.district || null) : null,
+      full_name: form!.name.trim(),
+      phone: form!.phone.trim(),
+      ...(deliveryMode === 'delivery' && { address: form!.address!.trim(), district: form!.district }),
     }
     await supabaseAdmin.from('customers').update(coords).eq('user_id', userId)
   }

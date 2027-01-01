@@ -252,7 +252,8 @@
     "copyFailed": "La copie a échoué. Recopiez le texte à la main.",
     "juiceRefNotSaved": "La référence n'a pas pu être enregistrée. Réessayez ou contactez-nous.",
     "offlineNotSent": "Pas de connexion. Votre commande n'a pas été envoyée : réessayez une fois le réseau revenu.",
-    "maybeSaved": "Connexion perdue pendant l'envoi. Votre commande est peut-être déjà enregistrée : vérifiez avec nous avant de recommencer.",
+    "maybeSaved": "Connexion perdue pendant l'envoi. Appuyez de nouveau sur le bouton : votre commande ne sera pas enregistrée deux fois.",
+    "tooMany": "Trop de commandes envoyées. Réessayez dans une heure ou contactez-nous.",
     "juiceSkip": "Continuer sans la référence"
   },
   "confirmation": {

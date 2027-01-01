@@ -301,7 +301,8 @@
     "copyFailed": "Pa finn kapav kopie. Rekopie li alamin.",
     "juiceRefNotSaved": "Pa finn kapav anrezistre referans la. Reseye ou kontakte nou.",
     "offlineNotSent": "Pena rezo. Ou komand pa finn ale: reseye kan rezo retourne.",
-    "maybeSaved": "Rezo finn koupe pandan lanvoi. Ou komand kapav deza anrezistre: verifie ar nou avan rekoumanse.",
+    "maybeSaved": "Rezo finn koupe pandan lanvoi. Pez bouton-la ankor: ou komann pa pou anrezistre de fwa.",
+    "tooMany": "Tro boukou komann finn avoye. Reseye dan enn er-tan ou kontakte nou.",
     "juiceSkip": "Kontinie san referans"
   },
   "confirmation": {

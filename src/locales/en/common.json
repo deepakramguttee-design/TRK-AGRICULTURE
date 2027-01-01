@@ -252,7 +252,8 @@
     "copyFailed": "Copy failed. Please copy the text by hand.",
     "juiceRefNotSaved": "The reference could not be saved. Try again or contact us.",
     "offlineNotSent": "No connection. Your order was not sent: try again once you are back online.",
-    "maybeSaved": "Connection lost while sending. Your order may already be saved: please check with us before trying again.",
+    "maybeSaved": "Connection lost while sending. Press the button again: your order will not be saved twice.",
+    "tooMany": "Too many orders sent. Try again in an hour or contact us.",
     "juiceSkip": "Continue without the reference"
   },
   "confirmation": {
