@@ -2,14 +2,14 @@ import { useEffect, useState } from 'react'
 import { supabase } from '@/lib/supabase'
 import { useCart } from '@/contexts/CartContext'
 
-/** Relit prix et disponibilité à l'ouverture ; renvoie les écarts à annoncer au client. */
+/** Relit prix, photo et disponibilité à l'ouverture ; renvoie les écarts à annoncer au client. */
 export function useCartSync() {
   const { items, applyCatalogue } = useCart()
   const [changes, setChanges] = useState({ repriced: [], removed: [] })
   useEffect(() => {
     if (items.length === 0) return
     let isMounted = true
-    supabase.from('products').select('id, price_mur, unit').eq('is_active', true).in('id', items.map(i => i.id))
+    supabase.from('products').select('id, price_mur, unit, image_url').eq('is_active', true).in('id', items.map(i => i.id))
       .then(({ data, error }) => {
         // Réponse absente ou vide : on ne vide jamais le panier sur un doute.
         if (!isMounted || error || !data?.length) return

@@ -3,14 +3,14 @@ import { useTranslation } from 'react-i18next'
 import { ArrowRight } from 'lucide-react'
 import { useProducts } from '@/hooks/useProducts'
 import ProductCard from '@/components/ProductCard'
-import { optimizedSources } from '@/lib/optimizedImages'
+import { hasOwnPhoto } from '@/lib/optimizedImages'
 
 const FEATURED_COUNT = 4
 const FETCH_LIMIT = 60
 
 /** Un produit par catégorie d'abord, avec photo, pour montrer l'étendue du catalogue. */
 function pickFeatured(products) {
-  const withPhoto = products.filter(p => optimizedSources(p.sku))
+  const withPhoto = products.filter(hasOwnPhoto)
   const firstOfCategory = withPhoto.filter((p, i) => withPhoto.findIndex(o => o.category === p.category) === i)
   const others = withPhoto.filter(p => !firstOfCategory.includes(p))
   return [...firstOfCategory, ...others].slice(0, FEATURED_COUNT)

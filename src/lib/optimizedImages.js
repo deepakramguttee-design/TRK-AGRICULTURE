@@ -12,12 +12,27 @@ export const OPTIMIZED_SKUS = new Set([
   'SAL-001', 'SAL-002', 'SAL-003', 'SAL-004',
 ])
 
-export function optimizedSources(sku) {
-  if (!sku || !OPTIMIZED_SKUS.has(sku)) return null
+// Dernier envoi admin déjà couvert par les variantes ci-dessus. Une photo
+// envoyée plus tard (horodatage dans le nom du fichier) les remplace.
+const VARIANTS_COVER_UPLOADS_UNTIL = 1782486907294
+
+function isNewerUpload(imageUrl) {
+  const sentAt = imageUrl?.match(/\/product-images\/[^/]*-(\d{13})\.\w+$/)?.[1]
+  return Number(sentAt ?? 0) > VARIANTS_COVER_UPLOADS_UNTIL
+}
+
+/** Variantes du produit, ou null s'il n'en a pas, ou si l'admin a changé ou supprimé la photo. */
+export function optimizedSources({ sku, image_url: imageUrl }) {
+  if (!OPTIMIZED_SKUS.has(sku) || imageUrl === null || isNewerUpload(imageUrl)) return null
   const b = `/produits/${sku}`
   return {
     webp: `${b}-400.webp 400w, ${b}-800.webp 800w`,
     jpg: `${b}-400.jpg 400w, ${b}-800.jpg 800w`,
     fallback: `${b}-800.jpg`,
   }
+}
+
+/** Vrai si la photo vient de la pépinière : variante préparée ou nouvel envoi admin. */
+export function hasOwnPhoto(product) {
+  return Boolean(optimizedSources(product)) || (OPTIMIZED_SKUS.has(product.sku) && isNewerUpload(product.image_url))
 }

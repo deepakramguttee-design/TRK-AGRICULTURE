@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { useParams, useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { supabase } from '@/lib/supabase'
+import { resizeToMax, uploadName } from '@/lib/resizeImage'
 import { toast } from '@/hooks/use-toast'
 import { Loader2 } from 'lucide-react'
 import AdminProductForm from './AdminProductForm'
@@ -50,18 +51,13 @@ export default function AdminProductEdit() {
     }
     setUploading(true)
     try {
-      // Supprimer l'ancien fichier du bucket seulement s'il y était (pas si URL Facebook)
-      if (isBucketUrl(imageUrl)) {
-        const oldFilename = extractFilename(imageUrl)
-        if (oldFilename) await supabase.storage.from(BUCKET).remove([oldFilename])
-      }
-
+      const resized = await resizeToMax(file)
       const ext = file.name.split('.').pop().toLowerCase()
-      const filename = `${sku}-${Date.now()}.${ext}`
+      const filename = uploadName(sku, ext)
 
       const { error: upErr } = await supabase.storage
         .from(BUCKET)
-        .upload(filename, file, { contentType: file.type })
+        .upload(filename, resized, { contentType: file.type })
       if (upErr) throw upErr
 
       const { data: { publicUrl } } = supabase.storage.from(BUCKET).getPublicUrl(filename)
@@ -71,6 +67,12 @@ export default function AdminProductEdit() {
         .update({ image_url: publicUrl })
         .eq('sku', sku)
       if (dbErr) throw dbErr
+
+      // L'ancien fichier (s'il est dans le bucket) ne part qu'une fois la nouvelle photo enregistrée.
+      if (isBucketUrl(imageUrl)) {
+        const oldFilename = extractFilename(imageUrl)
+        if (oldFilename) await supabase.storage.from(BUCKET).remove([oldFilename])
+      }
 
       setImageUrl(publicUrl)
       toast({ title: t('adminCatalog.edit2.photoUpdated') })

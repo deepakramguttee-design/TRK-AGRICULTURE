@@ -8,7 +8,7 @@ import { optimizedSources } from '@/lib/optimizedImages'
  */
 export default function ProductImage({ product, alt, sizes = '220px', eager = false, className = '' }) {
   const [failedUrl, setFailedUrl] = useState(null)
-  const optimized = optimizedSources(product.sku)
+  const optimized = optimizedSources(product)
   const src = optimized?.fallback ?? product.image_url
 
   if (!src || failedUrl === src) {

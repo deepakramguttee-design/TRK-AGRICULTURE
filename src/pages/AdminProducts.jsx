@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { Upload, Image as ImageIcon, Loader2, ShieldAlert, Trash2, Pencil } from 'lucide-react'
 import { supabase } from '@/lib/supabase'
+import { resizeToMax, uploadName } from '@/lib/resizeImage'
 import { useAuth } from '@/contexts/AuthContext'
 import { toast } from '@/hooks/use-toast'
 import { Button } from '@/components/ui/button'
@@ -18,28 +19,6 @@ const STATUS_OPTIONS = [
   { value: 'in_production', className: 'text-amber-700  bg-amber-50  border-amber-200'  },
   { value: 'coming_soon',   className: 'text-blue-700   bg-blue-50   border-blue-200'   },
 ]
-
-async function resizeToMax(file, maxWidth = 1200) {
-  return new Promise((resolve) => {
-    const img = new Image()
-    const url = URL.createObjectURL(file)
-    img.onload = () => {
-      URL.revokeObjectURL(url)
-      if (img.width <= maxWidth) { resolve(file); return }
-      const scale = maxWidth / img.width
-      const canvas = document.createElement('canvas')
-      canvas.width = maxWidth
-      canvas.height = Math.round(img.height * scale)
-      canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height)
-      canvas.toBlob(
-        blob => resolve(new File([blob], file.name, { type: file.type })),
-        file.type,
-        0.85,
-      )
-    }
-    img.src = url
-  })
-}
 
 export default function AdminProducts() {
   const { t } = useTranslation()
@@ -85,11 +64,11 @@ export default function AdminProducts() {
     try {
       const resized = await resizeToMax(file)
       const ext = file.name.split('.').pop().toLowerCase().replace('jpg', 'jpeg') === 'jpeg' ? 'jpg' : file.name.split('.').pop().toLowerCase()
-      const path = `${product.sku}.${ext}`
+      const path = uploadName(product.sku, ext)
 
       const { error: upErr } = await supabase.storage
         .from('product-images')
-        .upload(path, resized, { upsert: true, contentType: file.type })
+        .upload(path, resized, { contentType: file.type })
       if (upErr) throw upErr
 
       const { data: { publicUrl } } = supabase.storage
@@ -101,6 +80,10 @@ export default function AdminProducts() {
         .update({ image_url: publicUrl })
         .eq('sku', product.sku)
       if (dbErr) throw dbErr
+
+      // L'ancien fichier ne part qu'une fois la nouvelle photo enregistrée.
+      const oldPath = product.image_url?.split('/storage/v1/object/public/product-images/')[1]
+      if (oldPath) await supabase.storage.from('product-images').remove([oldPath])
 
       setProducts(prev =>
         prev.map(p => p.sku === product.sku ? { ...p, image_url: publicUrl } : p)
