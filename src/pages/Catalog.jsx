@@ -77,7 +77,7 @@ export default function Catalog() {
           ))}
         </div>
         {/* Grid skeleton */}
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-5">
+        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-3 sm:gap-4">
           {Array.from({ length: 10 }).map((_, i) => (
             <div key={i} className="rounded-xl border border-border overflow-hidden animate-pulse">
               <div className="aspect-square bg-cream-200" />
@@ -177,7 +177,7 @@ export default function Catalog() {
                   </h2>
                   <span className="text-muted-foreground tabular-nums">{catProducts.length}</span>
                 </div>
-                <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-5">
+                <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-3 sm:gap-4">
                   {catProducts.map(product => (
                     <ProductCard key={product.id} product={product} />
                   ))}
@@ -188,7 +188,7 @@ export default function Catalog() {
         </div>
       ) : (
         /* Flat grid for a specific category */
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-5">
+        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-3 sm:gap-4">
           {filtered.map(product => (
             <ProductCard key={product.id} product={product} />
           ))}

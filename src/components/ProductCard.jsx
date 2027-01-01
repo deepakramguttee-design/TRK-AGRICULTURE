@@ -57,20 +57,20 @@ export default function ProductCard({ product, className = '' }) {
 
   return (
     <article className={`group flex flex-col h-full overflow-hidden rounded-2xl bg-card border border-forest-800/10 transition-[box-shadow,border-color] duration-200 hover:shadow-leafy hover:border-forest-800/25 ${className}`}>
-      <Link to={href} tabIndex={-1} aria-hidden className="relative block aspect-square overflow-hidden">
-        <ProductImage product={product} alt="" sizes="(max-width:768px) 45vw, 260px" className="transition-transform duration-500 ease-out group-hover:scale-[1.04]" />
+      <Link to={href} tabIndex={-1} aria-hidden className="relative m-2 mb-0 block aspect-square overflow-hidden rounded-xl">
+        <ProductImage product={product} alt="" sizes="(max-width:640px) 42vw, 220px" className="transition-transform duration-500 ease-out group-hover:scale-[1.04]" />
         {statusStyle && (
-          <span className={`absolute left-3 top-3 rounded-full px-2.5 py-1 text-xs font-semibold ${statusStyle}`}>
+          <span className={`absolute left-2 top-2 rounded-full px-2.5 py-1 text-xs font-semibold ${statusStyle}`}>
             {t(`catalog.status.${product.status}`)}
           </span>
         )}
       </Link>
 
-      <div className="flex flex-1 flex-col p-3 sm:p-4">
+      <div className="flex flex-1 flex-col p-3">
         <h3 className="font-semibold leading-snug text-forest-800">
           <Link to={href} className="hover:underline underline-offset-4">{name}</Link>
         </h3>
-        <p className="mt-1 mb-4 text-lg font-bold tabular-nums text-forest-800">
+        <p className="mt-0.5 mb-3 text-base font-bold tabular-nums text-forest-800">
           Rs {formatPrice(product.price_mur)}
           <span className="ml-1 text-sm font-normal text-muted-foreground">/ {product.unit}</span>
         </p>
