@@ -145,7 +145,7 @@
     "free": "Gratuit",
     "freeDeliveryNote": "Livraison gratuite sur toutes les commandes",
     "freeDeliveryProgress": "Livraison gratuite sur toutes les commandes",
-    "freeDeliveryReached": "Livraison gratuite 🎉",
+    "freeDeliveryReached": "Livraison gratuite",
     "total": "Total",
     "checkout": "Passer commande",
     "addToCart": "Ajouter {{name}} au panier",
@@ -239,7 +239,10 @@
     },
     "errorTitle": "Erreur",
     "orderError": "Erreur lors de la commande",
-    "emailPlaceholder": "email@exemple.mu"
+    "emailPlaceholder": "email@exemple.mu",
+    "required": "Ce champ est obligatoire.",
+    "copyFailed": "La copie a échoué. Recopiez le texte à la main.",
+    "juiceRefNotSaved": "La référence n'a pas pu être enregistrée. Réessayez ou contactez-nous."
   },
   "confirmation": {
     "title": "Commande confirmée !",
@@ -251,8 +254,9 @@
     "district": "District",
     "backHome": "Retour à l'accueil",
     "trackOrders": "Suivez vos commandes",
-    "createAccountDesc": "Créez un compte gratuit avec votre téléphone pour retrouver toutes vos commandes et suivre vos livraisons.",
-    "createAccount": "Créer un compte →"
+    "createAccountDesc": "Créez un compte gratuit pour retrouver toutes vos commandes et suivre vos livraisons.",
+    "createAccount": "Créer un compte →",
+    "viewOrders": "Suivre ma commande"
   },
   "product": {
     "addToCart": "Ajouter au panier",
@@ -334,7 +338,9 @@
     "admin": {
       "title": "Administration",
       "link": "Accéder au back-office"
-    }
+    },
+    "loadError": "Vos informations n'ont pas pu être chargées. Vérifiez votre connexion, puis rechargez la page.",
+    "title": "Mon compte"
   },
   "about": {
     "title": "À propos de Kailash Farming",
@@ -646,11 +652,11 @@
     "createAccount": "Créer mon compte",
     "teamSpace": "Équipe Kailash Farming ?",
     "teamLink": "Espace équipe",
-    "fullName": "Nom complet *",
-    "phone": "Téléphone *",
-    "emailField": "Email *",
-    "passwordField": "Mot de passe *",
-    "confirm": "Confirmer *",
+    "fullName": "Nom complet",
+    "phone": "Téléphone",
+    "emailField": "Email",
+    "passwordField": "Mot de passe",
+    "confirm": "Confirmer",
     "passwordMin": "Au moins 8 caractères requis",
     "passwordUppercase": "Au moins une majuscule requise",
     "passwordDigit": "Au moins un chiffre requis",
@@ -670,7 +676,12 @@
     "emailPlaceholder": "votre@email.com",
     "fullNamePlaceholder": "Jean Dupont",
     "phonePlaceholder": "52 345 678",
-    "passwordPlaceholder": "Min. 8 caractères"
+    "passwordPlaceholder": "Min. 8 caractères",
+    "showPassword": "Afficher le mot de passe",
+    "hidePassword": "Masquer le mot de passe",
+    "badCredentials": "E-mail ou mot de passe incorrect.",
+    "passwordRules": "8 caractères minimum, avec une majuscule, un chiffre et un caractère spécial.",
+    "resetInvalid": "Ce lien n'est plus valable. Demandez-en un nouveau avec « Mot de passe oublié »."
   },
   "admin": {
     "accessDenied": "Accès refusé",

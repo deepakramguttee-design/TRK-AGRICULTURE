@@ -38,9 +38,6 @@ function Hero({ t }) {
               <ArrowRight className="h-4 w-4" aria-hidden />
             </Link>
           </Button>
-          <Button variant="outline" size="lg" asChild className="rounded-full px-7 h-12 text-base border-cream-50/40 bg-transparent text-cream-50 hover:bg-cream-50 hover:text-forest-900">
-            <Link to="/b2b">{t('nav.b2b')}</Link>
-          </Button>
         </div>
       </div>
       <img

@@ -9,10 +9,10 @@ import { Input } from '@/components/ui/input'
 import {
   Select, SelectTrigger, SelectValue, SelectContent, SelectItem,
 } from '@/components/ui/select'
-import {
-  User, Package, Shield, LayoutDashboard, LogOut, Pencil, X,
-  Loader2, ChevronRight, ChevronDown,
-} from 'lucide-react'
+import { LogOut, Loader2, ChevronDown } from 'lucide-react'
+import { FormField } from '@/components/ui/form-field'
+import PasswordForm from '@/components/PasswordForm'
+import { DISTRICTS } from '@/lib/delivery'
 import OrderTracking from '@/components/OrderTracking'
 import { useOrderStatusLabels } from '@/hooks/useOrderStatusLabels'
 
@@ -23,14 +23,12 @@ const LANG_LABELS = {
   kr: 'Kreol Morisien',
 }
 
+const NO_ROW = 'PGRST116' // aucune fiche client : cas normal pour un compte d'équipe
+
 const STATUS_COLORS = {
-  pending:          'bg-amber-50 text-amber-700 border-amber-200',
-  confirmed:        'bg-blue-50 text-blue-700 border-blue-200',
-  preparing:        'bg-indigo-50 text-indigo-700 border-indigo-200',
-  prepared:         'bg-purple-50 text-purple-700 border-purple-200',
-  shipped:          'bg-cyan-50 text-cyan-700 border-cyan-200',
-  delivered:        'bg-green-50 text-green-700 border-green-200',
-  cancelled:        'bg-red-50 text-red-700 border-red-200',
+  pending: 'bg-mango/30 text-forest-900',
+  delivered: 'bg-forest-800 text-cream-50',
+  cancelled: 'bg-destructive/10 text-destructive',
 }
 
 export default function Account() {
@@ -50,8 +48,7 @@ export default function Account() {
   const [ordersLoading, setOrdersLoading] = useState(true)
   const [expandedOrder, setExpandedOrder] = useState(null)
 
-  const [pwForm, setPwForm] = useState({ new_pw: '', confirm_pw: '' })
-  const [pwSaving, setPwSaving] = useState(false)
+  const [hasLoadError, setHasLoadError] = useState(false)
 
   useEffect(() => {
     if (!user) return
@@ -88,7 +85,7 @@ export default function Account() {
   }, [customerId])
 
   async function fetchProfile() {
-    const { data } = await supabase
+    const { data, error } = await supabase
       .from('customers')
       .select('id, full_name, phone, address, district, account_type, company_name, preferred_lang')
       .eq('user_id', user.id)
@@ -104,19 +101,21 @@ export default function Account() {
         preferred_lang: data.preferred_lang ?? 'fr',
       })
     } else {
+      if (error && error.code !== NO_ROW) setHasLoadError(true)
       setOrdersLoading(false)
     }
   }
 
   async function fetchOrders(cid) {
     setOrdersLoading(true)
-    const { data } = await supabase
+    const { data, error } = await supabase
       .from('orders')
       .select('id, order_number, status, fulfillment_type, total_mur, created_at')
       .eq('customer_id', cid)
       .order('created_at', { ascending: false })
       .limit(20)
-    setOrders(data ?? [])
+    setHasLoadError(Boolean(error))
+    if (data) setOrders(data)
     setOrdersLoading(false)
   }
 
@@ -142,24 +141,6 @@ export default function Account() {
     }
   }
 
-  async function changePassword() {
-    if (pwForm.new_pw.length < 8) {
-      toast({ title: t('account.password.tooShort'), variant: 'destructive' }); return
-    }
-    if (pwForm.new_pw !== pwForm.confirm_pw) {
-      toast({ title: t('account.password.mismatch'), variant: 'destructive' }); return
-    }
-    setPwSaving(true)
-    const { error } = await supabase.auth.updateUser({ password: pwForm.new_pw })
-    setPwSaving(false)
-    if (error) {
-      toast({ title: t('account.error'), description: error.message, variant: 'destructive' })
-    } else {
-      setPwForm({ new_pw: '', confirm_pw: '' })
-      toast({ title: t('account.password.success') })
-    }
-  }
-
   if (loading) {
     return (
       <div className="min-h-[calc(100vh-6.25rem)] flex items-center justify-center">
@@ -171,240 +152,135 @@ export default function Account() {
   if (!user) return <Navigate to="/login" replace />
 
   const displayId = user.email || (user.phone ? `+${user.phone}` : '—')
-  const initials = (profile?.full_name || displayId).slice(0, 2).toUpperCase()
+  const dateLocale = i18n.language === 'en' ? 'en-GB' : 'fr-FR'
+  const setField = (field, value) => setEditForm(f => ({ ...f, [field]: value }))
 
   return (
-    <div className="container mx-auto px-4 py-10 max-w-2xl space-y-6">
-
-      {/* ── Header ── */}
-      <div className="flex items-center gap-4">
-        <div className="w-14 h-14 rounded-full bg-green-600 flex items-center justify-center text-white font-bold text-lg shrink-0">
-          {initials}
-        </div>
+    <div className="container mx-auto max-w-6xl px-4 py-8 sm:py-10">
+      <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
         <div className="min-w-0">
-          <p className="font-semibold truncate">{profile?.full_name || displayId}</p>
-          <p className="text-sm text-muted-foreground truncate">{displayId}</p>
-          {profile?.account_type === 'b2b' && (
-            <span className="inline-block text-xs bg-green-100 text-green-700 px-2 py-0.5 rounded-full mt-1 font-medium">
-              B2B
-            </span>
-          )}
+          <h1 className="break-words font-display text-3xl font-semibold tracking-tight text-forest-800 sm:text-4xl">{profile?.full_name || t('account.title')}</h1>
+          <p className="mt-1 break-all text-muted-foreground">{displayId}</p>
+        </div>
+        <div className="flex flex-wrap gap-2">
+          {isAdmin && <Button className="h-11" asChild><Link to="/admin">{t('account.admin.link')}</Link></Button>}
+          <Button variant="outline" className="h-11 gap-2" onClick={() => signOut()}>
+            <LogOut className="h-4 w-4" aria-hidden /> {t('account.signout')}
+          </Button>
         </div>
       </div>
 
-      {/* ── Profil ── */}
-      <AccountCard icon={User} title={t('account.profile.title')}>
-        {editing ? (
-          <div className="space-y-4">
-            <Field label={t('account.profile.name')}>
-              <Input
-                value={editForm.full_name}
-                onChange={e => setEditForm(f => ({ ...f, full_name: e.target.value }))}
-                placeholder={t('account.profile.namePlaceholder')}
-              />
-            </Field>
-            <Field label={t('account.profile.phone')}>
-              <Input
-                type="tel"
-                value={editForm.phone}
-                onChange={e => setEditForm(f => ({ ...f, phone: e.target.value }))}
-                placeholder={t('checkout.phonePlaceholder')}
-              />
-            </Field>
-            <Field label={t('account.profile.address')}>
-              <Input
-                value={editForm.address}
-                onChange={e => setEditForm(f => ({ ...f, address: e.target.value }))}
-                placeholder={t('account.profile.addressPlaceholder')}
-              />
-            </Field>
-            <Field label={t('account.profile.district')}>
-              <Input
-                value={editForm.district}
-                onChange={e => setEditForm(f => ({ ...f, district: e.target.value }))}
-                placeholder={t('account.profile.districtPlaceholder')}
-              />
-            </Field>
-            <Field label={t('account.profile.lang')}>
-              <Select value={editForm.preferred_lang} onValueChange={v => setEditForm(f => ({ ...f, preferred_lang: v }))}>
-                <SelectTrigger><SelectValue /></SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="fr">Français</SelectItem>
-                  <SelectItem value="en">English</SelectItem>
-                  <SelectItem value="kr">Kreol Morisien</SelectItem>
-                </SelectContent>
-              </Select>
-            </Field>
-            <div className="flex gap-2 pt-1">
-              <Button onClick={saveProfile} disabled={saving} className="bg-green-600 hover:bg-green-700">
-                {saving ? <Loader2 className="h-4 w-4 animate-spin mr-2" /> : null}
-                {t('account.profile.save')}
-              </Button>
-              <Button variant="outline" onClick={() => setEditing(false)}>
-                <X className="h-4 w-4 mr-1" />{t('account.cancel')}
-              </Button>
-            </div>
-          </div>
-        ) : (
-          <div className="space-y-3">
-            <InfoRow label={t('account.profile.name')} value={profile?.full_name || '—'} />
-            <InfoRow label={t('account.profile.phone')} value={profile?.phone || '—'} />
-            {profile?.address && <InfoRow label={t('account.profile.address')} value={profile.address} />}
-            {profile?.district && <InfoRow label={t('account.profile.district')} value={profile.district} />}
-            <InfoRow label={t('account.profile.lang')} value={LANG_LABELS[profile?.preferred_lang] || LANG_LABELS.fr} />
-            {profile?.company_name && (
-              <InfoRow label={t('account.profile.company')} value={profile.company_name} />
-            )}
-            <Button variant="outline" size="sm" onClick={() => setEditing(true)} className="mt-2">
-              <Pencil className="h-3.5 w-3.5 mr-1.5" />{t('account.profile.edit')}
-            </Button>
-          </div>
-        )}
-      </AccountCard>
+      {hasLoadError && <p role="alert" className="mb-6 rounded-2xl border border-destructive/40 bg-destructive/5 p-4 text-destructive">{t('account.loadError')}</p>}
 
-      {/* ── Commandes ── */}
-      <AccountCard icon={Package} title={t('account.orders.title')}>
-        {ordersLoading ? (
-          <div className="flex justify-center py-4">
-            <Loader2 className="h-5 w-5 animate-spin text-muted-foreground" />
-          </div>
-        ) : orders.length === 0 ? (
-          <div className="text-center py-6">
-            <p className="text-muted-foreground text-sm mb-3">{t('account.orders.empty')}</p>
-            <Button variant="outline" size="sm" asChild>
-              <Link to="/catalogue">{t('account.orders.discover')}</Link>
-            </Button>
-          </div>
-        ) : (
-          <div className="divide-y">
+      <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
+        <Panel title={t('account.orders.title')}>
+          {ordersLoading && <Loader2 className="mx-auto my-6 h-5 w-5 animate-spin text-muted-foreground" aria-hidden />}
+          {!ordersLoading && !hasLoadError && orders.length === 0 && (
+            <div className="py-4">
+              <p className="mb-4 text-muted-foreground">{t('account.orders.empty')}</p>
+              <Button className="h-11" asChild><Link to="/catalogue">{t('account.orders.discover')}</Link></Button>
+            </div>
+          )}
+          <ul className="divide-y divide-forest-800/10">
             {orders.map(o => {
               const isExpanded = expandedOrder === o.id
               return (
-                <div key={o.id} className="py-3">
-                  <button
-                    type="button"
-                    className="w-full flex items-center justify-between gap-3 text-left"
-                    onClick={() => setExpandedOrder(isExpanded ? null : o.id)}
-                    aria-expanded={isExpanded}
-                  >
-                    <div className="min-w-0">
-                      <p className="font-mono text-sm font-medium">{o.order_number}</p>
-                      <p className="text-xs text-muted-foreground mt-0.5">
-                        {new Date(o.created_at).toLocaleDateString(i18n.language === 'en' ? 'en-GB' : 'fr-FR', { day: '2-digit', month: 'short', year: 'numeric' })}
-                      </p>
-                    </div>
-                    <div className="flex items-center gap-3 shrink-0">
-                      <StatusBadge order={o} getLabel={getLabel} lang={i18n.language} />
-                      <span className="text-sm font-semibold">Rs {Number(o.total_mur).toFixed(0)}</span>
-                      <ChevronDown className={`h-4 w-4 text-muted-foreground transition-transform ${isExpanded ? 'rotate-180' : ''}`} />
-                    </div>
+                <li key={o.id}>
+                  <button type="button" aria-expanded={isExpanded} onClick={() => setExpandedOrder(isExpanded ? null : o.id)}
+                    className="flex w-full items-center gap-3 py-4 text-left">
+                    <span className="min-w-0 flex-1">
+                      <span className="block font-semibold tabular-nums text-forest-800">{o.order_number}</span>
+                      <span className="block text-sm text-muted-foreground">
+                        {new Date(o.created_at).toLocaleDateString(dateLocale, { day: 'numeric', month: 'long', year: 'numeric' })}
+                      </span>
+                    </span>
+                    <span className="flex flex-col items-end gap-1 sm:flex-row-reverse sm:items-center sm:gap-4">
+                      <span className="font-semibold tabular-nums">Rs {Number(o.total_mur).toFixed(2)}</span>
+                      <span className={`rounded-full px-2.5 py-0.5 text-sm font-medium ${STATUS_COLORS[o.status] ?? 'bg-forest-800/10 text-forest-800'}`}>
+                        {getLabel(o.status, o.fulfillment_type, i18n.language)}
+                      </span>
+                    </span>
+                    <ChevronDown className={`h-5 w-5 shrink-0 text-forest-700 transition-transform ${isExpanded ? 'rotate-180' : ''}`} aria-hidden />
                   </button>
-                  {isExpanded && (
-                    <div className="mt-3">
-                      <OrderTracking order={o} />
-                    </div>
-                  )}
-                </div>
+                  {isExpanded && <div className="pb-5"><OrderTracking order={o} /></div>}
+                </li>
               )
             })}
-          </div>
-        )}
-      </AccountCard>
+          </ul>
+        </Panel>
 
-      {/* ── Mot de passe — masqué pour users OTP ── */}
-      {!isOtpUser && (
-        <AccountCard icon={Shield} title={t('account.password.title')}>
-          <div className="space-y-4">
-            <Field label={t('account.password.new')}>
-              <Input
-                type="password"
-                value={pwForm.new_pw}
-                onChange={e => setPwForm(f => ({ ...f, new_pw: e.target.value }))}
-                placeholder="••••••••"
-                autoComplete="new-password"
-              />
-            </Field>
-            <Field label={t('account.password.confirm')}>
-              <Input
-                type="password"
-                value={pwForm.confirm_pw}
-                onChange={e => setPwForm(f => ({ ...f, confirm_pw: e.target.value }))}
-                placeholder="••••••••"
-                autoComplete="new-password"
-              />
-            </Field>
-            <Button
-              onClick={changePassword}
-              disabled={pwSaving || !pwForm.new_pw || !pwForm.confirm_pw}
-              variant="outline"
-            >
-              {pwSaving ? <Loader2 className="h-4 w-4 animate-spin mr-2" /> : null}
-              {t('account.password.save')}
-            </Button>
-          </div>
-        </AccountCard>
-      )}
-
-      {/* ── Admin ── */}
-      {isAdmin && (
-        <AccountCard icon={LayoutDashboard} title={t('account.admin.title')}>
-          <Button variant="outline" className="w-full justify-between" asChild>
-            <Link to="/admin">
-              {t('account.admin.link')}
-              <ChevronRight className="h-4 w-4" />
-            </Link>
-          </Button>
-        </AccountCard>
-      )}
-
-      {/* ── Déconnexion ── */}
-      <Button
-        variant="ghost"
-        className="w-full text-muted-foreground hover:text-destructive"
-        onClick={() => signOut()}
-      >
-        <LogOut className="h-4 w-4 mr-2" />
-        {t('account.signout')}
-      </Button>
-    </div>
-  )
-}
-
-function AccountCard({ icon: Icon, title, children }) {
-  return (
-    <div className="rounded-xl border bg-white shadow-sm overflow-hidden">
-      <div className="flex items-center gap-2 px-5 py-3 border-b bg-muted/30">
-        <Icon className="h-4 w-4 text-green-600" />
-        <h2 className="text-sm font-semibold">{title}</h2>
+        <div className="space-y-6">
+          {profile && (
+            <Panel title={t('account.profile.title')}>
+              {editing ? (
+                <form className="space-y-5" onSubmit={e => { e.preventDefault(); saveProfile() }}>
+                  <FormField label={t('account.profile.name')}>
+                    {props => <Input {...props} autoComplete="name" placeholder={t('account.profile.namePlaceholder')} value={editForm.full_name} onChange={e => setField('full_name', e.target.value)} />}
+                  </FormField>
+                  <FormField label={t('account.profile.phone')}>
+                    {props => <Input {...props} type="tel" autoComplete="tel" placeholder={t('checkout.phonePlaceholder')} value={editForm.phone} onChange={e => setField('phone', e.target.value)} />}
+                  </FormField>
+                  <FormField label={t('account.profile.address')}>
+                    {props => <Input {...props} autoComplete="street-address" placeholder={t('account.profile.addressPlaceholder')} value={editForm.address} onChange={e => setField('address', e.target.value)} />}
+                  </FormField>
+                  <FormField label={t('account.profile.district')}>
+                    {props => <Choice {...props} value={editForm.district} onChange={v => setField('district', v)} placeholder={t('checkout.selectDistrict')} options={DISTRICTS.map(d => [d.name, d.name])} />}
+                  </FormField>
+                  <FormField label={t('account.profile.lang')}>
+                    {props => <Choice {...props} value={editForm.preferred_lang} onChange={v => setField('preferred_lang', v)} options={Object.entries(LANG_LABELS)} />}
+                  </FormField>
+                  <div className="flex flex-wrap gap-2">
+                    <Button type="submit" className="h-11" disabled={saving}>
+                      {saving && <Loader2 className="mr-2 h-4 w-4 animate-spin" aria-hidden />}{t('account.profile.save')}
+                    </Button>
+                    <Button type="button" variant="outline" className="h-11" onClick={() => setEditing(false)}>{t('account.cancel')}</Button>
+                  </div>
+                </form>
+              ) : (
+                <>
+                  <dl className="space-y-3">
+                    <InfoRow label={t('account.profile.name')} value={profile.full_name || '—'} />
+                    <InfoRow label={t('account.profile.phone')} value={profile.phone || '—'} />
+                    {profile.address && <InfoRow label={t('account.profile.address')} value={profile.address} />}
+                    {profile.district && <InfoRow label={t('account.profile.district')} value={profile.district} />}
+                    <InfoRow label={t('account.profile.lang')} value={LANG_LABELS[profile.preferred_lang] || LANG_LABELS.fr} />
+                    {profile.company_name && <InfoRow label={t('account.profile.company')} value={profile.company_name} />}
+                  </dl>
+                  <Button variant="outline" className="mt-5 h-11" onClick={() => setEditing(true)}>{t('account.profile.edit')}</Button>
+                </>
+              )}
+            </Panel>
+          )}
+          {!isOtpUser && <Panel title={t('account.password.title')}><PasswordForm /></Panel>}
+        </div>
       </div>
-      <div className="p-5">{children}</div>
     </div>
   )
 }
 
-function Field({ label, children }) {
+function Panel({ title, children }) {
   return (
-    <div>
-      <label className="block text-sm font-medium mb-1.5">{label}</label>
+    <section className="rounded-2xl border border-forest-800/15 bg-card p-5 sm:p-6">
+      <h2 className="mb-4 font-display text-xl font-semibold text-forest-800">{title}</h2>
       {children}
-    </div>
+    </section>
+  )
+}
+
+function Choice({ value, onChange, options, placeholder, ...props }) {
+  return (
+    <Select value={value} onValueChange={onChange}>
+      <SelectTrigger {...props}><SelectValue placeholder={placeholder} /></SelectTrigger>
+      <SelectContent>{options.map(([id, label]) => <SelectItem key={id} value={id}>{label}</SelectItem>)}</SelectContent>
+    </Select>
   )
 }
 
 function InfoRow({ label, value }) {
   return (
-    <div className="flex justify-between text-sm">
-      <span className="text-muted-foreground">{label}</span>
-      <span className="font-medium">{value}</span>
+    <div>
+      <dt className="text-sm text-muted-foreground">{label}</dt>
+      <dd className="break-words font-medium">{value}</dd>
     </div>
-  )
-}
-
-function StatusBadge({ order, getLabel, lang }) {
-  const cls = STATUS_COLORS[order.status] ?? 'bg-muted text-muted-foreground border-border'
-  return (
-    <span className={`text-xs px-2 py-0.5 rounded-full border font-medium ${cls}`}>
-      {getLabel(order.status, order.fulfillment_type, lang)}
-    </span>
   )
 }

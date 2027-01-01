@@ -145,7 +145,7 @@
     "free": "Free",
     "freeDeliveryNote": "Free delivery on all orders",
     "freeDeliveryProgress": "Free delivery on all orders",
-    "freeDeliveryReached": "Free delivery 🎉",
+    "freeDeliveryReached": "Free delivery",
     "total": "Total",
     "checkout": "Checkout",
     "addToCart": "Add {{name}} to cart",
@@ -239,7 +239,10 @@
     },
     "errorTitle": "Error",
     "orderError": "Something went wrong with your order",
-    "emailPlaceholder": "email@example.mu"
+    "emailPlaceholder": "email@example.mu",
+    "required": "This field is required.",
+    "copyFailed": "Copy failed. Please copy the text by hand.",
+    "juiceRefNotSaved": "The reference could not be saved. Try again or contact us."
   },
   "confirmation": {
     "title": "Order confirmed!",
@@ -251,8 +254,9 @@
     "district": "District",
     "backHome": "Back to home",
     "trackOrders": "Track your orders",
-    "createAccountDesc": "Create a free account with your phone number to track all your orders and deliveries.",
-    "createAccount": "Create an account →"
+    "createAccountDesc": "Create a free account to find all your orders and track your deliveries.",
+    "createAccount": "Create an account →",
+    "viewOrders": "Track my order"
   },
   "product": {
     "addToCart": "Add to cart",
@@ -334,7 +338,9 @@
     "admin": {
       "title": "Administration",
       "link": "Go to back-office"
-    }
+    },
+    "loadError": "Your details could not be loaded. Check your connection, then reload the page.",
+    "title": "My account"
   },
   "about": {
     "title": "About Kailash Farming",
@@ -646,11 +652,11 @@
     "createAccount": "Create my account",
     "teamSpace": "Kailash Farming Team?",
     "teamLink": "Team login",
-    "fullName": "Full name *",
-    "phone": "Phone *",
-    "emailField": "Email *",
-    "passwordField": "Password *",
-    "confirm": "Confirm *",
+    "fullName": "Full name",
+    "phone": "Phone",
+    "emailField": "Email",
+    "passwordField": "Password",
+    "confirm": "Confirm",
     "passwordMin": "At least 8 characters required",
     "passwordUppercase": "At least one uppercase letter required",
     "passwordDigit": "At least one digit required",
@@ -670,7 +676,12 @@
     "emailPlaceholder": "your@email.com",
     "fullNamePlaceholder": "John Doe",
     "phonePlaceholder": "52 345 678",
-    "passwordPlaceholder": "Min. 8 chars"
+    "passwordPlaceholder": "Min. 8 chars",
+    "showPassword": "Show password",
+    "hidePassword": "Hide password",
+    "badCredentials": "Incorrect email or password.",
+    "passwordRules": "At least 8 characters, with a capital letter, a number and a special character.",
+    "resetInvalid": "This link is no longer valid. Request a new one with “Forgot password”."
   },
   "admin": {
     "accessDenied": "Access denied",

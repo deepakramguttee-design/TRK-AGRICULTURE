@@ -39,7 +39,7 @@ export default function OrderTracking({ order }) {
   // Commande annulée : bandeau, pas de barre de progression
   if (status === 'cancelled' || currentStep === 0) {
     return (
-      <div className="flex items-center gap-2 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm font-medium text-red-700">
+      <div className="flex items-center gap-2 rounded-lg border border-destructive/30 bg-destructive/5 px-4 py-3 text-sm font-medium text-destructive">
         <XCircle className="h-4 w-4 shrink-0" />
         {getLabel('cancelled', ft, lang)}
       </div>
@@ -63,24 +63,24 @@ export default function OrderTracking({ order }) {
                 <span
                   aria-hidden
                   className={`absolute top-3 right-1/2 w-full h-0.5 -translate-y-1/2 ${
-                    step <= currentStep ? 'bg-green-600' : 'bg-border'
+                    step <= currentStep ? 'bg-forest-800' : 'bg-border'
                   }`}
                 />
               )}
               <span
-                className={`relative z-10 flex h-6 w-6 items-center justify-center rounded-full border-2 text-[11px] font-bold ${
+                className={`relative z-10 flex h-6 w-6 items-center justify-center rounded-full border-2 text-xs font-bold ${
                   isDone
-                    ? 'border-green-600 bg-green-600 text-white'
+                    ? 'border-forest-800 bg-forest-800 text-white'
                     : isCurrent
-                    ? 'border-green-600 bg-white text-green-700 ring-4 ring-green-100'
-                    : 'border-border bg-white text-muted-foreground'
+                    ? 'border-forest-800 bg-card text-forest-800 ring-4 ring-forest-800/15'
+                    : 'border-border bg-card text-muted-foreground'
                 }`}
               >
                 {isDone ? <Check className="h-3.5 w-3.5" /> : step}
               </span>
               <span
-                className={`mt-1.5 px-0.5 text-center text-[10px] leading-tight sm:text-[11px] ${
-                  isCurrent ? 'font-semibold text-green-700' : isDone ? 'text-foreground' : 'text-muted-foreground'
+                className={`mt-1.5 px-0.5 text-center text-xs leading-tight sm:text-sm ${
+                  isCurrent ? 'font-semibold text-forest-800' : isDone ? 'text-foreground' : 'text-muted-foreground'
                 }`}
               >
                 {getStepLabel(step, status, ft, lang)}

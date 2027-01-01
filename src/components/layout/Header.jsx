@@ -17,7 +17,6 @@ const NAV_LINKS = [
   { to: '/notre-process',  labelKey: 'nav.process' },
   { to: '/calendrier',     labelKey: 'nav.calendar' },
   { to: '/pepiniere',      labelKey: 'nav.nursery' },
-  { to: '/b2b',            labelKey: 'nav.b2b' },
   { to: '/a-propos',       labelKey: 'nav.about' },
   { to: '/contact',        labelKey: 'nav.contact' },
 ]

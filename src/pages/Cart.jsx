@@ -17,7 +17,7 @@ export default function Cart() {
     return (
       <div className="container mx-auto px-4 py-24 text-center">
         <Leaf className="h-16 w-16 mx-auto mb-4 opacity-20" />
-        <h1 className="text-2xl font-bold mb-2">{t('cart.empty')}</h1>
+        <h1 className="mb-2 font-display text-3xl font-semibold text-forest-800">{t('cart.empty')}</h1>
         <p className="text-muted-foreground mb-6">{t('cart.emptyDesc')}</p>
         <Button asChild>
           <Link to="/catalogue">
@@ -30,13 +30,13 @@ export default function Cart() {
   }
 
   return (
-    <div className="container mx-auto px-4 py-8">
-      <h1 className="text-3xl font-bold mb-8">{t('cart.title')}</h1>
+    <div className="container mx-auto max-w-6xl px-4 py-8 sm:py-10">
+      <h1 className="mb-8 font-display text-3xl font-semibold tracking-tight text-forest-800 sm:text-4xl">{t('cart.title')}</h1>
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+      <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_24rem] lg:gap-8">
         {/* ── Colonne gauche : items ── */}
-        <div className="lg:col-span-2">
-          <div className="space-y-3">
+        <div>
+          <div className="divide-y divide-forest-800/10 rounded-2xl border border-forest-800/15 bg-card px-4 sm:px-6">
             {items.map(item => {
               // Nom de variété toujours en français, quelle que soit la langue d'interface.
               const name = item.name_fr
@@ -44,17 +44,17 @@ export default function Cart() {
               return (
                 <div
                   key={item.id}
-                  className="flex gap-4 p-4 border rounded-xl bg-background items-start"
+                  className="flex flex-wrap items-start gap-4 py-5"
                 >
                   {/* Miniature */}
-                  <div className="w-16 h-16 flex-shrink-0 rounded-lg overflow-hidden bg-cream-200 flex items-center justify-center">
-                    <ProductImage product={item} alt="" sizes="64px" />
+                  <div className="h-20 w-20 flex-shrink-0 sm:h-24 sm:w-24 rounded-lg overflow-hidden bg-cream-200 flex items-center justify-center">
+                    <ProductImage product={item} alt="" sizes="96px" />
                   </div>
 
                   {/* Info */}
                   <div className="flex-1 min-w-0">
-                    <p className="font-semibold text-sm leading-snug truncate">{name}</p>
-                    <p className="text-xs text-muted-foreground mt-0.5">
+                    <p className="font-semibold leading-snug text-forest-800">{name}</p>
+                    <p className="mt-0.5 text-sm text-muted-foreground">
                       Rs {Number(item.price_mur).toFixed(2)} / {item.unit}
                     </p>
 
@@ -65,34 +65,34 @@ export default function Cart() {
                         aria-label={t('cart.decrease')}
                         onClick={() => updateQuantity(item.id, item.quantity - 1)}
                         disabled={item.quantity <= 1}
-                        className="h-7 w-7 rounded-md border flex items-center justify-center hover:bg-muted transition-colors disabled:opacity-40"
+                        className="h-11 w-11 rounded-lg border border-forest-800/25 flex items-center justify-center hover:bg-muted transition-colors disabled:opacity-40"
                       >
-                        <Minus className="h-3 w-3" />
+                        <Minus className="h-4 w-4" />
                       </button>
-                      <span className="w-8 text-center text-sm font-semibold tabular-nums">
+                      <span className="w-8 text-center font-semibold tabular-nums">
                         {item.quantity}
                       </span>
                       <button
                         type="button"
                         aria-label={t('cart.increase')}
                         onClick={() => updateQuantity(item.id, item.quantity + 1)}
-                        className="h-7 w-7 rounded-md border flex items-center justify-center hover:bg-muted transition-colors"
+                        className="h-11 w-11 rounded-lg border border-forest-800/25 flex items-center justify-center hover:bg-muted transition-colors"
                       >
-                        <Plus className="h-3 w-3" />
+                        <Plus className="h-4 w-4" />
                       </button>
                     </div>
                   </div>
 
                   {/* Prix ligne + supprimer */}
-                  <div className="flex flex-col items-end justify-between h-16">
-                    <p className="font-bold text-primary text-sm">
+                  <div className="flex w-full items-center justify-between gap-2 sm:w-auto sm:flex-col sm:items-end">
+                    <p className="whitespace-nowrap font-semibold tabular-nums text-forest-800">
                       Rs {lineTotal.toFixed(2)}
                     </p>
                     <button
                       type="button"
                       aria-label={t('cart.remove')}
                       onClick={() => removeFromCart(item.id)}
-                      className="text-muted-foreground/50 hover:text-destructive transition-colors"
+                      className="-mr-3 flex h-11 w-11 items-center justify-center text-muted-foreground hover:text-destructive transition-colors"
                     >
                       <Trash2 className="h-4 w-4" />
                     </button>
@@ -105,23 +105,23 @@ export default function Cart() {
           <button
             type="button"
             onClick={clearCart}
-            className="mt-4 text-xs text-muted-foreground/60 hover:text-destructive transition-colors underline-offset-2 hover:underline"
+            className="mt-2 min-h-11 text-sm text-muted-foreground hover:text-destructive transition-colors underline-offset-2 hover:underline"
           >
             {t('cart.clear')}
           </button>
         </div>
 
         {/* ── Colonne droite : récap sticky ── */}
-        <div className="lg:sticky lg:top-36 lg:self-start">
-          <div className="border rounded-xl p-5 space-y-3 bg-background">
-            <h2 className="font-semibold">{t('cart.summary')}</h2>
+        <div className="lg:sticky lg:top-32 lg:self-start">
+          <div className="space-y-3 rounded-2xl border border-forest-800/15 bg-card p-5 sm:p-6">
+            <h2 className="font-display text-xl font-semibold text-forest-800">{t('cart.summary')}</h2>
 
-            <div className="flex justify-between text-sm">
+            <div className="flex justify-between">
               <span className="text-muted-foreground">{t('cart.subtotal')}</span>
               <span className="font-medium">Rs {cartTotal.toFixed(2)}</span>
             </div>
 
-            <div className="flex justify-between text-sm">
+            <div className="flex justify-between">
               <span className="text-muted-foreground">{t('cart.delivery')}</span>
               <span className="font-medium">
                 {isFreeDelivery ? t('cart.free') : '—'}
@@ -130,11 +130,11 @@ export default function Cart() {
 
             {/* Livraison gratuite banner */}
             {isFreeDelivery ? (
-              <div className="flex items-center gap-2 text-xs font-medium text-green-700 bg-green-50 border border-green-200 rounded-lg px-3 py-2">
+              <div className="flex items-center gap-2 rounded-lg bg-forest-800/5 px-3 py-2 text-sm font-medium text-forest-700">
                 {t('cart.freeDeliveryReached')}
               </div>
             ) : (
-              <div className="text-xs bg-amber-50 border border-amber-200 rounded-lg px-3 py-2 text-stone-700">
+              <div className="rounded-lg bg-mango/25 px-3 py-2 text-sm text-forest-900">
                 {t('cart.freeDeliveryProgress', { amount: amountUntilFree })}
               </div>
             )}
@@ -144,7 +144,7 @@ export default function Cart() {
               <span className="text-2xl font-bold text-primary">Rs {cartTotal.toFixed(2)}</span>
             </div>
 
-            <Button className="w-full" size="lg" asChild>
+            <Button className="h-12 w-full text-base" asChild>
               <Link to="/commande">{t('cart.checkout')}</Link>
             </Button>
           </div>

@@ -1,4 +1,4 @@
-import { BrowserRouter, Routes, Route } from 'react-router-dom'
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
 import ScrollToTop from './components/ScrollToTop'
 import { AuthProvider } from './contexts/AuthContext'
 import { CartProvider } from './contexts/CartContext'
@@ -9,9 +9,9 @@ import Catalog from './pages/Catalog'
 import ProductDetail from './pages/ProductDetail'
 import Cart from './pages/Cart'
 import Checkout from './pages/Checkout'
-import B2B from './pages/B2B'
 import Account from './pages/Account'
 import Login from './pages/Login'
+import ResetPassword from './pages/ResetPassword'
 import Logout from './pages/Logout'
 import AdminProducts from './pages/AdminProducts'
 import OrderConfirmation from './pages/OrderConfirmation'
@@ -69,9 +69,10 @@ function App() {
                 <Route path="/commande" element={<Checkout />} />
                 <Route path="/commande/confirmee/:orderNumber" element={<OrderConfirmation />} />
                 <Route path="/commande/retour-mips" element={<MipsReturn />} />
-                <Route path="/b2b" element={<B2B />} />
+                <Route path="/b2b" element={<Navigate to="/catalogue" replace />} />
                 <Route path="/compte" element={<Account />} />
                 <Route path="/login" element={<Login />} />
+                <Route path="/reset-password" element={<ResetPassword />} />
                 <Route path="/logout" element={<Logout />} />
                 <Route path="/confidentialite" element={<Confidentialite />} />
                 <Route path="/privacy" element={<Privacy />} />
