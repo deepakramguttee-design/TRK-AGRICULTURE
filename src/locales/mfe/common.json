@@ -1451,7 +1451,7 @@
   },
   "accounting": {
     "title": "Kontabilite",
-    "subtitle": "Lavant ek peyman laboutik, mwa par mwa, an roupi. Depans pa swiv isi.",
+    "subtitle": "Lavant, peyman ek depans, mwa par mwa, an roupi.",
     "year": "Lane",
     "month": "Mwa",
     "total": "Total",
@@ -1464,9 +1464,11 @@
       "juice": "Juice",
       "other": "Lezot",
       "collected": "Kolekte",
-      "due": "Res pou kolekte"
+      "due": "Res pou kolekte",
+      "expenses": "Depans",
+      "balance": "Balans"
     },
-    "note": "Lavant ek res: mwa komand. Kolekte: mwa peyman. Komand anile pa konte.",
+    "note": "Lavant ek res: mwa komand. Kolekte: mwa peyman. Komand anile pa konte. Balans: kolekte mwin depans. Lavant ki pa pas lor sit pa konte.",
     "cancelledPaid": "Pou verifie: Rs {{amount}} komand anile me make peye, pa konte dan tablo.",
     "detail": {
       "order": "No komand",
@@ -1477,6 +1479,46 @@
       "payment": "Peyman",
       "paidOn": "Peye le",
       "status": "Stati"
+    },
+    "exportExpenses": "Detay depans",
+    "expenses": {
+      "title": "Depans",
+      "date": "Dat",
+      "category": "Kategori",
+      "amount": "Montan (Rs)",
+      "method": "Peye par",
+      "description": "Deskripsion",
+      "descriptionHint": "Ex.: 2 sak tero, faktir 145",
+      "add": "Azout depans",
+      "update": "Anrezistre sanzman",
+      "cancel": "Anile",
+      "empty": "Pena depans anrezistre an {{year}}.",
+      "required": "Bizin ranpli",
+      "badDate": "Dat pa bon ou dan fitir",
+      "badAmount": "Montan pa bon, ex.: 1250,50",
+      "saved": "Depans anrezistre",
+      "deleted": "Depans efase",
+      "error": "Depans pa finn anrezistre",
+      "confirmDelete": "Efas {{label}} pou touletan?",
+      "editLabel": "Modifie {{label}}",
+      "deleteLabel": "Efas {{label}}",
+      "categories": {
+        "seeds": "Lagrin",
+        "substrate": "Tero",
+        "trays": "Plato ek po",
+        "fertilizer": "Langre ek tretman",
+        "utilities": "Delo ek kouran",
+        "transport": "Transpor ek lesans",
+        "labour": "Travayer",
+        "equipment": "Materyel ek lantretien",
+        "other": "Lezot"
+      },
+      "methods": {
+        "cash": "Kas",
+        "juice": "Juice",
+        "bank_transfer": "Virman labank",
+        "card": "Kart"
+      }
     }
   },
   "authErrors": {

@@ -1451,7 +1451,7 @@
   },
   "accounting": {
     "title": "Comptabilité",
-    "subtitle": "Ventes et paiements de la boutique en ligne, mois par mois, en roupies. Les dépenses ne sont pas suivies ici.",
+    "subtitle": "Ventes, paiements et dépenses, mois par mois, en roupies.",
     "year": "Année",
     "month": "Mois",
     "total": "Total",
@@ -1464,9 +1464,11 @@
       "juice": "Juice",
       "other": "Autres",
       "collected": "Encaissé",
-      "due": "Reste à encaisser"
+      "due": "Reste à encaisser",
+      "expenses": "Dépenses",
+      "balance": "Solde"
     },
-    "note": "Ventes et reste à encaisser : mois de la commande. Encaissé : mois du paiement. Commandes annulées exclues.",
+    "note": "Ventes et reste à encaisser : mois de la commande. Encaissé : mois du paiement. Commandes annulées exclues. Solde : encaissé moins dépenses. Les ventes faites hors du site ne sont pas comptées.",
     "cancelledPaid": "À vérifier : Rs {{amount}} de commandes annulées mais marquées payées, non comptées dans le tableau.",
     "detail": {
       "order": "N° commande",
@@ -1477,6 +1479,46 @@
       "payment": "Paiement",
       "paidOn": "Payée le",
       "status": "Statut"
+    },
+    "exportExpenses": "Détail des dépenses",
+    "expenses": {
+      "title": "Dépenses",
+      "date": "Date",
+      "category": "Catégorie",
+      "amount": "Montant (Rs)",
+      "method": "Payé par",
+      "description": "Description",
+      "descriptionHint": "Ex. : 2 sacs de terreau, facture 145",
+      "add": "Ajouter la dépense",
+      "update": "Enregistrer la modification",
+      "cancel": "Annuler",
+      "empty": "Aucune dépense enregistrée en {{year}}.",
+      "required": "À remplir",
+      "badDate": "Date invalide ou dans le futur",
+      "badAmount": "Montant invalide, ex. : 1250,50",
+      "saved": "Dépense enregistrée",
+      "deleted": "Dépense supprimée",
+      "error": "Dépense non enregistrée",
+      "confirmDelete": "Supprimer définitivement {{label}} ?",
+      "editLabel": "Modifier {{label}}",
+      "deleteLabel": "Supprimer {{label}}",
+      "categories": {
+        "seeds": "Semences",
+        "substrate": "Terreau et substrat",
+        "trays": "Plateaux et pots",
+        "fertilizer": "Engrais et traitements",
+        "utilities": "Eau et électricité",
+        "transport": "Transport et carburant",
+        "labour": "Main-d'œuvre",
+        "equipment": "Matériel et entretien",
+        "other": "Autre"
+      },
+      "methods": {
+        "cash": "Espèces",
+        "juice": "Juice",
+        "bank_transfer": "Virement",
+        "card": "Carte"
+      }
     }
   },
   "authErrors": {

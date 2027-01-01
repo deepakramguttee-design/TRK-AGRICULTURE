@@ -1451,7 +1451,7 @@
   },
   "accounting": {
     "title": "Accounting",
-    "subtitle": "Online shop sales and payments, month by month, in rupees. Expenses are not tracked here.",
+    "subtitle": "Sales, payments and expenses, month by month, in rupees.",
     "year": "Year",
     "month": "Month",
     "total": "Total",
@@ -1464,9 +1464,11 @@
       "juice": "Juice",
       "other": "Other",
       "collected": "Collected",
-      "due": "Outstanding"
+      "due": "Outstanding",
+      "expenses": "Expenses",
+      "balance": "Balance"
     },
-    "note": "Sales and outstanding: month of the order. Collected: month of payment. Cancelled orders are excluded.",
+    "note": "Sales and outstanding: month of the order. Collected: month of payment. Cancelled orders are excluded. Balance: collected minus expenses. Sales made outside the site are not counted.",
     "cancelledPaid": "To check: Rs {{amount}} of cancelled orders marked as paid, not counted in the table.",
     "detail": {
       "order": "Order no.",
@@ -1477,6 +1479,46 @@
       "payment": "Payment",
       "paidOn": "Paid on",
       "status": "Status"
+    },
+    "exportExpenses": "Expense details",
+    "expenses": {
+      "title": "Expenses",
+      "date": "Date",
+      "category": "Category",
+      "amount": "Amount (Rs)",
+      "method": "Paid by",
+      "description": "Description",
+      "descriptionHint": "E.g. 2 bags of potting soil, invoice 145",
+      "add": "Add expense",
+      "update": "Save changes",
+      "cancel": "Cancel",
+      "empty": "No expenses recorded in {{year}}.",
+      "required": "Required",
+      "badDate": "Invalid date, or in the future",
+      "badAmount": "Invalid amount, e.g. 1250.50",
+      "saved": "Expense saved",
+      "deleted": "Expense deleted",
+      "error": "Expense not saved",
+      "confirmDelete": "Permanently delete {{label}}?",
+      "editLabel": "Edit {{label}}",
+      "deleteLabel": "Delete {{label}}",
+      "categories": {
+        "seeds": "Seeds",
+        "substrate": "Potting soil and substrate",
+        "trays": "Trays and pots",
+        "fertilizer": "Fertiliser and treatments",
+        "utilities": "Water and electricity",
+        "transport": "Transport and fuel",
+        "labour": "Labour",
+        "equipment": "Equipment and upkeep",
+        "other": "Other"
+      },
+      "methods": {
+        "cash": "Cash",
+        "juice": "Juice",
+        "bank_transfer": "Bank transfer",
+        "card": "Card"
+      }
     }
   },
   "authErrors": {
